@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học liệu Địa lí – Cô Thủy</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="dau">
+  <div class="khung">
+    <p class="nho" id="truong"></p>
+    <h1>Học liệu Địa lí</h1>
+    <p id="gv"></p>
+  </div>
+</header>
+<main class="khung">
+  <section class="the">
+    <h2>Bài học &amp; ôn luyện</h2>
+    <p class="mo" style="margin-top:-4px">Chọn bài để xem lại kiến thức và làm bài tập. Điểm của em được gửi cho cô để theo dõi tiến bộ.</p>
+    <div class="luoi" id="ds-bai"></div>
+  </section>
+  <p class="mo" style="text-align:center;margin:30px 0"><a href="thong-ke/">Trang thống kê dành cho giáo viên</a></p>
+</main>
+<script src="assets/config.js"></script>
+<script>
+  document.getElementById("truong").textContent = CAU_HINH.TRUONG;
+  document.getElementById("gv").textContent = CAU_HINH.GIAO_VIEN;
+  document.getElementById("ds-bai").innerHTML = CAU_HINH.BAI_HOC.map(b =>
+    `<a class="bai" href="${b.id}/"><span class="nhan">${b.lop}</span><h3>${b.ten}</h3><p>${b.moTa}</p></a>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thống kê kết quả – Giáo viên</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="dau">
+  <div class="khung">
+    <a class="ve" href="../">← Học liệu Địa lí</a>
+    <p class="nho" style="margin-top:10px">Dành cho giáo viên</p>
+    <h1>Thống kê kết quả ôn luyện</h1>
+    <p>Theo dõi điểm, câu sai nhiều và tiến bộ của từng học sinh.</p>
+  </div>
+</header>
+<main class="khung">
+  <section class="the khong-in" id="o-ma">
+    <div class="hang">
+      <div><label for="bai">Bài</label><select id="bai"></select></div>
+      <div><label for="ma">Mã giáo viên</label><input type="password" id="ma" placeholder="Mã đặt trong Apps Script"></div>
+    </div>
+    <div class="nut-hang"><button class="nut" id="tai">Xem thống kê</button></div>
+    <div class="loi" id="loi"></div>
+  </section>
+
+  <div id="noi-dung" hidden>
+    <section class="the khong-in">
+      <div class="hang">
+        <div><label for="loc-lop">Lớp</label><select id="loc-lop"></select></div>
+        <div><label for="loc-ht">Hình thức</label><select id="loc-ht"><option value="">Tất cả</option><option>Trên lớp</option><option>Ở nhà</option></select></div>
+      </div>
+      <div class="hang">
+        <div><label for="loc-tg">Thời gian</label><select id="loc-tg"><option value="">Tất cả</option><option value="1">Hôm nay</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select></div>
+        <div><label>&nbsp;</label>
+          <label style="font-weight:500;margin:0"><input type="checkbox" id="an-ten"> Ẩn tên khi chiếu lên màn hình</label>
+          <label style="font-weight:500;margin:6px 0 0"><input type="checkbox" id="tu-dong"> Tự cập nhật mỗi 20 giây (dùng trong giờ học)</label></div>
+      </div>
+      <div class="nut-hang"><button class="nut phu" id="lam-moi">↻ Làm mới</button><button class="nut phu" id="csv">⬇ Tải CSV</button><button class="nut phu" onclick="print()">In báo cáo</button></div>
+    </section>
+
+    <section class="the"><h2>Tổng quan</h2><div class="so-lieu" id="tong-quan"></div></section>
+    <section class="the"><h2>Câu, ý học sinh sai nhiều nhất</h2><p class="mo" style="margin-top:-4px">Dùng để chọn nội dung cần giảng lại.</p><div id="cau-sai"></div></section>
+    <div class="hang">
+      <section class="the"><h2>Điểm trung bình theo lớp</h2><div id="theo-lop"></div></section>
+      <section class="the"><h2>Phân bố điểm</h2><div id="phan-bo"></div></section>
+    </div>
+    <section class="the"><h2>Tỉ lệ đúng theo chủ đề</h2><div id="theo-cd"></div></section>
+    <section class="the"><h2>Tiến bộ của từng học sinh</h2><p class="mo" style="margin-top:-4px">So sánh điểm lần làm đầu tiên với lần gần nhất.</p><div class="cuon"><table class="bang" id="bang-hs"></table></div></section>
+  </div>
+</main>
+
+<script src="../assets/config.js"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const ts = new URLSearchParams(location.search);
+  const baiId = ts.get("bai") || CAU_HINH.BAI_HOC[0].id;
+  let tatCa = [], hen = null, DL = null;
+  const vn = (x, n = 2) => String(Math.round(x * 10 ** n) / 10 ** n).replace(".", ",");
+  const tat = (s, n = 110) => { const t = s.replace(/<table[\s\S]*?<\/table>/g, " [bảng số liệu] ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n) + "…" : t; };
+  const anTen = (t) => $("#an-ten").checked ? t.split(" ").map((w, i, a) => i === a.length - 1 ? w : w[0] + ".").join(" ") : t;
+
+  $("#bai").innerHTML = CAU_HINH.BAI_HOC.map((b) => `<option value="${b.id}" ${b.id === baiId ? "selected" : ""}>${b.lop} – ${b.ten}</option>`).join("");
+  $("#bai").onchange = () => (location.search = "?bai=" + $("#bai").value);
+  $("#ma").value = sessionStorage.getItem("ma_gv") || "";
+
+  // nạp câu hỏi của bài để hiện nội dung câu sai
+  const sc = document.createElement("script"); sc.src = `../${baiId}/data.js`;
+  sc.onload = () => { DL = window.BAI || (typeof BAI !== "undefined" ? BAI : null); if (tatCa.length) ve(); };
+  document.head.appendChild(sc);
+
+  async function tai() {
+    $("#loi").textContent = "";
+    if (!CAU_HINH.SCRIPT_URL) return ($("#loi").textContent = "Chưa dán SCRIPT_URL vào assets/config.js.");
+    const ma = $("#ma").value.trim(); sessionStorage.setItem("ma_gv", ma);
+    $("#tai").disabled = true; $("#tai").textContent = "Đang tải…";
+    try {
+      const r = await fetch(`${CAU_HINH.SCRIPT_URL}?action=thongke&bai=${encodeURIComponent(baiId)}&key=${encodeURIComponent(ma)}&t=${Date.now()}`);
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.loi || "Lỗi");
+      tatCa = j.rows.map((r) => ({ tg: new Date(r[0]), bai: r[1], ten: String(r[2]), lop: String(r[3]), ht: r[4], de: r[5], diem: +r[6], giay: +r[9], ct: String(r[10] || "") }));
+      const dsLop = [...new Set(tatCa.map((x) => x.lop))].sort();
+      const cu = $("#loc-lop").value;
+      $("#loc-lop").innerHTML = `<option value="">Tất cả lớp</option>` + dsLop.map((l) => `<option ${l === cu ? "selected" : ""}>${l}</option>`).join("");
+      $("#noi-dung").hidden = false; ve();
+    } catch (e) { $("#loi").textContent = "Không tải được: " + e.message; }
+    $("#tai").disabled = false; $("#tai").textContent = "Xem thống kê";
+  }
+
+  function loc() {
+    const l = $("#loc-lop").value, h = $("#loc-ht").value, d = +$("#loc-tg").value;
+    const moc = d ? (d === 1 ? new Date().setHours(0, 0, 0, 0) : Date.now() - d * 864e5) : 0;
+    return tatCa.filter((x) => (!l || x.lop === l) && (!h || x.ht === h) && x.tg >= moc);
+  }
+  const cot = (ten, gt, max, nhan, cls = "") => `<div class="cot"><div class="n" title="${ten}">${ten}</div><div class="t"><i class="${cls}" style="width:${max ? 100 * gt / max : 0}%"></i></div><div class="v">${nhan}</div></div>`;
+
+  function ve() {
+    const ds = loc();
+    if (!ds.length) { ["#tong-quan", "#cau-sai", "#theo-lop", "#phan-bo", "#theo-cd"].forEach((s) => ($(s).innerHTML = `<div class="chan">Chưa có kết quả nào.</div>`)); $("#bang-hs").innerHTML = ""; return; }
+    const tb = ds.reduce((s, x) => s + x.diem, 0) / ds.length;
+    const soHS = new Set(ds.map((x) => x.ten.toLowerCase() + "|" + x.lop)).size;
+    $("#tong-quan").innerHTML = [
+      [ds.length, "lượt làm bài"], [soHS, "học sinh"], [vn(tb), "điểm trung bình"],
+      [Math.round(100 * ds.filter((x) => x.diem >= 5).length / ds.length) + "%", "đạt từ 5 điểm"],
+      [Math.round(100 * ds.filter((x) => x.diem >= 8).length / ds.length) + "%", "đạt từ 8 điểm"],
+      [Math.round(ds.reduce((s, x) => s + x.giay, 0) / ds.length / 60) + " phút", "thời gian làm TB"]
+    ].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("");
+
+    // theo lớp
+    const lop = {}; ds.forEach((x) => { (lop[x.lop] = lop[x.lop] || []).push(x.diem); });
+    $("#theo-lop").innerHTML = Object.keys(lop).sort().map((l) => { const a = lop[l], m = a.reduce((s, v) => s + v, 0) / a.length; return cot(`${l} (${a.length})`, m, 10, vn(m)); }).join("");
+
+    // phân bố
+    const khoang = [[0, 2, "0 – <2"], [2, 4, "2 – <4"], [4, 5, "4 – <5"], [5, 6.5, "5 – <6,5"], [6.5, 8, "6,5 – <8"], [8, 10.01, "8 – 10"]];
+    const dem = khoang.map(([a, b]) => ds.filter((x) => x.diem >= a && x.diem < b).length), mx = Math.max(...dem);
+    $("#phan-bo").innerHTML = khoang.map((k, i) => cot(k[2], dem[i], mx, dem[i], k[0] < 5 ? "do" : "")).join("");
+
+    // câu sai nhiều + chủ đề
+    const tk = {}, cd = {};
+    const timCau = (id) => DL && [...DL.p1, ...DL.p2, ...DL.p3].find((c) => c.id === id);
+    ds.forEach((x) => x.ct.split(";").filter(Boolean).forEach((m) => {
+      const [id, v] = m.split(":"); const c = timCau(id);
+      if (v.length === 4) [...v].forEach((b, i) => { const k = id + "abcd"[i]; tk[k] = tk[k] || [0, 0]; tk[k][1]++; if (b === "0") tk[k][0]++; if (c) { cd[c.cd] = cd[c.cd] || [0, 0]; cd[c.cd][1] += .25; if (b === "1") cd[c.cd][0] += .25; } });
+      else { tk[id] = tk[id] || [0, 0]; tk[id][1]++; if (v === "0") tk[id][0]++; if (c) { cd[c.cd] = cd[c.cd] || [0, 0]; cd[c.cd][1]++; if (v === "1") cd[c.cd][0]++; } }
+    }));
+    const xep = Object.entries(tk).filter(([, v]) => v[0] > 0).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]).slice(0, 12);
+    $("#cau-sai").innerHTML = `<div class="cuon" style="max-height:none"><table class="bang"><tr><th>Câu</th><th>Nội dung</th><th>Đáp án</th><th style="width:30%">Tỉ lệ sai</th></tr>` +
+      xep.map(([k, v]) => {
+        const id = k.replace(/[abcd]$/, ""), y = k.length > id.length ? k.slice(-1) : "", c = timCau(id);
+        let nd = "", da = "";
+        if (c) {
+          if (y) { const o = c.y["abcd".indexOf(y)]; nd = `<b>${y})</b> ${tat(o.t)}`; da = o.a ? "Đúng" : "Sai"; }
+          else { nd = tat(c.q); da = c.o ? "ABCD"[c.a] : c.a + " " + (c.dv || ""); }
+        }
+        const p = Math.round(100 * v[0] / v[1]);
+        return `<tr><td><b>${id.replace("P1-", "I.").replace("P2-", "II.").replace("P3-", "III.")}${y}</b></td><td>${nd}</td><td>${da}</td><td>${cot("", p, 100, p + "%", p >= 50 ? "do" : "").replace('class="cot"', 'class="cot" style="grid-template-columns:0 1fr 46px"')}<span class="mo">${v[0]}/${v[1]} lượt</span></td></tr>`;
+      }).join("") + `</table></div>`;
+    $("#theo-cd").innerHTML = Object.entries(cd).map(([k, v]) => { const p = Math.round(100 * v[0] / v[1]); return cot(k, p, 100, p + "%", p < 50 ? "do" : ""); }).join("") || `<div class="chan">—</div>`;
+
+    // tiến bộ từng học sinh
+    const hs = {}; ds.slice().sort((a, b) => a.tg - b.tg).forEach((x) => { const k = x.ten.toLowerCase() + "|" + x.lop; (hs[k] = hs[k] || { ten: x.ten, lop: x.lop, d: [] }).d.push(x.diem); });
+    $("#bang-hs").innerHTML = `<tr><th>Học sinh</th><th>Lớp</th><th class="so">Số lần</th><th class="so">Lần đầu</th><th class="so">Gần nhất</th><th class="so">Cao nhất</th><th class="so">Thay đổi</th></tr>` +
+      Object.values(hs).sort((a, b) => a.lop.localeCompare(b.lop) || a.ten.split(" ").pop().localeCompare(b.ten.split(" ").pop(), "vi")).map((h) => {
+        const d0 = h.d[0], d1 = h.d[h.d.length - 1], ch = d1 - d0;
+        return `<tr><td>${anTen(h.ten)}</td><td>${h.lop}</td><td class="so">${h.d.length}</td><td class="so">${vn(d0)}</td><td class="so">${vn(d1)}</td><td class="so">${vn(Math.max(...h.d))}</td><td class="so ${ch > 0 ? "tang" : ch < 0 ? "giam" : ""}">${h.d.length > 1 ? (ch > 0 ? "+" : "") + vn(ch) : "–"}</td></tr>`;
+      }).join("");
+  }
+
+  function csv() {
+    const ds = loc(), q = (s) => `"${String(s).replace(/"/g, '""')}"`;
+    const dong = [["Thời gian", "Bài", "Họ tên", "Lớp", "Hình thức", "Đề", "Điểm", "Số giây", "Chi tiết"].map(q).join(",")]
+      .concat(ds.map((x) => [x.tg.toLocaleString("vi-VN"), x.bai, x.ten, x.lop, x.ht, x.de, String(x.diem).replace(".", ","), x.giay, x.ct].map(q).join(",")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + dong.join("\r\n")], { type: "text/csv" }));
+    a.download = `ket-qua-${baiId}.csv`; a.click();
+  }
+
+  $("#tai").onclick = tai; $("#lam-moi").onclick = tai; $("#csv").onclick = csv;
+  ["#loc-lop", "#loc-ht", "#loc-tg", "#an-ten"].forEach((s) => ($(s).onchange = ve));
+  $("#ma").onkeydown = (e) => { if (e.key === "Enter") tai(); };
+  $("#tu-dong").onchange = () => { clearInterval(hen); if ($("#tu-dong").checked) hen = setInterval(tai, 20000); };
+})();
+</script>
+</body>
+</html>

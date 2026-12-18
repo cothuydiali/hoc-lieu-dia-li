@@ -1,0 +1,149 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
+
+:root{
+  --nen:#f4f1ea; --giay:#fffdf8; --muc:#1f2a24; --phu:#5d6b63; --vien:#ddd6c8;
+  --chinh:#1f6f5c; --chinh-dam:#164f42; --chinh-nhat:#e3efe9;
+  --cam:#c8692b; --cam-nhat:#f8e7da; --do:#b3362b; --do-nhat:#f7e0dd; --xanh:#2c6e3f; --xanh-nhat:#e1f0e4;
+  --bo:14px; --bong:0 1px 2px rgba(31,42,36,.06),0 4px 14px rgba(31,42,36,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--chinh)}
+img{max-width:100%;height:auto}
+.khung{max-width:880px;margin:0 auto;padding:0 16px}
+
+/* Đầu trang */
+.dau{background:var(--chinh-dam);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.dau::after{content:"";position:absolute;inset:0;background:
+  repeating-radial-gradient(circle at 85% 120%,rgba(255,255,255,.07) 0 1px,transparent 1px 22px);pointer-events:none}
+.dau .nho{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0}
+.dau h1{margin:4px 0 4px;font-size:clamp(24px,5vw,34px);line-height:1.2;font-weight:800}
+.dau p{margin:0;opacity:.9}
+.dau a.ve{color:#fff;opacity:.85;text-decoration:none;font-size:14px}
+.dau a.ve:hover{opacity:1;text-decoration:underline}
+
+/* Thẻ */
+.the{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);box-shadow:var(--bong);padding:20px;margin:18px 0}
+.the h2{margin:0 0 10px;font-size:20px}
+.the h3{margin:0 0 8px;font-size:17px}
+.mo{color:var(--phu);font-size:14px}
+
+/* Form */
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input[type=text],input[type=password],select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--vien);border-radius:10px;background:#fff;color:var(--muc)}
+input:focus,select:focus{outline:none;border-color:var(--chinh);box-shadow:0 0 0 3px var(--chinh-nhat)}
+.hang{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.hang{grid-template-columns:1fr}}
+.chon{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:6px}
+.chon label{margin:0;font-weight:500;border:1.5px solid var(--vien);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;display:flex;gap:10px;align-items:flex-start}
+.chon label b{display:block}
+.chon label span{font-size:13px;color:var(--phu)}
+.chon input{margin-top:5px;accent-color:var(--chinh)}
+.chon label:has(input:checked){border-color:var(--chinh);background:var(--chinh-nhat)}
+
+.nut{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;background:var(--chinh);color:#fff;text-decoration:none}
+.nut:hover{background:var(--chinh-dam)}
+.nut.phu{background:#fff;color:var(--chinh);border:1.5px solid var(--chinh)}
+.nut.phu:hover{background:var(--chinh-nhat)}
+.nut.cam{background:var(--cam)}
+.nut:disabled{opacity:.5;cursor:not-allowed}
+.nut-hang{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.loi{color:var(--do);font-size:14px;margin-top:8px;min-height:1em}
+
+/* Ôn nhanh */
+details.on{border:1px solid var(--vien);border-radius:12px;background:#fff;margin:8px 0}
+details.on summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+details.on summary::after{content:"+";color:var(--chinh);font-size:20px;line-height:1}
+details.on[open] summary::after{content:"–"}
+details.on ul{margin:0;padding:0 18px 14px 34px}
+details.on li{margin:4px 0}
+.video{position:relative;padding-top:56.25%;margin:0 14px 14px;border-radius:10px;overflow:hidden;background:#000}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* Thanh tiến độ */
+.thanh{position:sticky;top:0;z-index:5;background:var(--giay);border-bottom:1px solid var(--vien);padding:10px 0}
+.thanh .khung{display:flex;align-items:center;gap:14px}
+.thanh .ten{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.thanh .tg{font-variant-numeric:tabular-nums;font-size:14px;color:var(--phu)}
+.tien{height:6px;background:var(--chinh-nhat);border-radius:99px;overflow:hidden;margin-top:8px}
+.tien i{display:block;height:100%;background:var(--chinh);width:0;transition:width .3s}
+
+/* Câu hỏi */
+.phan-tieu{margin:28px 0 6px;font-size:15px;font-weight:800;color:var(--chinh-dam);text-transform:uppercase;letter-spacing:.04em}
+.cau{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:16px 18px;margin:12px 0;box-shadow:var(--bong)}
+.cau .so{display:inline-block;font-weight:800;color:var(--chinh);margin-right:4px}
+.cau .cd{float:right;font-size:12px;color:var(--phu);background:var(--nen);border-radius:99px;padding:2px 10px;margin-left:8px}
+.cau .de{margin-bottom:10px}
+.cau table{border-collapse:collapse;margin:10px 0;font-size:14px;display:block;overflow-x:auto;max-width:100%}
+.cau th,.cau td{border:1px solid var(--vien);padding:6px 9px;text-align:center;white-space:nowrap}
+.cau th{background:var(--nen)}
+.cau img{display:block;margin:10px auto;border:1px solid var(--vien);border-radius:8px;background:#fff}
+.pa{display:grid;gap:8px}
+.pa label{margin:0;font-weight:400;display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--vien);border-radius:10px;padding:9px 12px;cursor:pointer;background:#fff}
+.pa label:has(input:checked){border-color:var(--chinh);background:var(--chinh-nhat)}
+.pa input{margin-top:5px;accent-color:var(--chinh)}
+.pa .ky{font-weight:800;min-width:18px}
+.cau table.ds{display:table;width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 0}
+.cau .ds td{border:0;border-top:1px solid var(--vien);padding:8px 6px;vertical-align:top;text-align:left;white-space:normal}
+.ds td:first-child{font-weight:800;width:26px}
+.ds td.chon2{white-space:nowrap;width:1%}
+.ds .dsn{display:inline-flex;border:1.5px solid var(--vien);border-radius:9px;overflow:hidden}
+.ds .dsn label{margin:0;font-weight:600;font-size:14px;padding:6px 12px;cursor:pointer;background:#fff}
+.ds .dsn input{display:none}
+.ds .dsn label:has(input:checked){background:var(--chinh);color:#fff}
+.tl{display:flex;gap:10px;align-items:center;max-width:320px}
+.tl span{color:var(--phu);white-space:nowrap}
+
+/* Kết quả chấm */
+.cau.dung{border-left:5px solid var(--xanh)}
+.cau.sai{border-left:5px solid var(--do)}
+.cau.mot-phan{border-left:5px solid var(--cam)}
+.pa label.la-dap-an{border-color:var(--xanh);background:var(--xanh-nhat)}
+.pa label.chon-sai{border-color:var(--do);background:var(--do-nhat)}
+.danh-dau{font-size:13px;font-weight:700;margin-left:6px}
+.danh-dau.d{color:var(--xanh)} .danh-dau.s{color:var(--do)}
+.giai{margin-top:10px;background:var(--nen);border-radius:10px;padding:9px 12px;font-size:14px}
+.giai b{color:var(--chinh-dam)}
+
+.diem-to{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.vong{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--chinh) calc(var(--p)*1%),var(--chinh-nhat) 0)}
+.vong div{width:100px;height:100px;border-radius:50%;background:var(--giay);display:grid;place-items:center;text-align:center;line-height:1.1}
+.vong b{font-size:32px;font-weight:800}
+.vong small{color:var(--phu);font-size:12px}
+.bang-nho{border-collapse:collapse;font-size:14px;min-width:240px}
+.bang-nho td{padding:4px 10px 4px 0}
+.bang-nho td:last-child{font-weight:700;text-align:right}
+.trang-thai{font-size:14px;padding:8px 12px;border-radius:10px;margin-top:12px}
+.trang-thai.ok{background:var(--xanh-nhat);color:var(--xanh)}
+.trang-thai.cho{background:var(--cam-nhat);color:var(--cam)}
+.trang-thai.loi{background:var(--do-nhat);color:var(--do)}
+
+/* Trang chủ */
+.luoi{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.bai{display:block;text-decoration:none;color:inherit;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:18px;box-shadow:var(--bong);transition:transform .15s,border-color .15s}
+.bai:hover{transform:translateY(-2px);border-color:var(--chinh)}
+.bai .nhan{display:inline-block;font-size:12px;font-weight:700;color:var(--cam);background:var(--cam-nhat);border-radius:99px;padding:2px 10px}
+.bai h3{margin:8px 0 6px}
+.bai p{margin:0;color:var(--phu);font-size:14px}
+
+/* Thống kê */
+.so-lieu{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.so-lieu div{background:#fff;border:1px solid var(--vien);border-radius:12px;padding:12px}
+.so-lieu b{display:block;font-size:26px;font-weight:800;color:var(--chinh-dam);line-height:1.2}
+.so-lieu span{font-size:13px;color:var(--phu)}
+.cot{display:grid;grid-template-columns:minmax(90px,170px) 1fr 56px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.cot .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cot .t{height:18px;background:var(--nen);border-radius:6px;overflow:hidden}
+.cot .t i{display:block;height:100%;background:var(--chinh);border-radius:6px}
+.cot .t i.do{background:var(--do)}
+.cot .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bang{width:100%;border-collapse:collapse;font-size:14px}
+.bang th,.bang td{border-bottom:1px solid var(--vien);padding:7px 6px;text-align:left}
+.bang th{background:var(--nen);position:sticky;top:0}
+.bang td.so{text-align:right;font-variant-numeric:tabular-nums}
+.cuon{max-height:460px;overflow:auto;border:1px solid var(--vien);border-radius:10px}
+.tang{color:var(--xanh);font-weight:700}.giam{color:var(--do);font-weight:700}
+.chan{color:var(--phu);font-size:13px;text-align:center;padding:30px 0}
+@media print{.thanh,.nut-hang,.khong-in{display:none!important}.cau,.the{box-shadow:none;break-inside:avoid}}
