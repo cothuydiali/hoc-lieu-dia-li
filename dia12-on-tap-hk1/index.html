@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập học kì 1 – Địa lí 12</title>
+<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/khung.css?v=3">
+</head>
+<body>
+<script src="../assets/khung.js?v=3"></script>
+<header class="dau">
+  <div class="khung">
+    <nav class="vet"><a href="../">Trang chủ</a><span>›</span><a href="../#lop-12">Lớp 12</a><span>›</span><span style="opacity:.9">Ôn tập</span></nav>
+    <p class="nho">Địa lí 12 · Kết nối tri thức</p>
+    <h1 id="tieu-de">Ôn tập</h1>
+    <p id="mo-ta"></p>
+  </div>
+</header>
+
+<!-- MÀN 1: thông tin học sinh + chọn đề -->
+<main id="man-dau" class="khung">
+  <section class="the">
+    <h2>Ôn nhanh kiến thức</h2>
+    <p class="mo" style="margin-top:-4px">Bấm vào từng chủ đề để xem lại ý chính trước khi làm bài.</p>
+    <div id="on-nhanh"></div>
+  </section>
+
+  <section class="the">
+    <h2>Bắt đầu làm bài</h2>
+    <div class="hang">
+      <div><label for="ho-ten">Họ và tên</label><input type="text" id="ho-ten" placeholder="Nguyễn Văn An" autocomplete="name"></div>
+      <div><label for="lop">Lớp</label><input type="text" id="lop" list="ds-lop" placeholder="12/2"><datalist id="ds-lop"></datalist></div>
+    </div>
+    <label>Em đang làm</label>
+    <div class="chon">
+      <label><input type="radio" name="ht" value="Trên lớp" checked><div><b>Trên lớp</b><span>Luyện tập trong giờ học</span></div></label>
+      <label><input type="radio" name="ht" value="Ở nhà"><div><b>Ở nhà</b><span>Bài tập ôn luyện về nhà</span></div></label>
+    </div>
+    <label>Chọn đề</label>
+    <div class="chon" id="chon-de"></div>
+    <div class="loi" id="loi"></div>
+    <div class="nut-hang"><button class="nut" id="bat-dau">Bắt đầu →</button></div>
+    <p class="mo" style="margin-top:14px">Kết quả (họ tên, lớp, điểm, câu đúng/sai) chỉ gửi cho giáo viên bộ môn để theo dõi việc ôn tập.</p>
+  </section>
+</main>
+
+<!-- MÀN 2: làm bài + kết quả -->
+<div id="man-lam" hidden>
+  <div class="thanh">
+    <div class="khung">
+      <div style="flex:1;min-width:0"><div class="ten" id="thanh-ten"></div><div class="tien"><i id="tien"></i></div></div>
+      <div class="tg">Đã làm <b id="dem">0/0</b></div>
+      <div class="tg">⏱ <span id="dong-ho">0:00</span></div>
+    </div>
+  </div>
+  <main class="khung">
+    <section class="the" id="man-kq" hidden><div id="ket-qua"></div></section>
+    <div id="de"></div>
+    <div class="nut-hang" style="margin:24px 0 60px"><button class="nut cam" id="nop">Nộp bài</button></div>
+  </main>
+</div>
+
+<script src="../assets/config.js?v=3"></script>
+<script src="data.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
