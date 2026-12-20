@@ -44,3 +44,11 @@ function giaiMaChiTiet(s) {
   });
   return o;
 }
+
+/* Google Sheet hay tự đổi lớp "11/9" thành ngày (9/11 hoặc 11/9). Đổi ngược lại thành "ngày/tháng" theo giờ Việt Nam. */
+function chuanLop(v) {
+  var s = String(v == null ? "" : v).trim();
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(s)) return s;
+  var d = new Date(new Date(s).getTime() + 7 * 3600 * 1000);
+  return isNaN(d) ? s : d.getUTCDate() + "/" + (d.getUTCMonth() + 1);
+}
