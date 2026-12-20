@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện tập cuối bài – Địa lí</title>
+<link rel="stylesheet" href="../assets/khung.css">
 <link rel="stylesheet" href="lt.css">
 </head>
 <body>
-<header class="dau"><div class="khung"><p class="nho" id="nhan-lop">Luyện tập cuối bài</p><h1 id="tieu-de">Luyện tập cuối bài</h1><p class="nho" id="hinh-thuc"></p></div></header>
+<script src="../assets/khung.js"></script>
+<header class="dau"><div class="khung"><nav class="vet"><a href="../">Trang chủ</a><span>›</span><span>Luyện tập</span></nav><p class="nho" id="nhan-lop">Luyện tập cuối bài</p><h1 id="tieu-de">Luyện tập cuối bài</h1><p class="nho" id="hinh-thuc"></p></div></header>
 <main class="khung" id="noi-dung"><p class="mo">Đang tải…</p></main>
 <script src="../assets/config.js" onerror="window.CAU_HINH={}"></script>
 <script src="phieu/danh-sach.js"></script>
@@ -24,7 +26,7 @@ var P, DSY, traLoi = {}, batDau;
 
 if (!idPhieu) {
   ND.innerHTML = '<section class="the"><h2>Chọn phiếu luyện tập</h2>' + DANH_SACH_PHIEU.map(function (p) {
-    return '<p><a href="?p=' + p.id + '">' + esc(p.ten) + '</a></p>'; }).join("") + '</section>';
+    return '<a class="phieu-o" href="?p=' + p.id + '"><span>📝</span><b>' + esc(p.ten) + '</b><i>›</i></a>'; }).join("") + '</section>';
 } else {
   taiPhieu(idPhieu).then(function (p) { P = p; DSY = danhSachY(P); manHinhTen(); })
     .catch(function (e) { ND.innerHTML = '<p class="tb">' + esc(e) + '</p>'; });
