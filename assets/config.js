@@ -8,6 +8,9 @@ const CAU_HINH = {
   TRUONG: "Trường THPT Nguyễn Duy Hiệu",
   DIA_PHUONG: "TP. Đà Nẵng",
   NAM_HOC: "2026 – 2027",
+  // Liên hệ hiện ở chân mọi trang (để "" nếu không muốn hiện)
+  DIEN_THOAI: "0762.516438",
+  EMAIL: "lttthuyso4bt@gmail.com",
   // Địa chỉ trang web trên GitHub (dùng để tạo mã QR khi mở trang ngay trên máy tính)
   TRANG_WEB: "https://cothuydiali.github.io/hoc-lieu-dia-li/",
 
