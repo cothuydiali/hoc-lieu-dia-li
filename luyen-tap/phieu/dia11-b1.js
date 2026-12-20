@@ -7,6 +7,7 @@
    Mỗi chỗ trống / cặp nối / mục phân loại = 1 ý; câu sắp xếp = 1 ý. */
 PHIEU_LUYEN_TAP({
   id: "dia11-b1",
+  bai: "luyen-tap",
   ten: "LT cuối bài – Bài 1. Các nhóm nước",
   lop: "Địa lí 11",
   phut: 6,

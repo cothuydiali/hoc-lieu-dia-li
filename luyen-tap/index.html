@@ -133,7 +133,7 @@ function nop() {
   var soDung = kq.filter(function (y) { return y.dung; }).length;
   var diem = Math.round(soDung / DSY.length * 100) / 10;
   hienKetQua(kq, soDung, diem);
-  guiSheet({ bai: P.ten, hoTen: HS.ten, lop: HS.lop, hinhThuc: HINH_THUC, de: P.id, diem: diem, diemGoc: soDung, toiDa: DSY.length,
+  guiSheet({ bai: P.bai || "luyen-tap", hoTen: HS.ten, lop: HS.lop, hinhThuc: HINH_THUC, de: P.id, diem: diem, diemGoc: soDung, toiDa: DSY.length,
     giay: Math.round((Date.now() - batDau) / 1000), chiTiet: maHoaChiTiet(kq) });
 }
 function hienKetQua(kq, soDung, diem) {

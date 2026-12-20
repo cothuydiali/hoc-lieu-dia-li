@@ -15,8 +15,6 @@ const CAU_HINH = {
     { id: "dia11-b15-tay-nam-a", lop: "Lớp 11", ten: "Bài 15. Tây Nam Á",
       moTa: "Vị trí địa lí, tự nhiên, dân cư, xã hội · 4 video mở rộng · phiếu luyện tập cuối bài." },
     { id: "dia11-on-tap-hk1", lop: "Lớp 11", ten: "Ôn tập học kì 1",
-      moTa: "Mỹ La-tinh · EU · Đông Nam Á · ASEAN · Kĩ năng số liệu – biểu đồ. 55 câu theo cấu trúc đề mới." },
-    { id: "luyen-tap", lop: "Lớp 11", ten: "Luyện tập cuối bài",
-      moTa: "Phiếu 5–7 phút sau mỗi bài: điền từ, nối cột, phân loại, sắp xếp." }
+      moTa: "Mỹ La-tinh · EU · Đông Nam Á · ASEAN · Kĩ năng số liệu – biểu đồ. 55 câu theo cấu trúc đề mới." }
   ]
 };

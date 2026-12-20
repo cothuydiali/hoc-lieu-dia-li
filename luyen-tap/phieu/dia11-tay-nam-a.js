@@ -3,6 +3,7 @@
    Cách viết: xem hướng dẫn ở đầu file dia11-b1.js. */
 PHIEU_LUYEN_TAP({
   id: "dia11-tay-nam-a",
+  bai: "dia11-b15-tay-nam-a",   // mã bài trong CAU_HINH.BAI_HOC → trang Thống kê lọc theo mã này
   ten: "LT cuối bài – Bài 15. Tây Nam Á",
   lop: "Địa lí 11",
   phut: 6,
