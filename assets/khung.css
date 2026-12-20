@@ -8,8 +8,8 @@ body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Aria
 .k-thanh .k-trong{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
 .k-logo{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2fa58a,var(--k-xanh-dam));display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .k-logo svg{width:24px;height:24px}
-.k-truong{flex:1;min-width:0;line-height:1.2;text-decoration:none;color:var(--k-muc)}
-.k-truong b{display:block;font-size:15px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--k-xanh-dam);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-truong{flex:1;min-width:0;line-height:1.25;text-decoration:none;color:var(--k-muc)}
+.k-truong b{display:block;line-height:1.5;padding-top:3px;font-size:15px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--k-xanh-dam)}
 .k-truong span{display:block;font-size:12.5px;color:var(--k-phu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .k-nha{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;background:var(--k-xanh);color:#fff!important;text-decoration:none!important;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .15s,transform .15s}
 .k-nha:hover{background:var(--k-xanh-dam);transform:translateY(-1px)}
@@ -26,6 +26,8 @@ body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Aria
 .k-chan .k-trong{max-width:1180px;margin:0 auto;padding:22px 16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
 .k-chan b{color:#fff}
 .k-chan a{color:var(--k-vang)}
+.k-chan .k-lh{line-height:1.7}
+.k-chan .k-bq{border-top:1px solid rgba(255,255,255,.15);width:100%;padding-top:10px;margin-top:4px;font-size:13px;opacity:.8}
 
 /* Hộp mã QR phóng to (để chiếu lên bảng) */
 .k-qr-nen{position:fixed;inset:0;z-index:60;background:rgba(6,30,24,.72);display:none;align-items:center;justify-content:center;padding:16px}

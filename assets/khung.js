@@ -33,12 +33,18 @@
     if (c) {
       c.querySelector(".k-ten").textContent = t.truong + " – " + t.noi;
       c.querySelector(".k-gv").textContent = "Học liệu Địa lí" + (t.gv ? " · " + t.gv : "") + (t.nam ? " · Năm học " + t.nam : "");
+      var lh = c.querySelector(".k-lh"), cc = CH();
+      lh.innerHTML = "";
+      if (cc.DIEN_THOAI) lh.insertAdjacentHTML("beforeend", '📞 ĐT/Zalo: <a href="tel:' + cc.DIEN_THOAI.replace(/\D/g, "") + '"></a><br>');
+      if (cc.EMAIL) lh.insertAdjacentHTML("beforeend", '✉️ Email: <a href="mailto:' + cc.EMAIL + '"></a>');
+      var aa = lh.querySelectorAll("a"); if (cc.DIEN_THOAI) aa[0].textContent = cc.DIEN_THOAI; if (cc.EMAIL) aa[aa.length - 1].textContent = cc.EMAIL;
+      c.querySelector(".k-bq").textContent = "© " + new Date().getFullYear() + " " + (t.gv || "") + " – " + t.truong + ". Nội dung, video và bài tập thuộc bản quyền của tác giả; hình, bảng số liệu trích SGK Địa lí – Kết nối tri thức. Vui lòng ghi rõ nguồn khi chia sẻ.";
     }
   }
   document.addEventListener("DOMContentLoaded", function () {
     if (!document.body.hasAttribute("data-khong-chan")) {
       var c = document.createElement("footer"); c.className = "k-chan";
-      c.innerHTML = '<div class="k-trong"><div><b class="k-ten"></b><br><span class="k-gv"></span></div><a href="' + GOC + '">← Về trang chủ</a></div>';
+      c.innerHTML = '<div class="k-trong"><div><b class="k-ten"></b><br><span class="k-gv"></span></div><div class="k-lh"></div><div class="k-bq"></div></div>';
       document.body.appendChild(c);
     }
     dien();
