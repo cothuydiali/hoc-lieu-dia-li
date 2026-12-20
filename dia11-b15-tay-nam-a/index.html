@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bài 15. Tây Nam Á – Địa lí 11</title>
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/khung.css">
 <style>
 .muc-luc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
 .muc-luc a{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:4px 12px;font-size:14px;text-decoration:none}
@@ -48,19 +49,34 @@ section[id],h3[id]{scroll-margin-top:14px}
 .slide:fullscreen img{flex:1;height:0;aspect-ratio:auto}
 .slide .vung-trai,.slide .vung-phai{position:absolute;top:0;bottom:44px;width:30%;cursor:pointer}
 .slide .vung-trai{left:0}.slide .vung-phai{right:0}
+/* luyện tập + QR */
+.lt-hop{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:start;background:linear-gradient(135deg,#f0f8f5,#fff);border:1px solid var(--vien);border-radius:14px;padding:16px}
+.lt-hop .qr{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:10px;text-align:center}
+.lt-hop .qr img{width:100%;max-width:200px;image-rendering:pixelated;display:block;margin:0 auto;cursor:zoom-in}
+.lt-hop .qr b{display:block;font-size:13.5px;color:var(--chinh-dam);margin-top:4px}
+.chon-lop{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chon-lop button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--vien);background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--muc)}
+.chon-lop button.dang{background:var(--chinh);border-color:var(--chinh);color:#fff}
+@media(max-width:640px){.lt-hop{grid-template-columns:1fr}}
+.menu a.nha{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--chinh-dam);border-bottom:1px solid var(--vien);border-radius:8px 8px 0 0;margin-bottom:6px;padding-bottom:9px}
+@media(max-width:999px){.menu a.nha{border:0;margin:0;padding-bottom:6px}}
 .ghi-nho{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);margin:6px 0 4px}
 </style>
 </head>
 <body>
+<script src="../assets/config.js"></script>
+<script src="../assets/khung.js"></script>
 <header class="dau">
-  <div class="khung">
-    <a class="ve" href="../">← Học liệu Địa lí</a>
-    <p class="nho" style="margin-top:10px">Địa lí 11 · Kết nối tri thức · Bài 15</p>
+  <div class="khung" style="max-width:1180px">
+    <nav class="vet"><a href="../">Trang chủ</a><span>›</span><a href="../#lop-11">Lớp 11</a><span>›</span><span style="opacity:.9">Bài 15</span></nav>
+    <p class="nho">Địa lí 11 · Kết nối tri thức · Bài 15</p>
     <h1>Vị trí địa lí, điều kiện tự nhiên, dân cư, xã hội khu vực Tây Nam Á</h1>
+    <div class="chip-dau"><span>📑 Slide bài giảng</span><span>🎬 4 video mở rộng</span><span>📝 Phiếu luyện tập 10 ý</span></div>
   </div>
 </header>
 <div class="bo-cuc">
 <nav class="menu" id="menu">
+  <a class="nha" href="../">🏠 Trang chủ</a>
   <b>Nội dung bài</b>
   <a href="#mo-dau">Mở đầu</a>
   <a href="#vi-tri">I. Vị trí địa lí</a>
@@ -188,15 +204,40 @@ section[id],h3[id]{scroll-margin-top:14px}
 <section class="the" id="luyen-tap">
   <h2>Luyện tập, vận dụng</h2>
   <div class="slide" data-tu="32-35" data-den="0"></div>
-  <p>Phiếu 10 ý, khoảng 6 phút: điền từ, nối cột, đúng/sai, sắp xếp. Làm xong em thấy ngay điểm và đáp án.</p>
-  <div class="nut-hang"><a class="nut" href="../luyen-tap/?p=dia11-tay-nam-a">Làm phiếu luyện tập →</a></div>
-  <p class="mo" style="margin-top:12px">Trên lớp, em quét mã QR cô chiếu trên bảng. Ở nhà, em bấm nút trên để luyện thêm.</p>
+  <div class="lt-hop">
+    <div>
+      <h3 style="margin-top:0">📝 Phiếu luyện tập cuối bài</h3>
+      <p>Phiếu 10 ý, khoảng 6 phút: điền từ, nối cột, đúng/sai, sắp xếp. Làm xong em thấy ngay điểm và đáp án.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="../luyen-tap/?p=dia11-tay-nam-a">Làm phiếu luyện tập →</a></div>
+      <p class="mo" style="margin:12px 0 0">Trên lớp: cô chọn lớp bên dưới rồi chiếu mã QR, cả lớp quét để làm. Ở nhà: em bấm nút trên hoặc quét mã “Ở nhà” để luyện thêm.</p>
+      <div class="chon-lop" id="chon-lop"></div>
+    </div>
+    <div class="qr"><img id="qr-lt" alt="Mã QR làm phiếu luyện tập" title="Bấm để phóng to"><b id="qr-nhan">Quét để làm bài</b></div>
+  </div>
   <div class="ccau"><b>Vận dụng (về nhà):</b> Sưu tầm thông tin về cảnh quan hoang mạc hoặc một nền văn minh cổ đại của Tây Nam Á mà em quan tâm.</div>
 </section>
 
 <p class="mo" style="text-align:center;margin:24px 0 40px">Hình và bảng số liệu: SGK Địa lí 11 – Kết nối tri thức. Video do cô Thủy thực hiện bằng công cụ AI.</p>
 </main>
 </div>
+<script src="../luyen-tap/qrcode.js"></script>
+<script>
+(function () {
+  var PHIEU = "dia11-tay-nam-a", ds = [{ ten: "Ở nhà", lop: "" }].concat((CAU_HINH.LOP || []).map(function (l) { return { ten: "Lớp " + l, lop: l }; }));
+  var vung = document.getElementById("chon-lop"), img = document.getElementById("qr-lt"), nhan = document.getElementById("qr-nhan"), url = "", tieuDe = "";
+  function chon(k) {
+    var d = ds[k];
+    url = diaChiTrang("luyen-tap/?p=" + PHIEU + (d.lop ? "&lop=" + encodeURIComponent(d.lop) + "&o=lop" : ""));
+    tieuDe = "Phiếu luyện tập Tây Nam Á – " + (d.lop ? "lớp " + d.lop : "làm ở nhà");
+    img.src = anhQR(url, 6); nhan.textContent = d.lop ? "Làm trên lớp – " + d.lop : "Quét để làm ở nhà";
+    [].forEach.call(vung.children, function (b, i) { b.classList.toggle("dang", i === k); });
+  }
+  vung.innerHTML = ds.map(function (d, i) { return '<button type="button">' + d.ten + '</button>'; }).join("");
+  [].forEach.call(vung.children, function (b, i) { b.onclick = function () { chon(i); }; });
+  img.onclick = function () { moQR(url, tieuDe, "Quét mã để làm phiếu. Làm xong em thấy ngay điểm và đáp án."); };
+  chon(0);
+})();
+</script>
 <script src="slide.js"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@
   if (nut) nut.onclick = function () { ca.style.display = ""; (ca.requestFullscreen || ca.webkitRequestFullscreen).call(ca); ca.focus(); };
 
   // Menu: tô mục đang xem
-  var links = [].slice.call(document.querySelectorAll("#menu a"));
+  var links = [].slice.call(document.querySelectorAll('#menu a[href^="#"]'));
   var muc = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   function capNhat() {
     var y = window.scrollY + (window.innerWidth < 1000 ? 70 : 40), chon = 0;
