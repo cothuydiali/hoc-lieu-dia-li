@@ -3,31 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Học liệu Địa lí – Cô Thủy</title>
+<title>Học liệu Địa lí – Trường THPT Nguyễn Duy Hiệu</title>
+<meta name="description" content="Học liệu Địa lí lớp 10, 11, 12 – Trường THPT Nguyễn Duy Hiệu, TP. Đà Nẵng: bài học, video, phiếu luyện tập.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/khung.css">
+<style>
+.khung{max-width:1180px}
+/* Hero */
+.hero{padding:34px 0 92px}
+.hero .khung{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,5.6vw,50px);margin:8px 0 10px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#f2b544}
+.hero .gioi-thieu{font-size:17px;max-width:600px;opacity:.95}
+.hero .nut-hang .nut{background:#f2b544;color:#3a2600}
+.hero .nut-hang .nut:hover{background:#ffc75e}
+.hero .nut-hang .nut.phu{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.hero .nut-hang .nut.phu:hover{background:rgba(255,255,255,.12)}
+.qr-trang{background:#fff;color:var(--muc);border-radius:18px;padding:14px 14px 10px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.25);cursor:zoom-in}
+.qr-trang img{width:100%;display:block;image-rendering:pixelated}
+.qr-trang b{display:block;font-size:14px;color:var(--chinh-dam);margin-top:4px}
+.qr-trang small{color:var(--phu);font-size:12px}
+@media(max-width:760px){.hero .khung{grid-template-columns:1fr}.qr-trang{display:none}.hero{padding-bottom:80px}}
+
+/* Ô chọn khối lớp */
+.khoi-chon{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-62px;position:relative;z-index:2}
+.khoi-o{--m:var(--l11);display:flex;align-items:center;gap:14px;background:#fff;border-radius:var(--bo);padding:16px 18px;box-shadow:var(--bong);text-decoration:none;color:var(--muc);border-bottom:4px solid var(--m);transition:transform .15s}
+.khoi-o:hover{transform:translateY(-3px)}
+.khoi-o .so{width:54px;height:54px;flex:0 0 54px;border-radius:14px;background:var(--m);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800}
+.khoi-o b{display:block;font-size:18px}
+.khoi-o span{font-size:13.5px;color:var(--phu)}
+.k10{--m:var(--l10)}.k11{--m:var(--l11)}.k12{--m:var(--l12)}
+@media(max-width:640px){.khoi-chon{grid-template-columns:1fr;gap:10px}.khoi-o{padding:12px 14px}.khoi-o .so{width:44px;height:44px;flex-basis:44px;font-size:20px}}
+
+/* Khu vực từng lớp */
+.khu{margin:38px 0 0;scroll-margin-top:16px}
+.khu-dau{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.khu-dau .vach{width:8px;height:34px;border-radius:4px;background:var(--m)}
+.khu-dau h2{margin:0;font-size:24px}
+.khu-dau .dem{margin-left:auto;font-size:13.5px;color:var(--phu);background:#fff;border:1px solid var(--vien);border-radius:999px;padding:3px 12px}
+.luoi-bai{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.the-bai{background:#fff;border-radius:var(--bo);box-shadow:var(--bong);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--vien);transition:transform .15s,box-shadow .15s}
+.the-bai:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(22,35,30,.12)}
+.the-bai .dai{height:118px;background-size:cover!important;background-position:center!important;background:linear-gradient(135deg,var(--m),color-mix(in srgb,var(--m) 55%,#000));position:relative;color:#fff;padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between}
+.the-bai .dai::after{content:"";position:absolute;right:-30px;bottom:-60px;width:150px;height:150px;border-radius:50%;border:18px solid rgba(255,255,255,.1)}
+.the-bai .nhan{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700}
+.the-bai .qr-nho{position:relative;z-index:1;border:0;background:#fff;border-radius:10px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.the-bai .qr-nho img{width:36px;height:36px;image-rendering:pixelated}
+.the-bai .than{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.the-bai h3{margin:0 0 6px;font-size:19px;line-height:1.3}
+.the-bai h3 a{color:var(--muc);text-decoration:none}
+.the-bai p{margin:0 0 14px;color:var(--phu);font-size:14.5px;flex:1}
+.the-bai .hanh{display:flex;gap:8px;flex-wrap:wrap}
+.the-bai .hanh a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:14.5px;border-radius:10px;padding:9px 10px}
+.the-bai .vao{background:var(--m);color:#fff}
+.the-bai .lam{background:color-mix(in srgb,var(--m) 12%,#fff);color:var(--m)}
+.rong{background:#fff;border:2px dashed var(--vien);border-radius:var(--bo);padding:26px;text-align:center;color:var(--phu)}
+.rong b{display:block;color:var(--muc);font-size:16px;margin-bottom:2px}
+
+/* Khu mã QR làm bài */
+.khu-qr{margin-top:44px;background:#fff;border-radius:22px;box-shadow:var(--bong);padding:24px;border:1px solid var(--vien)}
+.khu-qr .tieu{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.khu-qr .tieu .bieu{width:48px;height:48px;border-radius:14px;background:#fff4dc;display:grid;place-items:center;font-size:24px}
+.khu-qr h2{margin:0;font-size:22px;color:var(--chinh-dam)}
+.khu-qr .tieu p{margin:0;color:var(--phu);font-size:14.5px}
+.luoi-qr{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+@media(max-width:520px){.luoi-qr{grid-template-columns:1fr 1fr;gap:10px}.khu-qr{padding:16px}}
+.o-qr{--m:var(--l11);border:1px solid var(--vien);border-radius:16px;padding:12px;text-align:center;background:linear-gradient(#fff,#fafcfb);cursor:zoom-in;transition:border-color .15s}
+.o-qr:hover{border-color:var(--m)}
+.o-qr img{width:100%;max-width:170px;image-rendering:pixelated;display:block;margin:0 auto}
+.o-qr .lop{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--m);border-radius:999px;padding:1px 10px;margin-top:6px}
+.o-qr b{display:block;font-size:14.5px;line-height:1.35;margin-top:6px}
+.o-qr a{font-size:13px}
+
+/* Cách học */
+.cach-hoc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.buoc{background:#fff;border-radius:var(--bo);padding:16px 18px;border:1px solid var(--vien)}
+.buoc i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--chinh-nhat);color:var(--chinh-dam);font-weight:800;margin-bottom:6px}
+.buoc b{display:block}
+.buoc span{font-size:14px;color:var(--phu)}
+@media(max-width:760px){.cach-hoc{grid-template-columns:1fr}}
+.gv-link{text-align:center;margin:30px 0 0;font-size:14px;color:var(--phu)}
+.gv-link a{margin:0 6px}
+</style>
 </head>
 <body>
-<header class="dau">
+<script src="assets/config.js"></script>
+<script src="assets/khung.js"></script>
+
+<header class="dau hero">
   <div class="khung">
-    <p class="nho" id="truong"></p>
-    <h1>Học liệu Địa lí</h1>
-    <p id="gv"></p>
+    <div>
+      <p class="nho" id="nam-hoc">Môn Địa lí</p>
+      <h1>Học liệu <em>Địa lí</em></h1>
+      <p class="gioi-thieu" id="gioi-thieu">Bài học, video và bài tập luyện tập dành cho học sinh.</p>
+      <div class="nut-hang">
+        <a class="nut" href="#lam-bai">▦ Quét mã làm bài tập</a>
+        <a class="nut phu" href="#lop-11">Xem bài học →</a>
+      </div>
+    </div>
+    <div class="qr-trang" id="qr-trang" title="Bấm để phóng to">
+      <img alt="Mã QR mở trang học liệu">
+      <b>Mở trang này trên điện thoại</b>
+      <small>Bấm để phóng to khi chiếu</small>
+    </div>
   </div>
 </header>
+
 <main class="khung">
-  <section class="the">
-    <h2>Bài học &amp; ôn luyện</h2>
-    <p class="mo" style="margin-top:-4px">Chọn bài để xem lại kiến thức và làm bài tập. Điểm của em được gửi cho cô để theo dõi tiến bộ.</p>
-    <div class="luoi" id="ds-bai"></div>
+  <nav class="khoi-chon" id="khoi-chon" aria-label="Chọn khối lớp"></nav>
+  <div id="cac-khu"></div>
+
+  <section class="khu-qr" id="lam-bai">
+    <div class="tieu"><div class="bieu">📱</div><div><h2>Quét mã QR để làm bài tập</h2>
+      <p>Mở Camera hoặc Zalo trên điện thoại, hướng vào mã. Bấm vào mã để phóng to khi chiếu lên bảng.</p></div></div>
+    <div class="luoi-qr" id="luoi-qr"></div>
   </section>
-  <p class="mo" style="text-align:center;margin:30px 0"><a href="thong-ke/">Trang thống kê dành cho giáo viên</a></p>
+
+  <section class="cach-hoc">
+    <div class="buoc"><i>1</i><b>Xem bài học</b><span>Slide bài giảng, hình – bảng số liệu SGK và video mở rộng.</span></div>
+    <div class="buoc"><i>2</i><b>Làm bài tập</b><span>Quét mã QR hoặc bấm “Làm bài tập”. Làm xong thấy ngay điểm và đáp án.</span></div>
+    <div class="buoc"><i>3</i><b>Cô theo dõi tiến bộ</b><span>Kết quả gửi về cho cô để biết phần nào cần ôn lại.</span></div>
+  </section>
+
+  <p class="gv-link">Dành cho giáo viên: <a href="thong-ke/">Thống kê kết quả</a> · <a href="luyen-tap/chieu.html">Màn hình chiếu phiếu luyện tập</a></p>
 </main>
-<script src="assets/config.js"></script>
+
+<script src="luyen-tap/qrcode.js"></script>
 <script>
-  document.getElementById("truong").textContent = CAU_HINH.TRUONG;
-  document.getElementById("gv").textContent = CAU_HINH.GIAO_VIEN;
-  document.getElementById("ds-bai").innerHTML = CAU_HINH.BAI_HOC.map(b =>
-    `<a class="bai" href="${b.id}/"><span class="nhan">${b.lop}</span><h3>${b.ten}</h3><p>${b.moTa}</p></a>`).join("");
+(function () {
+  var C = CAU_HINH, $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  $("nam-hoc").textContent = "Môn Địa lí" + (C.NAM_HOC ? " · Năm học " + C.NAM_HOC : "");
+  $("gioi-thieu").textContent = (C.GIAO_VIEN ? C.GIAO_VIEN + " – " : "") + C.TRUONG + ", " + (C.DIA_PHUONG || "TP. Đà Nẵng") +
+    ". Bài học, video và bài tập luyện tập dành cho học sinh lớp 10, 11, 12.";
+
+  // QR mở trang chủ
+  var urlNha = diaChiTrang("");
+  $("qr-trang").querySelector("img").src = anhQR(urlNha, 6);
+  $("qr-trang").onclick = function () { moQR(urlNha, "Học liệu Địa lí", "Quét để mở trang học liệu trên điện thoại."); };
+
+  var KHOI = [
+    { so: 10, ten: "Lớp 10", mo: "Địa lí tự nhiên đại cương" },
+    { so: 11, ten: "Lớp 11", mo: "Kinh tế – xã hội thế giới" },
+    { so: 12, ten: "Lớp 12", mo: "Địa lí Việt Nam" }
+  ];
+  var theoKhoi = function (k) { return C.BAI_HOC.filter(function (b) { return String(b.lop).indexOf(String(k.so)) >= 0; }); };
+
+  $("khoi-chon").innerHTML = KHOI.map(function (k) {
+    var n = theoKhoi(k).length;
+    return '<a class="khoi-o k' + k.so + '" href="#lop-' + k.so + '"><div class="so">' + k.so + '</div><div><b>' + k.ten + '</b><span>' +
+      (n ? n + " bài học / ôn tập" : "Đang cập nhật") + '</span></div></a>';
+  }).join("");
+
+  $("cac-khu").innerHTML = KHOI.map(function (k) {
+    var ds = theoKhoi(k);
+    return '<section class="khu k' + k.so + '" id="lop-' + k.so + '"><div class="khu-dau"><div class="vach"></div><h2>' + k.ten +
+      '</h2><span class="mo">' + k.mo + '</span><span class="dem">' + ds.length + ' mục</span></div>' +
+      (ds.length ? '<div class="luoi-bai">' + ds.map(function (b) {
+        var lam = b.lamBai ? diaChiTrang(b.lamBai) : "";
+        var nen = b.anh ? ' style="background:linear-gradient(135deg,color-mix(in srgb,var(--m) 80%,transparent),rgba(0,0,0,.25)),url(\'' + esc(b.anh) + '\')"' : "";
+        return '<article class="the-bai"><div class="dai"' + nen + '><span class="nhan">' + esc(b.loai || "Bài học") + '</span>' +
+          (lam ? '<button class="qr-nho" data-url="' + esc(lam) + '" data-ten="' + esc(b.ten) + '" title="Mã QR làm bài tập"><img alt="" src="' + anhQR(lam, 2) + '"></button>' : "") +
+          '</div><div class="than"><h3><a href="' + esc(b.id) + '/">' + esc(b.ten) + '</a></h3><p>' + esc(b.moTa) + '</p><div class="hanh">' +
+          (b.loai === "Ôn tập" ? "" : '<a class="vao" href="' + esc(b.id) + '/">Vào bài học</a>') +
+          (b.lamBai ? '<a class="' + (b.loai === "Ôn tập" ? "vao" : "lam") + '" href="' + esc(b.lamBai) + '">Làm bài tập</a>' : "") +
+          '</div></div></article>';
+      }).join("") + '</div>' : '<div class="rong"><b>Bài học đang được cô cập nhật</b>Các em quay lại sau nhé.</div>') + '</section>';
+  }).join("");
+
+  var coBai = C.BAI_HOC.filter(function (b) { return b.lamBai; });
+  $("luoi-qr").innerHTML = coBai.length ? coBai.map(function (b) {
+    var url = diaChiTrang(b.lamBai), so = (String(b.lop).match(/1[012]/) || ["11"])[0];
+    return '<div class="o-qr k' + so + '" data-url="' + esc(url) + '" data-ten="' + esc(b.ten) + '" title="Bấm để phóng to"><img alt="Mã QR ' + esc(b.ten) + '" src="' + anhQR(url, 5) + '">' +
+      '<span class="lop">' + esc(b.lop) + '</span><b>' + esc(b.ten) + '</b><a href="' + esc(b.lamBai) + '">Mở trên máy này</a></div>';
+  }).join("") : '<p class="mo">Chưa có bài tập.</p>';
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    var o = e.target.closest("[data-url]"); if (!o) return;
+    moQR(o.dataset.url, o.dataset.ten, "Quét mã để làm bài tập. Làm xong em thấy ngay điểm và đáp án.");
+  });
+})();
 </script>
 </body>
 </html>
