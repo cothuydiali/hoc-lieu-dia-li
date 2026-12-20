@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn hình chiếu – Luyện tập cuối bài</title>
+<link rel="stylesheet" href="lt.css">
+<style>
+body{font-size:20px}
+.khung{max-width:1280px}
+.cai{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.cai>div{flex:1;min-width:160px}
+.cai input,.cai select{margin:2px 0}
+.chinh{display:grid;grid-template-columns:340px 1fr;gap:16px}
+@media(max-width:800px){.chinh{grid-template-columns:1fr}}
+.qr img{width:100%;max-width:300px;display:block;margin:0 auto}
+.link{font-size:14px;word-break:break-all;text-align:center;color:#4b5d55}
+.so-lon{font-size:84px;font-weight:800;color:#1f6f50;line-height:1;text-align:center}
+.hang{display:flex;gap:16px}.hang>.the{flex:1;text-align:center}
+.thanh{height:12px;background:#eee;border-radius:6px;overflow:hidden;margin:4px 0 2px}
+.thanh i{display:block;height:100%;background:#d9534f}
+.ysai{padding:8px 0;border-bottom:1px solid #eee}
+.ysai small{color:#6a7b73;font-size:15px}
+.ten-hs{columns:3;font-size:16px}
+.ten-hs div{break-inside:avoid;padding:2px 0}
+.an{display:none}
+</style>
+</head>
+<body>
+<header class="dau"><div class="khung"><p class="nho">Màn hình chiếu của giáo viên</p><h1 id="tieu-de">Luyện tập cuối bài</h1></div></header>
+<main class="khung">
+  <section class="the cai">
+    <div><label>Phiếu</label><select id="phieu"></select></div>
+    <div><label>Lớp</label><select id="lop"></select></div>
+    <div><label>Mã giáo viên</label><input id="ma" type="password" placeholder="mã trong Apps Script"></div>
+    <div style="flex:0 0 160px"><button class="nut" id="xem">Mở phiếu</button></div>
+  </section>
+  <div class="chinh an" id="chinh">
+    <section class="the qr"><h2 class="giua">Quét mã để làm bài</h2><img id="qr" alt="Mã QR"><p class="link" id="link"></p></section>
+    <div>
+      <div class="hang">
+        <section class="the"><div class="mo">Đã nộp</div><div class="so-lon" id="so-nop">0</div></section>
+        <section class="the"><div class="mo">Điểm trung bình</div><div class="so-lon" id="tb">–</div></section>
+        <section class="the"><div class="mo">Từ 8 điểm</div><div class="so-lon" id="gioi">–</div></section>
+      </div>
+      <section class="the"><h2>Ý sai nhiều nhất</h2><div id="ds-sai"><p class="mo">Chưa có bài nộp.</p></div></section>
+      <section class="the"><label><input type="checkbox" id="hien-ten" style="width:auto"> Hiện tên học sinh</label><div id="ds-ten" class="ten-hs an"></div>
+        <p class="mo" id="cap-nhat"></p></section>
+    </div>
+  </div>
+</main>
+<script src="../assets/config.js" onerror="window.CAU_HINH={}"></script>
+<script src="phieu/danh-sach.js"></script>
+<script src="lt.js"></script>
+<script src="qrcode.js"></script>
+<script>
+var CH = (typeof CAU_HINH !== "undefined" && CAU_HINH) || {}, $ = function (id) { return document.getElementById(id); };
+var DS_LOP = CH.LOP || ["11/9", "11/11", "11/12", "11/13"];
+var q = new URLSearchParams(location.search), DEMO = q.get("demo") === "1";
+var P, DSY, hen, demoRows = [];
+$("phieu").innerHTML = DANH_SACH_PHIEU.map(function (p) { return '<option value="' + p.id + '">' + esc(p.ten) + '</option>'; }).join("");
+$("lop").innerHTML = DS_LOP.map(function (l) { return '<option>' + l + '</option>'; }).join("");
+$("ma").value = localStorage.getItem("lt-ma-gv") || "";
+if (q.get("p")) $("phieu").value = q.get("p");
+if (q.get("lop")) $("lop").value = q.get("lop");
+$("hien-ten").onchange = function () { $("ds-ten").classList.toggle("an", !this.checked); };
+$("xem").onclick = function () {
+  localStorage.setItem("lt-ma-gv", $("ma").value.trim());
+  taiPhieu($("phieu").value).then(function (p) {
+    P = p; DSY = danhSachY(P); $("tieu-de").textContent = P.ten + " – lớp " + $("lop").value;
+    var url = new URL("index.html?p=" + P.id + "&lop=" + encodeURIComponent($("lop").value) + "&o=lop", location.href).href;
+    var qr = qrcode(0, "M"); qr.addData(url); qr.make(); $("qr").src = qr.createDataURL(10, 2);
+    $("link").textContent = url; $("chinh").classList.remove("an");
+    clearInterval(hen); demoRows = []; layDuLieu(); hen = setInterval(layDuLieu, 8000);
+  });
+};
+function layDuLieu() {
+  if (DEMO) { taoDemo(); veThongKe(demoRows); return; }
+  if (!CH.SCRIPT_URL) { $("cap-nhat").textContent = "Chưa có SCRIPT_URL trong assets/config.js. Thêm ?demo=1 vào địa chỉ để xem thử."; return; }
+  fetch(CH.SCRIPT_URL + "?key=" + encodeURIComponent($("ma").value.trim()) + "&bai=" + encodeURIComponent(P.ten))
+    .then(function (r) { return r.json(); })
+    .then(function (o) { if (!o.ok) { $("cap-nhat").textContent = o.loi; return; } veThongKe(o.rows); })
+    .catch(function () { $("cap-nhat").textContent = "Mất kết nối, đang thử lại…"; });
+}
+function veThongKe(rows) {
+  var homNay = new Date().toDateString(), lop = $("lop").value, daCo = {}, bai = [];
+  rows.forEach(function (r) {   // [thời gian, bài, họ tên, lớp, hình thức, đề, điểm, gốc, tối đa, giây, chi tiết]
+    if (new Date(r[0]).toDateString() !== homNay || String(r[3]) !== lop || r[4] !== "Trên lớp") return;
+    var k = String(r[2]).toLowerCase(); if (daCo[k]) return; daCo[k] = 1;   // chỉ lấy lần nộp đầu tiên
+    bai.push({ ten: r[2], diem: +r[6], ct: giaiMaChiTiet(r[10]) });
+  });
+  $("so-nop").textContent = bai.length;
+  $("tb").textContent = bai.length ? (bai.reduce(function (s, b) { return s + b.diem; }, 0) / bai.length).toFixed(1).replace(".", ",") : "–";
+  $("gioi").textContent = bai.length ? bai.filter(function (b) { return b.diem >= 8; }).length : "–";
+  var tk = DSY.map(function (y) {
+    var sai = 0, chon = {};
+    bai.forEach(function (b) { var c = b.ct[y.id]; if (c && !c.dung) { sai++; chon[c.chon] = (chon[c.chon] || 0) + 1; } });
+    var hay = Object.keys(chon).sort(function (a, b) { return chon[b] - chon[a]; })[0];
+    return { y: y, sai: sai, hay: hay, soHay: hay ? chon[hay] : 0 };
+  }).filter(function (t) { return t.sai; }).sort(function (a, b) { return b.sai - a.sai; }).slice(0, 5);
+  $("ds-sai").innerHTML = !bai.length ? '<p class="mo">Chưa có bài nộp.</p>' : !tk.length ? '<p>Cả lớp làm đúng hết các ý!</p>' : tk.map(function (t) {
+    var pt = Math.round(t.sai / bai.length * 100);
+    return '<div class="ysai"><b>' + esc(t.y.nhan) + '</b> – ' + pt + '% sai<div class="thanh"><i style="width:' + pt + '%"></i></div>' +
+      '<small>Đáp án: <b>' + esc(t.y.dung) + '</b> · Hay chọn nhầm: “' + esc(t.hay) + '” (' + t.soHay + ' em)</small></div>';
+  }).join("");
+  $("ds-ten").innerHTML = bai.map(function (b) { return '<div>' + esc(b.ten) + ' – ' + String(b.diem).replace(".", ",") + '</div>'; }).join("");
+  $("cap-nhat").textContent = "Cập nhật lúc " + new Date().toLocaleTimeString("vi-VN") + (DEMO ? " (dữ liệu giả để xem thử)" : " · tự làm mới 8 giây/lần");
+}
+function taoDemo() {   // mỗi lần làm mới thêm 1–3 bài nộp giả
+  var ho = ["Nguyễn", "Trần", "Lê", "Phạm", "Võ"], ten = ["An", "Bình", "Chi", "Dũng", "Hà", "Khoa", "Linh", "My", "Nam", "Thảo"];
+  for (var n = 0; n < 1 + Math.floor(Math.random() * 3) && demoRows.length < 40; n++) {
+    var kq = DSY.map(function (y) {
+      var dung = Math.random() > (y.id === "1b" ? 0.55 : y.id === "4" ? 0.45 : 0.15);
+      return { id: y.id, dung: dung, chon: dung ? y.dung : (y.id === "1b" ? "GDP" : y.id === "4" ? "Trung Quốc > Hoa Kỳ > Việt Nam > Ấn Độ" : "khác") };
+    });
+    var d = kq.filter(function (y) { return y.dung; }).length;
+    demoRows.push([new Date().toISOString(), P.ten, ho[demoRows.length % 5] + " " + ten[demoRows.length % 10] + " " + demoRows.length, $("lop").value, "Trên lớp", P.id,
+      Math.round(d / DSY.length * 100) / 10, d, DSY.length, 300, maHoaChiTiet(kq)]);
+  }
+}
+</script>
+</body>
+</html>

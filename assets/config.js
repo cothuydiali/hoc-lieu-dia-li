@@ -13,6 +13,8 @@ const CAU_HINH = {
   // Danh sách bài học hiện trên trang chủ. Thêm bài mới: thêm 1 dòng + 1 thư mục cùng tên.
   BAI_HOC: [
     { id: "dia11-on-tap-hk1", lop: "Lớp 11", ten: "Ôn tập học kì 1",
-      moTa: "Mỹ La-tinh · EU · Đông Nam Á · ASEAN · Kĩ năng số liệu – biểu đồ. 55 câu theo cấu trúc đề mới." }
+      moTa: "Mỹ La-tinh · EU · Đông Nam Á · ASEAN · Kĩ năng số liệu – biểu đồ. 55 câu theo cấu trúc đề mới." },
+    { id: "luyen-tap", lop: "Lớp 11", ten: "Luyện tập cuối bài",
+      moTa: "Phiếu 5–7 phút sau mỗi bài: điền từ, nối cột, phân loại, sắp xếp. Bài 15 Tây Nam Á." }
   ]
 };

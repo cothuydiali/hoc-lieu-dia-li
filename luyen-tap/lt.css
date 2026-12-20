@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f6f4;color:#1d2b24;font-size:17px;line-height:1.45}
+.khung{max-width:720px;margin:0 auto;padding:14px}
+.dau{background:#1f6f50;color:#fff;padding:14px 0 12px}
+.dau h1{font-size:20px;margin:2px 0}
+.dau .nho{opacity:.85;font-size:14px;margin:0}
+.the{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.the h2{font-size:17px;margin:0 0 6px}
+.yc{color:#4b5d55;font-size:15px;margin:0 0 10px}
+button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+.nut{background:#1f6f50;color:#fff;border-radius:10px;padding:12px 18px;font-weight:600;width:100%;font-size:18px}
+.nut.phu{background:#e3efe9;color:#1f6f50}
+.nut:disabled{opacity:.5}
+input,select{font:inherit;padding:10px;border:1px solid #c5d3cc;border-radius:8px;width:100%;margin:4px 0 10px;background:#fff}
+label{font-weight:600;font-size:15px}
+/* điền từ */
+.doan{line-height:2.2}
+.trong{display:inline-block;min-width:88px;padding:2px 10px;margin:0 2px;border-bottom:2px solid #1f6f50;background:#eef5f1;border-radius:6px;color:#1f6f50;font-weight:600;line-height:1.5;vertical-align:baseline}
+.trong.chon{outline:3px solid #f0a500}
+.nganhang{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#fff;border:2px solid #1f6f50;color:#1f6f50;border-radius:20px;padding:7px 14px;font-weight:600}
+.chip.dung-roi{opacity:.3}
+/* nối */
+.noi{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.cot{display:flex;flex-direction:column;gap:8px}
+.o{background:#f7faf8;border:2px solid #c5d3cc;border-radius:10px;padding:10px;text-align:left;font-size:15px;position:relative;min-height:52px}
+.o.chon{border-color:#f0a500;background:#fff8e6}
+.o .so{position:absolute;top:-8px;right:-6px;width:22px;height:22px;border-radius:50%;color:#fff;font-size:13px;line-height:22px;text-align:center;font-weight:700}
+/* phân loại */
+.muc{border:1px solid #dde6e1;border-radius:10px;padding:10px;margin-bottom:8px}
+.muc p{margin:0 0 8px}
+.lua{display:flex;gap:8px}
+.lua button{flex:1;padding:9px 6px;border-radius:8px;border:2px solid #c5d3cc;background:#fff;font-size:15px}
+.lua button.chon{border-color:#1f6f50;background:#1f6f50;color:#fff}
+/* sắp xếp */
+.day{display:flex;flex-direction:column;gap:6px;min-height:50px;border:2px dashed #c5d3cc;border-radius:10px;padding:8px;margin-bottom:10px}
+.day .o{min-height:auto}
+.day .rong{color:#8a9a92;font-size:14px;margin:6px}
+/* kết quả */
+.dung{border-color:#2e9d5b!important;background:#e8f7ee!important}
+.sai{border-color:#d9534f!important;background:#fdecea!important}
+.dapan{display:block;font-size:13px;color:#2e9d5b;font-weight:600;margin-top:4px}
+.trong.dung{color:#2e9d5b}.trong.sai{color:#d9534f;text-decoration:line-through}
+.diem{font-size:44px;font-weight:800;color:#1f6f50;text-align:center;margin:4px 0}
+.giua{text-align:center}
+.mo{color:#6a7b73;font-size:14px}
+.tb{padding:10px;border-radius:8px;background:#fff8e6;font-size:14px;margin:8px 0}
+.khoa{pointer-events:none}
