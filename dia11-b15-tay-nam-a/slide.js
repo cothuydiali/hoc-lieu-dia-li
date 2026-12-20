@@ -1,7 +1,6 @@
-/* Khung trình chiếu slide + menu dọc. Slide là ảnh slide/01.jpg … (xuất từ giáo án PowerPoint).
+/* Khung trình chiếu slide + menu dọc. Web chỉ giữ slide nội dung/kết luận (bỏ trò chơi, phiếu trống, đồng hồ, slide 1 video cũ, 36 cảm ơn, 37/41/42 điền khuyết). Slide là ảnh slide/01.jpg … (xuất từ giáo án PowerPoint).
    <div class="slide" data-tu="5" data-den="11"></div>  hoặc  data-tu="23-27,37-42" */
 (function () {
-  var TONG = 42;
   var ten = function (n) { return "slide/" + (n < 10 ? "0" : "") + n + ".jpg"; };
   function danhSach(el) {
     var t = el.dataset.tu, d = +el.dataset.den, ds = [];
@@ -34,7 +33,7 @@
 
   // Trình chiếu cả bài: khung ẩn, mở toàn màn hình
   var ca = document.createElement("div"); ca.className = "slide"; ca.style.display = "none"; document.body.appendChild(ca);
-  var tat = []; for (var i = 2; i <= TONG; i++) tat.push(i);   // bỏ slide 1 (video cũ trong pptx)
+  var tat = []; document.querySelectorAll("main .slide").forEach(function (el) { tat = tat.concat(danhSach(el)); });   // đúng các slide đã chọn, theo thứ tự mục
   tao(ca, tat);
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement) ca.style.display = "none"; });
   var nut = document.getElementById("chieu-ca-bai");
