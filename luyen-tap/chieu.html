@@ -57,6 +57,9 @@ body{font-size:20px}
 <script src="qrcode.js"></script>
 <script>
 var CH = (typeof CAU_HINH !== "undefined" && CAU_HINH) || {}, $ = function (id) { return document.getElementById(id); };
+/* Google Sheet hay tự đổi lớp "11/9" thành ngày → đổi lại "ngày/tháng" theo giờ Việt Nam */
+  function chuanLop(v) { var s = String(v == null ? "" : v).trim(); if (!/^\d{4}-\d{2}-\d{2}T/.test(s)) return s;
+    var d = new Date(new Date(s).getTime() + 7 * 3600 * 1000); return isNaN(d) ? s : d.getUTCDate() + "/" + (d.getUTCMonth() + 1); }
 var DS_LOP = CH.LOP || ["11/9", "11/11", "11/12", "11/13"];
 var q = new URLSearchParams(location.search), DEMO = q.get("demo") === "1";
 var P, DSY, hen, demoRows = [];
