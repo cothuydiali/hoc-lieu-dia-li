@@ -1,31 +1,40 @@
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
 
 :root{
-  --nen:#f4f1ea; --giay:#fffdf8; --muc:#1f2a24; --phu:#5d6b63; --vien:#ddd6c8;
-  --chinh:#1f6f5c; --chinh-dam:#164f42; --chinh-nhat:#e3efe9;
-  --cam:#c8692b; --cam-nhat:#f8e7da; --do:#b3362b; --do-nhat:#f7e0dd; --xanh:#2c6e3f; --xanh-nhat:#e1f0e4;
-  --bo:14px; --bong:0 1px 2px rgba(31,42,36,.06),0 4px 14px rgba(31,42,36,.06);
+  --nen:#f3f6f4; --giay:#ffffff; --muc:#16231e; --phu:#5b6b64; --vien:#dfe7e3;
+  --chinh:#0d7a62; --chinh-dam:#0b4f41; --chinh-nhat:#e2f2ec;
+  --cam:#d0732e; --cam-nhat:#fbeadc; --do:#c0392b; --do-nhat:#f9e1de; --xanh:#2c7a46; --xanh-nhat:#e2f3e7;
+  --l10:#2f6fb5; --l11:#0d7a62; --l12:#c4572a;
+  --bo:16px; --bong:0 1px 2px rgba(22,35,30,.05),0 8px 24px rgba(22,35,30,.07);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 a{color:var(--chinh)}
 img{max-width:100%;height:auto}
-.khung{max-width:880px;margin:0 auto;padding:0 16px}
+.khung{max-width:960px;margin:0 auto;padding:0 16px}
 
-/* Đầu trang */
-.dau{background:var(--chinh-dam);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
-.dau::after{content:"";position:absolute;inset:0;background:
-  repeating-radial-gradient(circle at 85% 120%,rgba(255,255,255,.07) 0 1px,transparent 1px 22px);pointer-events:none}
-.dau .nho{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0}
-.dau h1{margin:4px 0 4px;font-size:clamp(24px,5vw,34px);line-height:1.2;font-weight:800}
-.dau p{margin:0;opacity:.9}
+/* Đầu trang: nền xanh có đường đồng mức như bản đồ địa hình */
+.dau{background:linear-gradient(135deg,#0b4f41 0%,#0d7a62 60%,#12917a 100%);color:#fff;padding:26px 0 30px;position:relative;overflow:hidden}
+.dau::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220' viewBox='0 0 420 220'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M-20 180c60-40 120 20 190-20s110-70 180-30 80 40 100 20'/%3E%3Cpath d='M-20 150c70-40 130 10 200-25s110-60 170-25 70 30 100 10'/%3E%3Cpath d='M-20 120c60-30 140 0 200-30s120-50 170-20 70 20 100 5'/%3E%3Cpath d='M-20 90c70-25 130-5 200-30s110-40 170-15 70 15 100 0'/%3E%3Cpath d='M-20 60c80-20 130-10 200-30s110-30 170-10 70 10 100-5'/%3E%3Cpath d='M-20 30c80-15 140-10 200-25s110-20 170-5 70 5 100-8'/%3E%3C/g%3E%3C/svg%3E") 0 0/420px 220px}
+.dau::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(242,181,68,.28),transparent 70%);pointer-events:none}
+.dau>*{position:relative;z-index:1}
+.dau .nho{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:0;font-weight:600}
+.dau h1{margin:6px 0 6px;font-size:clamp(24px,4.6vw,36px);line-height:1.2;font-weight:800}
+.dau p{margin:0;opacity:.92}
 .dau a.ve{color:#fff;opacity:.85;text-decoration:none;font-size:14px}
 .dau a.ve:hover{opacity:1;text-decoration:underline}
+.vet{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;margin:0 0 10px}
+.vet a{color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 11px}
+.vet a:hover{background:rgba(255,255,255,.26)}
+.vet span{opacity:.6}
+.chip-dau{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip-dau span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-size:13.5px}
 
 /* Thẻ */
 .the{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);box-shadow:var(--bong);padding:20px;margin:18px 0}
-.the h2{margin:0 0 10px;font-size:20px}
+.the h2{margin:0 0 10px;font-size:20px;color:var(--chinh-dam)}
 .the h3{margin:0 0 8px;font-size:17px}
 .mo{color:var(--phu);font-size:14px}
 

@@ -1,0 +1,39 @@
+/* ====== KHUNG CHUNG: thanh tên trường + nút Trang chủ + chân trang + hộp mã QR ======
+   Dùng cho mọi trang (kể cả trang luyện tập). Nội dung do assets/khung.js tự chèn. */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
+:root{--k-xanh:#0d5c4c;--k-xanh-dam:#083f34;--k-vang:#f2b544;--k-muc:#16231e;--k-phu:#5b6b64;--k-vien:#dfe7e3}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+
+.k-thanh{background:#fff;border-bottom:1px solid var(--k-vien);position:relative;z-index:30}
+.k-thanh .k-trong{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.k-logo{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2fa58a,var(--k-xanh-dam));display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.k-logo svg{width:24px;height:24px}
+.k-truong{flex:1;min-width:0;line-height:1.2;text-decoration:none;color:var(--k-muc)}
+.k-truong b{display:block;font-size:15px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--k-xanh-dam);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-truong span{display:block;font-size:12.5px;color:var(--k-phu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-nha{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;background:var(--k-xanh);color:#fff!important;text-decoration:none!important;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .15s,transform .15s}
+.k-nha:hover{background:var(--k-xanh-dam);transform:translateY(-1px)}
+.k-nha svg{width:18px;height:18px}
+.k-nha.dang{background:#e7f1ed;color:var(--k-xanh)!important;pointer-events:none}
+@media(max-width:520px){.k-truong b{font-size:13px}.k-nha span{display:none}.k-nha{padding:9px}}
+
+/* Nút Trang chủ nổi (luôn thấy khi cuộn trên điện thoại) */
+.k-nha-noi{position:fixed;right:14px;bottom:14px;z-index:40;width:50px;height:50px;border-radius:50%;background:var(--k-xanh);color:#fff;display:none;place-items:center;box-shadow:0 6px 18px rgba(8,63,52,.35)}
+.k-nha-noi svg{width:24px;height:24px}
+.k-nha-noi.hien{display:grid}
+
+.k-chan{margin-top:40px;background:var(--k-xanh-dam);color:rgba(255,255,255,.85);font-size:14px}
+.k-chan .k-trong{max-width:1180px;margin:0 auto;padding:22px 16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+.k-chan b{color:#fff}
+.k-chan a{color:var(--k-vang)}
+
+/* Hộp mã QR phóng to (để chiếu lên bảng) */
+.k-qr-nen{position:fixed;inset:0;z-index:60;background:rgba(6,30,24,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.k-qr-nen.hien{display:flex}
+.k-qr-hop{background:#fff;border-radius:20px;padding:22px 22px 18px;text-align:center;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.k-qr-hop h3{margin:0 0 4px;font-size:20px;color:var(--k-xanh-dam)}
+.k-qr-hop p{margin:0 0 12px;color:var(--k-phu);font-size:14px}
+.k-qr-hop img{width:100%;max-width:340px;image-rendering:pixelated;display:block;margin:0 auto;border-radius:10px}
+.k-qr-hop .k-link{font-size:12.5px;word-break:break-all;color:var(--k-phu);margin:10px 0}
+.k-qr-hop button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 22px;background:var(--k-xanh);color:#fff;cursor:pointer}
+@media print{.k-thanh,.k-chan,.k-nha-noi{display:none!important}}

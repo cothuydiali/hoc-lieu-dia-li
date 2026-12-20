@@ -6,15 +6,25 @@ const CAU_HINH = {
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzWLcz0Iq5XttgtawhV6zKBV1kFKss5rDgLGXcfGo-hLe2VpdXHcSiJhztaU3O4SxCZ/exec",
   GIAO_VIEN: "Cô Lê Thị Thanh Thủy",
   TRUONG: "Trường THPT Nguyễn Duy Hiệu",
+  DIA_PHUONG: "TP. Đà Nẵng",
+  NAM_HOC: "2026 – 2027",
+  // Địa chỉ trang web trên GitHub (dùng để tạo mã QR khi mở trang ngay trên máy tính)
+  TRANG_WEB: "https://cothuydiali.github.io/hoc-lieu-dia-li/",
 
   // Gợi ý trong ô "Lớp" (học sinh vẫn gõ được lớp khác). Sửa cho đúng các lớp cô dạy.
   LOP: ["11/9", "11/11", "11/12", "11/13"],
 
-  // Danh sách bài học hiện trên trang chủ. Thêm bài mới: thêm 1 dòng + 1 thư mục cùng tên.
+  // Danh sách bài học hiện trên trang chủ, tự xếp vào khu vực Lớp 10 / 11 / 12 theo ô "lop".
+  // Thêm bài mới: thêm 1 dòng + 1 thư mục cùng tên với id.
+  //   loai:   "Bài học" hoặc "Ôn tập" (nhãn trên thẻ)
+  //   lamBai: trang làm bài tập (mã QR trỏ vào đây). Bỏ trống nếu bài chưa có bài tập.
+  //   anh:    (không bắt buộc) ảnh nền nhỏ trên thẻ bài ở trang chủ.
   BAI_HOC: [
-    { id: "dia11-b15-tay-nam-a", lop: "Lớp 11", ten: "Bài 15. Tây Nam Á",
-      moTa: "Vị trí địa lí, tự nhiên, dân cư, xã hội · 4 video mở rộng · phiếu luyện tập cuối bài." },
-    { id: "dia11-on-tap-hk1", lop: "Lớp 11", ten: "Ôn tập học kì 1",
-      moTa: "Mỹ La-tinh · EU · Đông Nam Á · ASEAN · Kĩ năng số liệu – biểu đồ. 55 câu theo cấu trúc đề mới." }
+    { id: "dia11-b15-tay-nam-a", lop: "Lớp 11", loai: "Bài học", ten: "Bài 15. Tây Nam Á",
+      moTa: "Vị trí địa lí, tự nhiên, dân cư, xã hội · 4 video mở rộng · phiếu luyện tập cuối bài.",
+      lamBai: "luyen-tap/?p=dia11-tay-nam-a", anh: "dia11-b15-tay-nam-a/img/h15-1-tu-nhien.jpg" },
+    { id: "dia11-on-tap-hk1", lop: "Lớp 11", loai: "Ôn tập", ten: "Ôn tập học kì 1",
+      moTa: "Mỹ La-tinh · EU · Đông Nam Á · ASEAN · Kĩ năng số liệu – biểu đồ. 55 câu theo cấu trúc đề mới.",
+      lamBai: "dia11-on-tap-hk1/" }
   ]
 };
