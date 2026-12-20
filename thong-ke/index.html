@@ -68,7 +68,7 @@
   const napPhieu = (id) => { if (daNap[id] || !/^[a-z0-9-]+$/.test(id)) return; daNap[id] = 1; const s = document.createElement("script"); s.src = `../luyen-tap/phieu/${id}.js`; document.head.appendChild(s); };
   const vn = (x, n = 2) => String(Math.round(x * 10 ** n) / 10 ** n).replace(".", ",");
   const tat = (s, n = 110) => { const t = s.replace(/<table[\s\S]*?<\/table>/g, " [bảng số liệu] ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n) + "…" : t; };
-  const anTen = (t) => $("#an-ten").checked ? t.split(" ").map((w, i, a) => i === a.length - 1 ? w : w[0] + ".").join(" ") : t;
+  const anTen = (t) => $("#an-ten").checked ? t.trim().split(/\s+/).map((w) => w[0].toUpperCase()).join(".") : t;   // Trần Quỳnh Nhi → T.Q.N
 
   $("#bai").innerHTML = CAU_HINH.BAI_HOC.map((b) => `<option value="${b.id}" ${b.id === baiId ? "selected" : ""}>${b.lop} – ${b.ten}</option>`).join("");
   $("#bai").onchange = () => (location.search = "?bai=" + $("#bai").value);
@@ -88,7 +88,7 @@
       const r = await fetch(`${CAU_HINH.SCRIPT_URL}?action=thongke&bai=${encodeURIComponent(baiId)}&key=${encodeURIComponent(ma)}&t=${Date.now()}`);
       const j = await r.json();
       if (!j.ok) throw new Error(j.loi || "Lỗi");
-      tatCa = j.rows.map((r) => ({ tg: new Date(r[0]), bai: r[1], ten: String(r[2]), lop: String(r[3]), ht: r[4], de: r[5], diem: +r[6], giay: +r[9], ct: String(r[10] || "") }));
+      tatCa = j.rows.map((r) => ({ tg: new Date(r[0]), bai: r[1], ten: String(r[2]), lop: chuanLop(r[3]), ht: r[4], de: r[5], diem: +r[6], giay: +r[9], ct: String(r[10] || "") }));
       tatCa.filter((x) => x.ct.includes("=")).forEach((x) => napPhieu(x.de));
       const dsLop = [...new Set(tatCa.map((x) => x.lop))].sort();
       const cu = $("#loc-lop").value;
