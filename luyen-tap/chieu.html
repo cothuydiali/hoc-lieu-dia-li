@@ -87,7 +87,7 @@ function layDuLieu() {
 function veThongKe(rows) {
   var homNay = new Date().toDateString(), lop = $("lop").value, daCo = {}, bai = [];
   rows.forEach(function (r) {   // [thời gian, bài, họ tên, lớp, hình thức, đề, điểm, gốc, tối đa, giây, chi tiết]
-    if (new Date(r[0]).toDateString() !== homNay || String(r[3]) !== lop || r[4] !== "Trên lớp" || r[5] !== P.id) return;
+    if (new Date(r[0]).toDateString() !== homNay || chuanLop(r[3]) !== lop || r[4] !== "Trên lớp" || r[5] !== P.id) return;
     var k = String(r[2]).toLowerCase(); if (daCo[k]) return; daCo[k] = 1;   // chỉ lấy lần nộp đầu tiên
     bai.push({ ten: r[2], diem: +r[6], ct: giaiMaChiTiet(r[10]) });
   });
