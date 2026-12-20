@@ -12,6 +12,8 @@
   const DIEM_P2 = [0, 0.1, 0.25, 0.5, 1];
   const KHO_CHO = "dl_chua_gui";
   let hs = null, de = null, batDau = 0, demGio = null;
+  // Đề cố định (đo trước / đo sau): trang có BAI.deCoDinh, chọn đề bằng ?de=truoc | ?de=sau
+  let coDinh = null, maCoDinh = "";
 
   /* ---------- tiện ích ---------- */
   const tron = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n;
@@ -65,6 +67,7 @@
 
   /* ---------- màn hình bắt đầu ---------- */
   function veBatDau() {
+    if (BAI.deCoDinh) return veBatDauCoDinh();
     document.title = BAI.tieuDe;
     $("#tieu-de").textContent = BAI.tieuDe;
     $("#mo-ta").textContent = BAI.moTa;
@@ -87,16 +90,41 @@
     guiLai();
   }
 
+  function veBatDauCoDinh() {
+    maCoDinh = (new URLSearchParams(location.search).get("de") || "").toLowerCase();
+    coDinh = BAI.deCoDinh[maCoDinh] || null;
+    document.title = coDinh ? coDinh.ten : BAI.tieuDe;
+    $("#tieu-de").textContent = coDinh ? coDinh.ten : BAI.tieuDe;
+    $("#mo-ta").textContent = coDinh ? coDinh.moTa : "";
+    $("#ds-lop").innerHTML = CAU_HINH.LOP.map((l) => `<option value="${l}">`).join("");
+    if (coDinh && $("#ghi-chu-de")) $("#ghi-chu-de").innerHTML = coDinh.ghiChu || "";
+    try {
+      const cu = JSON.parse(localStorage.getItem("dl_hs") || "null");
+      if (cu) { $("#ho-ten").value = cu.hoTen; $("#lop").value = cu.lop; }
+    } catch (e) {}
+    if (!coDinh) {
+      $("#bat-dau").disabled = true;
+      $("#loi").textContent = "Em quét mã QR cô đưa để vào đúng bài kiểm tra nhé.";
+    } else if (localStorage.getItem("dl_da_nop_" + BAI.id + "_" + maCoDinh)) {
+      $("#loi").textContent = "Máy này đã nộp bài này rồi. Cô chỉ tính lần nộp đầu tiên của mỗi bạn.";
+    }
+    $("#bat-dau").onclick = batDauLam;
+    guiLai();
+  }
+
   function batDauLam() {
     const hoTen = $("#ho-ten").value.trim().replace(/\s+/g, " ");
     const lop = $("#lop").value.trim().toUpperCase().replace(/\s/g, "");
-    const hinhThuc = $("input[name=ht]:checked").value;
-    const loai = $("input[name=de]:checked").value;
+    const htChon = $("input[name=ht]:checked");
+    const hinhThuc = htChon ? htChon.value : "Trên lớp";
+    const deChon = $("input[name=de]:checked");
+    const loai = coDinh ? "do-" + maCoDinh : deChon.value;
     if (hoTen.split(" ").length < 2) return ($("#loi").textContent = "Em nhập đầy đủ họ và tên nhé.");
     if (!lop) return ($("#loi").textContent = "Em nhập lớp nhé (ví dụ 11/2).");
     hs = { hoTen, lop, hinhThuc };
     localStorage.setItem("dl_hs", JSON.stringify({ hoTen, lop }));
-    const L = BAI.deLuyen;
+    const L = BAI.deLuyen || {};
+    if (coDinh) { de = { loai, p1: coDinh.p1 || [], p2: coDinh.p2 || [], p3: coDinh.p3 || [] }; return veDe(); }
     de = { loai,
       p1: loai === "luyen" ? tronSo(BAI.p1).slice(0, L.p1) : ["p1", "tatca"].includes(loai) ? BAI.p1 : [],
       p2: loai === "luyen" ? tronSo(BAI.p2).slice(0, L.p2) : ["p2", "tatca"].includes(loai) ? BAI.p2 : [],
@@ -197,6 +225,15 @@
     const goi = { bai: BAI.id, hoTen: hs.hoTen, lop: hs.lop, hinhThuc: hs.hinhThuc, de: de.loai,
       diem: d10, diemGoc: tron(diem), toiDa: tron(toiDa), giay, chiTiet: chiTiet.join(";") };
     veKetQua(d10, theoPhan, theoCD, giay);
+    if (coDinh) {
+      localStorage.setItem("dl_da_nop_" + BAI.id + "_" + maCoDinh, "1");
+      $("#lam-lai").style.display = "none"; $("#nop").style.display = "none";
+      if (coDinh.anDapAn) {   // bài đo: không hiện đáp án để bạn khác chưa nộp không thấy
+        $("#de").innerHTML = `<div class="the"><p class="mo" style="margin:0">Bài đã nộp. Cô sẽ chữa bài cho cả lớp sau khi mọi bạn nộp xong.</p></div>`;
+        const xem = document.querySelector('#ket-qua a[href="#de"]'); if (xem) xem.style.display = "none";
+        const h2 = document.querySelector("#ket-qua h2"); if (h2) h2.textContent = "Em đã nộp bài!";
+      }
+    }
     $("#trang-thai").className = "trang-thai cho"; $("#trang-thai").textContent = "Đang gửi kết quả cho cô…";
     gui(goi).then((kq) => {
       const t = $("#trang-thai");
