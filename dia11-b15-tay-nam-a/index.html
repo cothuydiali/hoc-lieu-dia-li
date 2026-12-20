@@ -19,6 +19,36 @@ figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
 .vd p{margin:0;padding:10px 14px;font-size:15px}.vd b{color:var(--cam)}
 .ccau{border:1px dashed var(--vien);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
 .bang-ah{width:100%;border-collapse:collapse;font-size:15px}.bang-ah td,.bang-ah th{border:1px solid var(--vien);padding:8px;vertical-align:top;text-align:left}.bang-ah th{background:var(--chinh-nhat)}
+
+/* bố cục 2 cột + menu dọc */
+.bo-cuc{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.menu{position:sticky;top:12px;margin-top:18px;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:12px 8px;max-height:calc(100vh - 24px);overflow:auto}
+.menu b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--phu);padding:4px 10px 8px}
+.menu a{display:block;padding:7px 10px;border-radius:8px;color:var(--muc);text-decoration:none;font-size:15px;line-height:1.35}
+.menu a.con{padding-left:24px;font-size:14px;color:var(--phu)}
+.menu a:hover{background:var(--chinh-nhat)}
+.menu a.dang{background:var(--chinh);color:#fff}
+.menu .nut{width:100%;justify-content:center;margin-top:10px;font-size:14px;padding:10px}
+section[id],h3[id]{scroll-margin-top:14px}
+@media(max-width:999px){
+  .bo-cuc{display:block}
+  .menu{position:sticky;top:0;z-index:20;margin:0 -16px;border-radius:0;border-width:0 0 1px;padding:6px 8px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;max-height:none}
+  .menu b,.menu a.con,.menu .nut{display:none}
+  .menu a{display:inline-block;padding:6px 12px;font-size:14px}
+  section[id],h3[id]{scroll-margin-top:54px}
+}
+/* khung slide */
+.slide{position:relative;margin:4px 0 16px;border-radius:12px;overflow:hidden;background:#111;user-select:none}
+.slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111}
+.slide .dk{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1b2621;color:#fff;font-size:14px}
+.slide .dk button{font:inherit;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;padding:6px 14px;cursor:pointer}
+.slide .dk button:hover{background:rgba(255,255,255,.28)}
+.slide .dk .dem{flex:1;text-align:center;opacity:.85}
+.slide:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.slide:fullscreen img{flex:1;height:0;aspect-ratio:auto}
+.slide .vung-trai,.slide .vung-phai{position:absolute;top:0;bottom:44px;width:30%;cursor:pointer}
+.slide .vung-trai{left:0}.slide .vung-phai{right:0}
+.ghi-nho{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);margin:6px 0 4px}
 </style>
 </head>
 <body>
@@ -27,13 +57,33 @@ figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
     <a class="ve" href="../">← Học liệu Địa lí</a>
     <p class="nho" style="margin-top:10px">Địa lí 11 · Kết nối tri thức · Bài 15</p>
     <h1>Vị trí địa lí, điều kiện tự nhiên, dân cư, xã hội khu vực Tây Nam Á</h1>
-    <nav class="muc-luc"><a href="#vi-tri">I. Vị trí</a><a href="#tu-nhien">II. Tự nhiên</a><a href="#dan-cu">III. Dân cư</a><a href="#xa-hoi">IV. Xã hội</a><a href="#luyen-tap">Luyện tập</a></nav>
   </div>
 </header>
-<main class="khung">
+<div class="bo-cuc">
+<nav class="menu" id="menu">
+  <b>Nội dung bài</b>
+  <a href="#mo-dau">Mở đầu</a>
+  <a href="#vi-tri">I. Vị trí địa lí</a>
+  <a href="#tu-nhien">II. Tự nhiên</a>
+  <a class="con" href="#dia-hinh">1. Địa hình</a>
+  <a class="con" href="#khi-hau">2. Khí hậu</a>
+  <a class="con" href="#song-ho">3. Sông, hồ</a>
+  <a class="con" href="#bien">4. Biển</a>
+  <a class="con" href="#sinh-vat">5. Sinh vật</a>
+  <a class="con" href="#khoang-san">6. Khoáng sản</a>
+  <a href="#dan-cu">III. Dân cư</a>
+  <a href="#xa-hoi">IV. Xã hội</a>
+  <a href="#luyen-tap">Luyện tập, vận dụng</a>
+  <button class="nut" id="chieu-ca-bai">▶ Trình chiếu cả bài</button>
+</nav>
+<main>
 
-<section class="the">
-  <h2>Sau bài học, em cần</h2>
+<section class="the" id="mo-dau">
+  <h2>Mở đầu</h2>
+  <div class="vd"><video controls preload="metadata" playsinline poster="video/v1-eo-bien-hooc-mut.jpg" src="video/v1-eo-bien-hooc-mut.mp4"></video>
+    <p><b>Khởi động – xem video.</b> Mỗi lần giá xăng ở Việt Nam tăng, nguyên nhân có thể bắt đầu từ một eo biển rất nhỏ ở Tây Nam Á. Xem xong, em hãy trả lời: <i>Tây Nam Á nằm ở đâu, có gì đặc biệt mà cả thế giới phải quan tâm?</i></p></div>
+  <div class="slide" data-tu="2" data-den="4"></div>
+  <p class="ghi-nho">Sau bài học, em cần</p>
   <ul>
     <li>Trình bày được vị trí địa lí, đặc điểm tự nhiên, dân cư, xã hội của Tây Nam Á.</li>
     <li>Phân tích được ảnh hưởng của các đặc điểm đó đến phát triển kinh tế – xã hội.</li>
@@ -44,6 +94,8 @@ figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
 
 <section class="the" id="vi-tri">
   <h2>I. Vị trí địa lí</h2>
+  <div class="slide" data-tu="5" data-den="11"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
   <ul>
     <li>Diện tích khoảng <b>7 triệu km²</b>, gồm <b>20 quốc gia</b>.</li>
     <li>Nằm ở phía tây nam châu Á; là <b>cầu nối ba châu lục Á, Âu, Phi</b>.</li>
@@ -55,39 +107,39 @@ figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
   <div class="ah"><b>Thuận lợi:</b> tài nguyên khoáng sản phong phú; vị trí địa chính trị quan trọng, thuận lợi giao thương.</div>
   <div class="ah kk"><b>Khó khăn:</b> thời tiết, khí hậu khắc nghiệt; xung đột, tranh chấp biên giới, lãnh thổ, tài nguyên.</div>
   <figure><img src="img/h15-1-tu-nhien.jpg" alt="Bản đồ tự nhiên khu vực Tây Nam Á" loading="lazy"><figcaption>Hình 15.1. Bản đồ tự nhiên khu vực Tây Nam Á (SGK Địa lí 11 – KNTT)</figcaption></figure>
-  <div class="vd"><video controls preload="none" playsinline poster="video/v1-eo-bien-hooc-mut.jpg" src="video/v1-eo-bien-hooc-mut.mp4"></video>
-    <p><b>Video mở rộng 1.</b> Eo biển Hoóc-mút: “van dầu” của thế giới. Vì sao giá xăng ở Việt Nam có thể bắt đầu từ một eo biển nhỏ ở Tây Nam Á?</p></div>
   <div class="vd"><video controls preload="none" playsinline poster="video/v4-kenh-xuy-e.jpg" src="video/v4-kenh-xuy-e.mp4"></video>
-    <p><b>Video mở rộng 2.</b> Kênh Xuy-ê: lối tắt nối hai đại dương, nơi giáp ranh châu Á và châu Phi.</p></div>
+    <p><b>Video mở rộng 1.</b> Kênh Xuy-ê: lối tắt nối hai đại dương, nơi giáp ranh châu Á và châu Phi.</p></div>
 </section>
 
 <section class="the" id="tu-nhien">
   <h2>II. Điều kiện tự nhiên và tài nguyên thiên nhiên</h2>
-  <h3>1. Địa hình</h3>
+  <div class="slide" data-tu="12" data-den="22"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <h3 id="dia-hinh">1. Địa hình</h3>
   <ul>
     <li>Phía bắc, đông bắc: núi và sơn nguyên cao (sơn nguyên A-na-tô-ni, I-ran; dãy En-buốc, Hin-đu Cục).</li>
     <li>Ở giữa: đồng bằng Lưỡng Hà do sông Ti-grơ, Ơ-phrát bồi đắp.</li>
     <li>Phía tây nam: sơn nguyên A-ráp, phần lớn là hoang mạc.</li>
   </ul>
   <div class="ah kk">Ít thuận lợi cho cư trú và trồng trọt; vùng ven biển thuận lợi hơn.</div>
-  <h3>2. Khí hậu</h3>
+  <h3 id="khi-hau">2. Khí hậu</h3>
   <ul>
     <li>Thuộc đới cận nhiệt và nhiệt đới, chủ yếu khí hậu lục địa: <b>khô nóng</b> mùa hạ, <b>khô lạnh</b> mùa đông.</li>
     <li>Có sự phân hoá theo chiều bắc – nam và theo độ cao.</li>
   </ul>
-  <h3>3. Sông, hồ</h3>
+  <h3 id="song-ho">3. Sông, hồ</h3>
   <ul>
     <li>Mạng lưới sông thưa, phần lớn bắt nguồn từ núi, sơn nguyên phía bắc; lớn nhất là sông Ti-grơ và Ơ-phrát.</li>
     <li>Các sông khác ít nước, thường chỉ có nước vào mùa mưa; có một số hồ nước ngọt và nước mặn lớn.</li>
   </ul>
   <div class="ah">Bồi đắp phù sa cho đồng bằng màu mỡ, thuận lợi trồng trọt.</div>
   <div class="ah kk">Sông ít nước nên thiếu nước cho sản xuất và sinh hoạt.</div>
-  <h3>4. Biển, đại dương</h3>
+  <h3 id="bien">4. Biển, đại dương</h3>
   <ul><li>Giáp nhiều biển (Biển Đỏ, Địa Trung Hải, Biển Đen, biển Ca-xpi...), dễ kết nối với Ấn Độ Dương, Đại Tây Dương.</li></ul>
   <div class="ah">Mở rộng giao lưu với châu Âu và các khu vực khác; phát triển kinh tế biển.</div>
-  <h3>5. Sinh vật</h3>
+  <h3 id="sinh-vat">5. Sinh vật</h3>
   <ul><li>Nghèo nàn, chủ yếu loài chịu hạn; cảnh quan <b>hoang mạc và bán hoang mạc</b> là nét điển hình.</li></ul>
-  <h3>6. Khoáng sản</h3>
+  <h3 id="khoang-san">6. Khoáng sản</h3>
   <ul>
     <li>Dầu mỏ chiếm khoảng <b>50%</b> trữ lượng thế giới, phân bố dọc vịnh Péc-xích và đồng bằng Lưỡng Hà; khí tự nhiên khoảng <b>40%</b>.</li>
     <li>Ngoài ra có đồng, sắt, than, crôm...</li>
@@ -97,11 +149,13 @@ figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
   <figure><img src="img/bang15-1-dau-khi.jpg" alt="Bảng 15.1 trữ lượng dầu mỏ và khí tự nhiên" loading="lazy"><figcaption>Bảng 15.1. Trữ lượng dầu mỏ và khí tự nhiên của một số quốc gia năm 2020</figcaption></figure>
   <div class="ccau"><b>Em có biết?</b> Nước sinh hoạt ở Tây Nam Á lấy từ ba nguồn: sông Ti-grơ và Ơ-phrát, nước ngầm và lọc nước biển. Nước ngầm đang suy giảm nhanh, nên các nước phải tìm thêm nguồn nước và dùng nước tiết kiệm.</div>
   <div class="vd"><video controls preload="none" playsinline poster="video/v2-uong-nuoc-bien.jpg" src="video/v2-uong-nuoc-bien.mp4"></video>
-    <p><b>Video mở rộng 3.</b> Uống nước biển giữa sa mạc: các nước vùng Vịnh biến nước biển thành nước ngọt như thế nào?</p></div>
+    <p><b>Video mở rộng 2.</b> Uống nước biển giữa sa mạc: các nước vùng Vịnh biến nước biển thành nước ngọt như thế nào?</p></div>
 </section>
 
 <section class="the" id="dan-cu">
   <h2>III. Dân cư</h2>
+  <div class="slide" data-tu="23-27,37-42" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
   <ul>
     <li>Số dân năm 2020 khoảng <b>402,5 triệu người</b>, chiếm khoảng 5,1% dân số thế giới.</li>
     <li>Tỉ lệ gia tăng dân số tự nhiên khá cao, gần <b>1,6%</b> (2020); một số nước còn cao hơn (Pa-le-xtin, I-rắc, Áp-ga-ni-xtan).</li>
@@ -118,6 +172,8 @@ figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
 
 <section class="the" id="xa-hoi">
   <h2>IV. Xã hội</h2>
+  <div class="slide" data-tu="28" data-den="31"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
   <table class="bang-ah">
     <tr><th>Đặc điểm</th><th>Ảnh hưởng</th></tr>
     <tr><td>Một trong những cái nôi văn minh cổ đại (Lưỡng Hà); nơi ra đời của nhiều tôn giáo; phần lớn dân cư theo đạo Hồi; nhiều lễ hội, phong tục đặc sắc.</td><td>Nền tảng phát triển du lịch; nhưng có nguy cơ bất ổn do xung đột giữa các tôn giáo.</td></tr>
@@ -126,11 +182,12 @@ figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
   </table>
   <figure><img src="img/bang15-3-xa-hoi.jpg" alt="Bảng 15.3 tuổi thọ và số năm đi học" loading="lazy"><figcaption>Bảng 15.3. Tuổi thọ trung bình và số năm đi học trung bình của một số quốc gia năm 2000 và 2020</figcaption></figure>
   <div class="vd"><video controls preload="none" playsinline poster="video/v3-luong-ha.jpg" src="video/v3-luong-ha.mp4"></video>
-    <p><b>Video mở rộng 4.</b> Lưỡng Hà: nơi chữ viết và “60 phút” ra đời. Vì sao một giờ có 60 phút mà không phải 100?</p></div>
+    <p><b>Video mở rộng 3.</b> Lưỡng Hà: nơi chữ viết và “60 phút” ra đời. Vì sao một giờ có 60 phút mà không phải 100?</p></div>
 </section>
 
 <section class="the" id="luyen-tap">
-  <h2>Luyện tập</h2>
+  <h2>Luyện tập, vận dụng</h2>
+  <div class="slide" data-tu="32" data-den="36"></div>
   <p>Phiếu 10 ý, khoảng 6 phút: điền từ, nối cột, đúng/sai, sắp xếp. Làm xong em thấy ngay điểm và đáp án.</p>
   <div class="nut-hang"><a class="nut" href="../luyen-tap/?p=dia11-tay-nam-a">Làm phiếu luyện tập →</a></div>
   <p class="mo" style="margin-top:12px">Trên lớp, em quét mã QR cô chiếu trên bảng. Ở nhà, em bấm nút trên để luyện thêm.</p>
@@ -139,5 +196,7 @@ figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
 
 <p class="mo" style="text-align:center;margin:24px 0 40px">Hình và bảng số liệu: SGK Địa lí 11 – Kết nối tri thức. Video do cô Thủy thực hiện bằng công cụ AI.</p>
 </main>
+</div>
+<script src="slide.js"></script>
 </body>
 </html>
