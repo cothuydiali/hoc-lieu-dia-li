@@ -19,6 +19,9 @@ var CH = (typeof CAU_HINH !== "undefined" && CAU_HINH) || {};
 var DS_LOP = CH.LOP || ["11/9", "11/11", "11/12", "11/13"];
 var q = new URLSearchParams(location.search);
 var idPhieu = q.get("p"), lopQR = q.get("lop"), trenLop = q.get("o") === "lop";
+/* Chỉ gợi ý các lớp cùng khối với phiếu (dia11-… → lớp 11/…, dia12-… → 12/…) */
+var KHOI = ((idPhieu || "").match(/^dia(1[012])/) || [])[1];
+if (KHOI) DS_LOP = DS_LOP.filter(function (l) { return l.indexOf(KHOI + "/") === 0; });
 var HINH_THUC = trenLop ? "Trên lớp" : "Ở nhà";
 var $ = function (id) { return document.getElementById(id); };
 var ND = $("noi-dung");
