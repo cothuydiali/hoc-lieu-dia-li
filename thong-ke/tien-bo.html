@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>So sánh trước – sau – Giáo viên</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/khung.css?v=4">
+<style>
+  .bang td.so,.bang th.so{text-align:right}
+  .bang .nhom td{background:var(--nen);font-weight:700}
+  .the2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .the2>div{background:#fff;border:1px solid var(--vien);border-radius:12px;padding:12px}
+  .the2 b{display:block;font-size:24px;font-weight:800;color:var(--chinh-dam);line-height:1.2}
+  .the2 small{color:var(--phu);font-size:13px}
+  .doi{display:grid;grid-template-columns:minmax(90px,150px) 1fr 52px;gap:6px;align-items:center;font-size:14px;margin:3px 0}
+  .doi .t{height:13px;background:var(--nen);border-radius:5px;overflow:hidden}
+  .doi .t i{display:block;height:100%;border-radius:5px}
+  .doi .t i.tr{background:#9fb3ab}.doi .t i.sa{background:var(--chinh)}
+  .doi .t i.tr.do{background:#e3a39b}.doi .t i.sa.do{background:var(--do)}
+  .chu-giai{display:flex;gap:16px;font-size:13px;color:var(--phu);margin:4px 0 8px}
+  .chu-giai i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .nhan-xet{background:var(--chinh-nhat);border-radius:12px;padding:12px 16px;font-size:15px}
+  .nhan-xet li{margin:4px 0}
+  .top{font-size:12px;font-weight:700;color:#fff;background:var(--do);border-radius:99px;padding:1px 7px;margin-left:4px}
+  @media print{.cuon{max-height:none;overflow:visible;border:0}.bang th{position:static}}
+</style>
+</head>
+<body>
+<script src="../assets/khung.js?v=4"></script>
+<header class="dau">
+  <div class="khung">
+    <nav class="vet"><a href="../">Trang chủ</a><span>›</span><a href="./">Thống kê</a><span>›</span><span style="opacity:.9">Trước – sau</span></nav>
+    <p class="nho">Dành cho giáo viên · Minh chứng tiến bộ của học sinh</p>
+    <h1>So sánh kết quả trước – sau khi áp dụng biện pháp</h1>
+    <p id="mo-ta-bai">Bài kiểm tra đầu vào (đo trước) và bài kiểm tra sau ôn tập (đo sau): hai đề song song, cùng ma trận.</p>
+  </div>
+</header>
+<main class="khung">
+  <section class="the khong-in">
+    <div class="hang">
+      <div><label for="ma">Mã giáo viên</label><input type="password" id="ma" placeholder="Mã đặt trong Apps Script"></div>
+      <div><label for="loc-lop">Lớp</label><select id="loc-lop"><option value="">Tất cả lớp</option></select></div>
+    </div>
+    <label style="font-weight:500"><input type="checkbox" id="ghep" checked> Chỉ tính học sinh làm <b>đủ cả 2 bài</b> (so sánh cặp – nên dùng cho minh chứng)</label>
+    <label style="font-weight:500"><input type="checkbox" id="an-ten"> Ẩn tên khi chiếu lên màn hình</label>
+    <div class="nut-hang"><button class="nut" id="tai">Xem so sánh</button><button class="nut phu" id="csv" hidden>⬇ Tải CSV từng học sinh</button><button class="nut phu" id="in" hidden>In báo cáo</button></div>
+    <p class="mo">Mỗi học sinh chỉ tính <b>lần nộp đầu tiên</b> của mỗi bài. Ghép học sinh theo họ tên + lớp (không phân biệt hoa/thường, khoảng trắng). Xem thử với dữ liệu giả: thêm <code>?demo=1</code> vào cuối địa chỉ.</p>
+    <div class="loi" id="loi"></div>
+  </section>
+
+  <div id="noi-dung" hidden>
+    <section class="the"><h2>1. Tổng hợp kết quả</h2><div id="tong-hop"></div></section>
+    <section class="the"><h2>2. Nhận xét tự động</h2><div id="nhan-xet"></div></section>
+    <section class="the"><h2>3. Phân bố điểm</h2>
+      <div class="chu-giai"><span><i style="background:#9fb3ab"></i>Trước</span><span><i style="background:var(--chinh)"></i>Sau</span></div>
+      <div id="phan-bo"></div></section>
+    <section class="the"><h2>4. Tỉ lệ đúng theo chủ đề</h2>
+      <div class="chu-giai"><span><i style="background:#9fb3ab"></i>Trước</span><span><i style="background:var(--chinh)"></i>Sau</span></div>
+      <div id="theo-cd"></div></section>
+    <section class="the"><h2>5. Câu / ý sai nhiều – trước và sau</h2>
+      <p class="mo" style="margin-top:-4px">Hai đề cùng vị trí ma trận nên so sánh được theo từng câu/ý. <span class="top">TOP</span> = 5 câu/ý sai nhiều nhất của mỗi lần đo.</p>
+      <div class="cuon" style="max-height:none"><table class="bang" id="bang-cau"></table></div></section>
+    <section class="the"><h2>6. Kết quả từng học sinh</h2><div class="cuon"><table class="bang" id="bang-hs"></table></div></section>
+  </div>
+</main>
+
+<script src="../assets/config.js?v=4"></script>
+<script src="../dia12-do-tien-bo/data.js?v=1"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const ts = new URLSearchParams(location.search);
+  const BAI_ID = ts.get("bai") || BAI.id;
+  const DEMO = ts.get("demo") === "1";
+  const vn = (x, n = 2) => (x == null || isNaN(x)) ? "–" : String(Math.round(x * 10 ** n) / 10 ** n).replace(".", ",");
+  const pt = (a, b) => b ? Math.round(1000 * a / b) / 10 : null;          // % 1 chữ số thập phân
+  const ptS = (x) => x == null ? "–" : vn(x, 1) + "%";
+  const dau = (x, n = 2, hauto = "") => x == null || isNaN(x) ? "–" : (x > 0 ? "+" : "") + vn(x, n) + hauto;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tat = (s, n = 120) => { const t = String(s).replace(/<table[\s\S]*?<\/table>/g, " [bảng số liệu] ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n) + "…" : t; };
+  function chuanLop(v) { var s = String(v == null ? "" : v).trim(); if (!/^\d{4}-\d{2}-\d{2}T/.test(s)) return s;
+    var d = new Date(new Date(s).getTime() + 7 * 3600 * 1000); return isNaN(d) ? s : d.getUTCDate() + "/" + (d.getUTCMonth() + 1); }
+  const khoa = (ten, lop) => ten.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim() + "|" + String(lop).toUpperCase().replace(/\s/g, "");
+  const anTen = (t) => $("#an-ten").checked ? t.trim().split(/\s+/).map((w) => w[0].toUpperCase()).join(".") : t;
+  const xepLoai = (d) => d >= 8 ? "Tốt" : d >= 6.5 ? "Khá" : d >= 5 ? "Đạt" : "Chưa đạt";
+
+  const DE = BAI.deCoDinh;
+  const tatCaCau = {};     // id → câu
+  ["truoc", "sau"].forEach((k) => ["p1", "p2", "p3"].forEach((p) => DE[k][p].forEach((c) => (tatCaCau[c.id] = c))));
+
+  let tatCa = [];
+  $("#ma").value = sessionStorage.getItem("ma_gv") || "";
+
+  /* ---------- dữ liệu giả để xem thử ---------- */
+  function duLieuGia() {
+    const ho = ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Võ", "Đặng", "Bùi"], dem = ["Văn", "Thị", "Minh", "Ngọc", "Gia", "Thanh"], ten = ["An", "Bình", "Chi", "Dũng", "Hà", "Khoa", "Linh", "My", "Nam", "Phúc", "Quân", "Trang", "Vy"];
+    let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const rows = [];
+    for (let i = 0; i < 38; i++) {
+      const hoTen = `${ho[i % 8]} ${dem[i % 6]} ${ten[i % 13]}`, lop = "12/14", nang = 0.35 + r() * 0.4;
+      ["truoc", "sau"].forEach((k, lan) => {
+        if (lan === 1 && i % 13 === 5) return;          // vài bạn vắng buổi đo sau
+        const p = Math.min(0.97, nang + (lan ? 0.12 + r() * 0.15 : 0));
+        const ct = []; let diem = 0;
+        DE[k].p1.forEach((c) => { const d = r() < p ? 1 : 0; diem += d * .25; ct.push(c.id + ":" + d); });
+        DE[k].p2.forEach((c) => { let s = "", n = 0; for (let j = 0; j < 4; j++) { const d = r() < p ? 1 : 0; n += d; s += d; } diem += [0, .1, .25, .5, 1][n]; ct.push(c.id + ":" + s); });
+        DE[k].p3.forEach((c) => { const d = r() < p - 0.15 ? 1 : 0; diem += d * .25; ct.push(c.id + ":" + d); });
+        rows.push([new Date(2026, 11, lan ? 30 : 21, 8, i).toISOString(), BAI_ID, hoTen, lop, "Trên lớp", "do-" + k, Math.round(diem / 6 * 1000) / 100, diem, 6, 900, ct.join(";")]);
+      });
+    }
+    return rows;
+  }
+
+  async function tai() {
+    $("#loi").textContent = "";
+    let rows;
+    if (DEMO) rows = duLieuGia();
+    else {
+      if (!CAU_HINH.SCRIPT_URL) return ($("#loi").textContent = "Chưa dán SCRIPT_URL vào assets/config.js.");
+      const ma = $("#ma").value.trim(); sessionStorage.setItem("ma_gv", ma);
+      $("#tai").disabled = true; $("#tai").textContent = "Đang tải…";
+      try {
+        const r = await fetch(`${CAU_HINH.SCRIPT_URL}?action=thongke&bai=${encodeURIComponent(BAI_ID)}&key=${encodeURIComponent(ma)}&t=${Date.now()}`);
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.loi || "Lỗi");
+        rows = j.rows;
+      } catch (e) { $("#loi").textContent = "Không tải được: " + e.message; }
+      $("#tai").disabled = false; $("#tai").textContent = "Xem so sánh";
+      if (!rows) return;
+    }
+    tatCa = rows.map((r) => ({ tg: new Date(r[0]), ten: String(r[2]).trim(), lop: chuanLop(r[3]), de: String(r[5]), diem: +r[6], ct: String(r[10] || "") }))
+      .filter((x) => x.de === "do-truoc" || x.de === "do-sau");
+    const dsLop = [...new Set(tatCa.map((x) => x.lop))].sort(), cu = $("#loc-lop").value;
+    $("#loc-lop").innerHTML = `<option value="">Tất cả lớp</option>` + dsLop.map((l) => `<option ${l === cu ? "selected" : ""}>${esc(l)}</option>`).join("");
+    $("#noi-dung").hidden = false; $("#csv").hidden = false; $("#in").hidden = false;
+    ve();
+  }
+
+  /* ---------- gom theo học sinh: lần nộp đầu tiên của mỗi bài ---------- */
+  function gom() {
+    const l = $("#loc-lop").value, hs = {};
+    tatCa.filter((x) => !l || x.lop === l).sort((a, b) => a.tg - b.tg).forEach((x) => {
+      const k = khoa(x.ten, x.lop), h = (hs[k] = hs[k] || { ten: x.ten, lop: x.lop });
+      const lan = x.de === "do-truoc" ? "t" : "s";
+      if (!h[lan]) h[lan] = x;
+    });
+    let ds = Object.values(hs);
+    if ($("#ghep").checked) ds = ds.filter((h) => h.t && h.s);
+    return ds;
+  }
+
+  function thongKe(diem) {
+    const n = diem.length; if (!n) return null;
+    const tb = diem.reduce((s, v) => s + v, 0) / n, sx = diem.slice().sort((a, b) => a - b);
+    const sd = n > 1 ? Math.sqrt(diem.reduce((s, v) => s + (v - tb) ** 2, 0) / (n - 1)) : 0;
+    const dem = (f) => diem.filter(f).length;
+    return { n, tb, sd, tv: n % 2 ? sx[(n - 1) / 2] : (sx[n / 2 - 1] + sx[n / 2]) / 2, max: sx[n - 1], min: sx[0],
+      tot: dem((d) => d >= 8), kha: dem((d) => d >= 6.5 && d < 8), dat: dem((d) => d >= 5 && d < 6.5), chua: dem((d) => d < 5) };
+  }
+
+  /* Phân phối Student t: p hai phía (dùng cho t-test cặp) */
+  function betacf(a, b, x) { let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; let h = d;
+    for (let m = 1; m <= 200; m++) { const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-12) break; } return h; }
+  function lnGamma(z) { const g = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    let x = z, y = z, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (const c of g) s += c / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+  function ibeta(x, a, b) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(lnGamma(a + b) - lnGamma(a) - lnGamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b; }
+  const pHaiPhia = (t, df) => ibeta(df / (df + t * t), df / 2, 0.5);
+
+  /* ---------- tỉ lệ sai theo vị trí ma trận ---------- */
+  function tiLeTheoViTri(dsBai) {
+    const sai = {}, cd = {};
+    dsBai.forEach((x) => x.ct.split(";").filter(Boolean).forEach((m) => {
+      const [id, v] = m.split(":"); if (!v) return;
+      const c = tatCaCau[id], vt = id.slice(1);
+      if (v.length === 4) [...v].forEach((b, i) => { const k = vt + "abcd"[i]; sai[k] = sai[k] || [0, 0]; sai[k][1]++; if (b === "0") sai[k][0]++;
+        if (c) { cd[c.cd] = cd[c.cd] || [0, 0]; cd[c.cd][1] += 0.25; if (b === "1") cd[c.cd][0] += 0.25; } });
+      else { sai[vt] = sai[vt] || [0, 0]; sai[vt][1]++; if (v === "0") sai[vt][0]++;
+        if (c) { cd[c.cd] = cd[c.cd] || [0, 0]; cd[c.cd][1]++; if (v === "1") cd[c.cd][0]++; } }
+    }));
+    return { sai, cd };
+  }
+
+  function ve() {
+    const ds = gom();
+    const T = ds.filter((h) => h.t).map((h) => h.t), S = ds.filter((h) => h.s).map((h) => h.s);
+    const a = thongKe(T.map((x) => x.diem)), b = thongKe(S.map((x) => x.diem));
+    if (!a && !b) { $("#tong-hop").innerHTML = `<div class="chan">Chưa có học sinh nào ${$("#ghep").checked ? "làm đủ cả 2 bài (bỏ chọn ô “Chỉ tính học sinh làm đủ cả 2 bài” để xem riêng bài đo trước)" : "làm bài"}.</div>`;
+      ["#nhan-xet", "#phan-bo", "#theo-cd"].forEach((s) => ($(s).innerHTML = "")); $("#bang-cau").innerHTML = ""; $("#bang-hs").innerHTML = ""; return; }
+
+    /* 1. Tổng hợp */
+    const o = (x, f) => x ? f(x) : null;
+    const dong = [
+      ["Số học sinh", o(a, (x) => x.n), o(b, (x) => x.n), null, (v) => v == null ? "–" : v],
+      ["Điểm trung bình", o(a, (x) => x.tb), o(b, (x) => x.tb), 2, vn],
+      ["Độ lệch chuẩn", o(a, (x) => x.sd), o(b, (x) => x.sd), 2, vn],
+      ["Trung vị", o(a, (x) => x.tv), o(b, (x) => x.tv), 2, vn],
+      ["Điểm cao nhất", o(a, (x) => x.max), o(b, (x) => x.max), 2, vn],
+      ["Điểm thấp nhất", o(a, (x) => x.min), o(b, (x) => x.min), 2, vn],
+      ["Tỉ lệ đạt từ 5 điểm trở lên", o(a, (x) => pt(x.n - x.chua, x.n)), o(b, (x) => pt(x.n - x.chua, x.n)), 1, ptS, "đ%"],
+      ["Tỉ lệ khá, giỏi (≥ 6,5)", o(a, (x) => pt(x.tot + x.kha, x.n)), o(b, (x) => pt(x.tot + x.kha, x.n)), 1, ptS, "đ%"],
+      ["   – Tốt (8 – 10)", o(a, (x) => pt(x.tot, x.n)), o(b, (x) => pt(x.tot, x.n)), 1, ptS, "đ%"],
+      ["   – Khá (6,5 – dưới 8)", o(a, (x) => pt(x.kha, x.n)), o(b, (x) => pt(x.kha, x.n)), 1, ptS, "đ%"],
+      ["   – Đạt (5 – dưới 6,5)", o(a, (x) => pt(x.dat, x.n)), o(b, (x) => pt(x.dat, x.n)), 1, ptS, "đ%"],
+      ["   – Chưa đạt (dưới 5)", o(a, (x) => pt(x.chua, x.n)), o(b, (x) => pt(x.chua, x.n)), 1, ptS, "đ%", true]
+    ];
+    let html = `<div class="cuon" style="max-height:none"><table class="bang"><tr><th>Chỉ số</th><th class="so">Trước</th><th class="so">Sau</th><th class="so">Thay đổi</th></tr>` +
+      dong.map(([ten, t, s, n, f, dv, nguoc]) => { const ch = t != null && s != null && n != null ? s - t : null;
+        const cls = ch == null || Math.abs(ch) < 1e-9 ? "" : (ch > 0) !== !!nguoc ? "tang" : "giam";
+        return `<tr><td style="white-space:pre">${ten}</td><td class="so">${f(t)}</td><td class="so">${f(s)}</td><td class="so ${cls}">${ch == null ? "" : dau(ch, n, dv === "đ%" ? " điểm %" : "")}</td></tr>`; }).join("") + `</table></div>`;
+
+    /* chỉ số so sánh cặp */
+    const cap = ds.filter((h) => h.t && h.s), nc = cap.length;
+    let kd = null;
+    if (nc >= 2) {
+      const d = cap.map((h) => h.s.diem - h.t.diem), tbD = d.reduce((s, v) => s + v, 0) / nc;
+      const sdD = Math.sqrt(d.reduce((s, v) => s + (v - tbD) ** 2, 0) / (nc - 1));
+      const tT = sdD ? tbD / (sdD / Math.sqrt(nc)) : 0, p = sdD ? pHaiPhia(Math.abs(tT), nc - 1) : 1;
+      const tc = thongKe(cap.map((h) => h.t.diem)), smd = tc.sd ? tbD / tc.sd : null;
+      kd = { nc, tbD, tang: d.filter((v) => v > 0).length, giu: d.filter((v) => v === 0).length, giam: d.filter((v) => v < 0).length, tT, p, smd };
+      const mucSMD = (x) => x == null ? "" : x > 1 ? "rất lớn" : x >= 0.8 ? "lớn" : x >= 0.5 ? "trung bình" : x >= 0.2 ? "nhỏ" : "rất nhỏ";
+      html += `<h3 style="margin:18px 0 8px">So sánh cặp (${nc} học sinh làm đủ 2 bài)</h3><div class="the2">
+        <div><b>${dau(tbD)}</b><small>điểm tăng trung bình mỗi HS</small></div>
+        <div><b>${kd.tang}/${nc}</b><small>HS tăng điểm (${ptS(pt(kd.tang, nc))}) · giữ ${kd.giu} · giảm ${kd.giam}</small></div>
+        <div><b>${p < 0.001 ? "< 0,001" : vn(p, 3)}</b><small>giá trị p (T-test phụ thuộc, 2 phía) – ${p < 0.05 ? "chênh lệch <b>có ý nghĩa</b>, không do ngẫu nhiên" : "chưa đủ ý nghĩa thống kê"}</small></div>
+        <div><b>${smd == null ? "–" : vn(smd)}</b><small>mức độ ảnh hưởng SMD = chênh lệch TB ÷ độ lệch chuẩn bài trước – mức <b>${mucSMD(smd)}</b></small></div></div>
+        <p class="mo" style="margin-top:8px">Thang đánh giá SMD (Cohen): &lt; 0,2 rất nhỏ · 0,2–0,49 nhỏ · 0,5–0,79 trung bình · 0,8–1,0 lớn · &gt; 1,0 rất lớn. Giá trị p &lt; 0,05: chênh lệch có ý nghĩa thống kê.</p>`;
+    }
+    $("#tong-hop").innerHTML = html;
+
+    /* 3. Phân bố */
+    const khoang = [[0, 2, "0 – <2"], [2, 3.5, "2 – <3,5"], [3.5, 5, "3,5 – <5"], [5, 6.5, "5 – <6,5"], [6.5, 8, "6,5 – <8"], [8, 10.01, "8 – 10"]];
+    const demK = (arr) => khoang.map(([x, y]) => arr.filter((v) => v.diem >= x && v.diem < y).length);
+    const kT = demK(T), kS = demK(S), mx = Math.max(1, ...kT, ...kS);
+    const thanh = (ten, t, s, max, nhanT, nhanS, doT, doS) => `<div class="doi"><div>${ten}</div><div class="t"><i class="tr ${doT ? "do" : ""}" style="width:${max ? 100 * t / max : 0}%"></i></div><div class="so">${nhanT}</div></div>
+      <div class="doi" style="margin-bottom:9px"><div></div><div class="t"><i class="sa ${doS ? "do" : ""}" style="width:${max ? 100 * s / max : 0}%"></i></div><div class="so"><b>${nhanS}</b></div></div>`;
+    $("#phan-bo").innerHTML = khoang.map((k, i) => thanh(k[2], kT[i], kS[i], mx, kT[i], kS[i], k[0] < 5, k[0] < 5)).join("");
+
+    /* 4–5. Theo chủ đề và vị trí ma trận */
+    const vT = tiLeTheoViTri(T), vS = tiLeTheoViTri(S);
+    const cds = [...new Set([...Object.keys(vT.cd), ...Object.keys(vS.cd)])];
+    $("#theo-cd").innerHTML = cds.map((c) => { const t = vT.cd[c] ? 100 * vT.cd[c][0] / vT.cd[c][1] : 0, s = vS.cd[c] ? 100 * vS.cd[c][0] / vS.cd[c][1] : 0;
+      return thanh(c, t, s, 100, Math.round(t) + "%", Math.round(s) + "%", t < 50, s < 50); }).join("") || `<div class="chan">—</div>`;
+
+    const viTri = Object.keys(BAI.maTran);
+    const tl = (v, k) => v.sai[k] ? 100 * v.sai[k][0] / v.sai[k][1] : null;
+    const top = (v) => viTri.filter((k) => tl(v, k) != null).sort((x, y) => tl(v, y) - tl(v, x)).slice(0, 5);
+    const topT = top(vT), topS = top(vS);
+    const timCau = (pre, k) => { const m = k.match(/^(\d)-(\d+)([abcd]?)$/); const c = tatCaCau[pre + m[1] + "-" + m[2]]; if (!c) return "";
+      if (m[3]) { const y = c.y["abcd".indexOf(m[3])]; return `${m[3]}) ${tat(y.t, 90)} <b>[${y.a ? "Đ" : "S"}]</b>`; }
+      return `${tat(c.q, 90)} <b>[${c.o ? "ABCD"[c.a] : c.a}]</b>`; };
+    const ten = (k) => k.replace(/^1-/, "I.").replace(/^2-/, "II.").replace(/^3-/, "III.");
+    let phan = "";
+    $("#bang-cau").innerHTML = `<tr><th>Câu</th><th>Yêu cầu (ma trận)</th><th class="so">Sai – trước</th><th class="so">Sai – sau</th><th class="so">Thay đổi</th></tr>` +
+      viTri.map((k) => {
+        const p = k[0]; let dau2 = "";
+        if (p !== phan) { phan = p; dau2 = `<tr class="nhom"><td colspan="5">${{ 1: "Phần I. Nhiều lựa chọn", 2: "Phần II. Đúng – Sai (tính theo từng ý)", 3: "Phần III. Trả lời ngắn" }[p]}</td></tr>`; }
+        const t = tl(vT, k), s = tl(vS, k), ch = t != null && s != null ? s - t : null;
+        return dau2 + `<tr><td><b>${ten(k)}</b></td><td>${esc(BAI.maTran[k])}<details class="khong-in"><summary class="mo" style="cursor:pointer">Xem câu hai đề</summary><div class="mo">Trước: ${timCau("T", k)}<br>Sau: ${timCau("S", k)}</div></details></td>
+          <td class="so">${t == null ? "–" : Math.round(t) + "%"}${topT.includes(k) ? '<span class="top">TOP</span>' : ""}</td>
+          <td class="so">${s == null ? "–" : Math.round(s) + "%"}${topS.includes(k) ? '<span class="top">TOP</span>' : ""}</td>
+          <td class="so ${ch == null ? "" : ch < 0 ? "tang" : ch > 0 ? "giam" : ""}">${ch == null ? "" : dau(ch, 0, " điểm %")}</td></tr>`;
+      }).join("");
+
+    /* 2. Nhận xét */
+    const nx = [];
+    if (a && b) {
+      nx.push(`Điểm trung bình tăng từ <b>${vn(a.tb)}</b> lên <b>${vn(b.tb)}</b> (${dau(b.tb - a.tb)} điểm).`);
+      nx.push(`Tỉ lệ học sinh đạt từ 5 điểm trở lên: <b>${ptS(pt(a.n - a.chua, a.n))}</b> → <b>${ptS(pt(b.n - b.chua, b.n))}</b>; tỉ lệ khá, giỏi: <b>${ptS(pt(a.tot + a.kha, a.n))}</b> → <b>${ptS(pt(b.tot + b.kha, b.n))}</b>.`);
+    } else if (a) nx.push(`Mới có kết quả bài đo trước: ${a.n} học sinh, điểm trung bình <b>${vn(a.tb)}</b>, ${ptS(pt(a.n - a.chua, a.n))} đạt từ 5 điểm.`);
+    if (kd) nx.push(`${kd.tang}/${kd.nc} học sinh tăng điểm; T-test phụ thuộc cho p ${kd.p < 0.001 ? "< 0,001" : "= " + vn(kd.p, 3)}${kd.p < 0.05 ? " (< 0,05) → tiến bộ có ý nghĩa thống kê" : ""}${kd.smd != null ? `; SMD = ${vn(kd.smd)}` : ""}.`);
+    if (topT.length) nx.push(`Trước ôn tập, học sinh sai nhiều nhất ở: ${topT.slice(0, 3).map((k) => `${ten(k)} – ${esc(BAI.maTran[k])} (${Math.round(tl(vT, k))}%)`).join("; ")}.`);
+    if (topT.length && b) { const cai = topT.filter((k) => tl(vS, k) != null).map((k) => [k, tl(vT, k) - tl(vS, k)]).sort((x, y) => y[1] - x[1]).slice(0, 3).filter((x) => x[1] > 0);
+      if (cai.length) nx.push(`Sau ôn tập, các nội dung này giảm tỉ lệ sai: ${cai.map(([k, v]) => `${ten(k)} giảm ${Math.round(v)} điểm %`).join("; ")}.`); }
+    if (topS.length && b) nx.push(`Nội dung còn sai nhiều sau ôn tập (cần củng cố tiếp): ${topS.slice(0, 3).map((k) => `${ten(k)} – ${esc(BAI.maTran[k])} (${Math.round(tl(vS, k))}%)`).join("; ")}.`);
+    $("#nhan-xet").innerHTML = `<div class="nhan-xet"><ul style="margin:0;padding-left:20px">${nx.map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
+
+    /* 6. Từng học sinh */
+    const tenCuoi = (t) => t.split(" ").pop();
+    $("#bang-hs").innerHTML = `<tr><th>TT</th><th>Học sinh</th><th>Lớp</th><th class="so">Trước</th><th>Xếp loại</th><th class="so">Sau</th><th>Xếp loại</th><th class="so">Thay đổi</th></tr>` +
+      ds.slice().sort((x, y) => x.lop.localeCompare(y.lop) || tenCuoi(x.ten).localeCompare(tenCuoi(y.ten), "vi") || x.ten.localeCompare(y.ten, "vi")).map((h, i) => {
+        const t = h.t ? h.t.diem : null, s = h.s ? h.s.diem : null, ch = t != null && s != null ? s - t : null;
+        return `<tr><td>${i + 1}</td><td>${esc(anTen(h.ten))}</td><td>${esc(h.lop)}</td><td class="so">${vn(t)}</td><td>${t == null ? "–" : xepLoai(t)}</td><td class="so">${vn(s)}</td><td>${s == null ? "–" : xepLoai(s)}</td><td class="so ${ch > 0 ? "tang" : ch < 0 ? "giam" : ""}">${ch == null ? "–" : dau(ch)}</td></tr>`;
+      }).join("");
+  }
+
+  function csv() {
+    const ds = gom(), q = (s) => `"${String(s).replace(/"/g, '""')}"`, so = (x) => x == null ? "" : String(Math.round(x * 100) / 100).replace(".", ",");
+    const dong = [["Họ tên", "Lớp", "Điểm trước", "Xếp loại trước", "Điểm sau", "Xếp loại sau", "Thay đổi"].map(q).join(",")]
+      .concat(ds.map((h) => { const t = h.t ? h.t.diem : null, s = h.s ? h.s.diem : null;
+        return [h.ten, h.lop, so(t), t == null ? "" : xepLoai(t), so(s), s == null ? "" : xepLoai(s), t != null && s != null ? so(s - t) : ""].map(q).join(","); }));
+    const el = document.createElement("a");
+    el.href = URL.createObjectURL(new Blob(["\ufeff" + dong.join("\r\n")], { type: "text/csv" }));
+    el.download = `so-sanh-truoc-sau-${BAI_ID}.csv`; el.click();
+  }
+
+  $("#tai").onclick = tai; $("#csv").onclick = csv; $("#in").onclick = () => print();
+  ["#loc-lop", "#ghep", "#an-ten"].forEach((s) => ($(s).onchange = () => tatCa.length && ve()));
+  $("#ma").onkeydown = (e) => { if (e.key === "Enter") tai(); };
+  if (DEMO) { $("#ma").placeholder = "Chế độ xem thử – không cần mã"; tai(); }
+})();
+</script>
+</body>
+</html>
