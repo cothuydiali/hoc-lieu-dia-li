@@ -223,7 +223,7 @@ section[id],h3[id]{scroll-margin-top:14px}
 <script src="../luyen-tap/qrcode.js"></script>
 <script>
 (function () {
-  var PHIEU = "dia11-tay-nam-a", ds = [{ ten: "Ở nhà", lop: "" }].concat((CAU_HINH.LOP || []).map(function (l) { return { ten: "Lớp " + l, lop: l }; }));
+  var PHIEU = "dia11-tay-nam-a", ds = [{ ten: "Ở nhà", lop: "" }].concat((CAU_HINH.LOP || []).filter(function (l) { return l.indexOf("11/") === 0; }).map(function (l) { return { ten: "Lớp " + l, lop: l }; }));
   var vung = document.getElementById("chon-lop"), img = document.getElementById("qr-lt"), nhan = document.getElementById("qr-nhan"), url = "", tieuDe = "";
   function chon(k) {
     var d = ds[k];
