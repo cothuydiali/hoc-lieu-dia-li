@@ -15,7 +15,7 @@ const CAU_HINH = {
   TRANG_WEB: "https://cothuydiali.github.io/hoc-lieu-dia-li/",
 
   // Gợi ý trong ô "Lớp" (học sinh vẫn gõ được lớp khác). Sửa cho đúng các lớp cô dạy.
-  LOP: ["11/9", "11/11", "11/12", "11/13"],
+  LOP: ["11/9", "11/11", "11/12", "11/13", "12/14"],
 
   // Danh sách bài học hiện trên trang chủ, tự xếp vào khu vực Lớp 10 / 11 / 12 theo ô "lop".
   // Thêm bài mới: thêm 1 dòng + 1 thư mục cùng tên với id.
@@ -28,6 +28,9 @@ const CAU_HINH = {
       lamBai: "luyen-tap/?p=dia11-tay-nam-a", anh: "dia11-b15-tay-nam-a/img/h15-1-tu-nhien.jpg" },
     { id: "dia11-on-tap-hk1", lop: "Lớp 11", loai: "Ôn tập", ten: "Ôn tập học kì 1",
       moTa: "Mỹ La-tinh · EU · Đông Nam Á · ASEAN · Kĩ năng số liệu – biểu đồ. 55 câu theo cấu trúc đề mới.",
-      lamBai: "dia11-on-tap-hk1/" }
+      lamBai: "dia11-on-tap-hk1/" },
+    { id: "dia12-on-tap-hk1", lop: "Lớp 12", loai: "Ôn tập", ten: "Ôn tập học kì 1",
+      moTa: "Vị trí, thiên nhiên · Dân cư, lao động · Chuyển dịch cơ cấu kinh tế · Nông – lâm – thuỷ sản · Công nghiệp · Kĩ năng số liệu. 37 câu theo cấu trúc đề mới.",
+      lamBai: "dia12-on-tap-hk1/" }
   ]
 };
