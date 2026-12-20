@@ -59,6 +59,9 @@
 <script>
 (function () {
   const $ = (s) => document.querySelector(s);
+  /* Google Sheet hay tự đổi lớp "11/9" thành ngày → đổi lại "ngày/tháng" theo giờ Việt Nam */
+  function chuanLop(v) { var s = String(v == null ? "" : v).trim(); if (!/^\d{4}-\d{2}-\d{2}T/.test(s)) return s;
+    var d = new Date(new Date(s).getTime() + 7 * 3600 * 1000); return isNaN(d) ? s : d.getUTCDate() + "/" + (d.getUTCMonth() + 1); }
   const ts = new URLSearchParams(location.search);
   const baiId = ts.get("bai") || CAU_HINH.BAI_HOC[0].id;
   let tatCa = [], hen = null, DL = null;
