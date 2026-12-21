@@ -43,6 +43,7 @@
       <div><label for="ma">Mã giáo viên</label><input type="password" id="ma" placeholder="Mã đặt trong Apps Script"></div>
       <div><label for="loc-lop">Lớp</label><select id="loc-lop"><option value="">Tất cả lớp</option></select></div>
     </div>
+    <p style="margin:4px 0 10px">Bộ đề: <a href="?bai=dia11-do-tien-bo">Lớp 11</a> · <a href="?bai=dia12-do-tien-bo">Lớp 12</a> <span class="mo" id="bo-de-dang-xem"></span></p>
     <label style="font-weight:500"><input type="checkbox" id="ghep" checked> Chỉ tính học sinh làm <b>đủ cả 2 bài</b> (so sánh cặp – nên dùng cho minh chứng)</label>
     <label style="font-weight:500"><input type="checkbox" id="an-ten"> Ẩn tên khi chiếu lên màn hình</label>
     <div class="nut-hang"><button class="nut" id="tai">Xem so sánh</button><button class="nut phu" id="csv" hidden>⬇ Tải CSV từng học sinh</button><button class="nut phu" id="in" hidden>In báo cáo</button></div>
@@ -67,7 +68,13 @@
 </main>
 
 <script src="../assets/config.js?v=4"></script>
-<script src="../dia12-do-tien-bo/data.js?v=1"></script>
+<script>
+  /* Chọn bộ đề theo ?bai=… (mặc định lớp 12). Chỉ nhận tên thư mục an toàn. */
+  (function () {
+    var b = (new URLSearchParams(location.search).get("bai") || "dia12-do-tien-bo").replace(/[^a-z0-9-]/g, "");
+    document.write('<script src="../' + b + '/data.js?v=2"><\/script>');
+  })();
+</script>
 <script>
 (function () {
   const $ = (s) => document.querySelector(s);
@@ -87,6 +94,7 @@
   const xepLoai = (d) => d >= 8 ? "Tốt" : d >= 6.5 ? "Khá" : d >= 5 ? "Đạt" : "Chưa đạt";
 
   const DE = BAI.deCoDinh;
+  $("#bo-de-dang-xem").textContent = "(đang xem: " + BAI.tieuDe + ")";
   const tatCaCau = {};     // id → câu
   ["truoc", "sau"].forEach((k) => ["p1", "p2", "p3"].forEach((p) => DE[k][p].forEach((c) => (tatCaCau[c.id] = c))));
 
@@ -99,7 +107,7 @@
     let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const rows = [];
     for (let i = 0; i < 38; i++) {
-      const hoTen = `${ho[i % 8]} ${dem[i % 6]} ${ten[i % 13]}`, lop = "12/14", nang = 0.35 + r() * 0.4;
+      const hoTen = `${ho[i % 8]} ${dem[i % 6]} ${ten[i % 13]}`, lop = BAI.id.indexOf("dia11") === 0 ? ["11/9", "11/11", "11/12", "11/13"][i % 4] : "12/14", nang = 0.35 + r() * 0.4;
       ["truoc", "sau"].forEach((k, lan) => {
         if (lan === 1 && i % 13 === 5) return;          // vài bạn vắng buổi đo sau
         const p = Math.min(0.97, nang + (lan ? 0.12 + r() * 0.15 : 0));
