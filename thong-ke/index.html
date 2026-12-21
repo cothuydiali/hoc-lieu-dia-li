@@ -16,7 +16,7 @@
     <p class="nho">Dành cho giáo viên</p>
     <h1>Thống kê kết quả ôn luyện</h1>
     <p>Theo dõi điểm, câu sai nhiều và tiến bộ của từng học sinh.</p>
-    <p style="margin-top:10px"><a class="nut phu" href="tien-bo.html" style="background:#fff">📊 So sánh trước – sau (đo tiến bộ lớp 12)</a></p>
+    <p style="margin-top:10px"><a class="nut phu" id="link-tien-bo" href="tien-bo.html" style="background:#fff">📊 So sánh trước – sau (đo tiến bộ)</a></p>
   </div>
 </header>
 <main class="khung">
@@ -75,6 +75,7 @@
   const anTen = (t) => $("#an-ten").checked ? t.trim().split(/\s+/).map((w) => w[0].toUpperCase()).join(".") : t;   // Trần Quỳnh Nhi → T.Q.N
 
   $("#bai").innerHTML = CAU_HINH.BAI_HOC.map((b) => `<option value="${b.id}" ${b.id === baiId ? "selected" : ""}>${b.lop} – ${b.ten}</option>`).join("");
+  $("#link-tien-bo").href = "tien-bo.html?bai=" + (/^dia12/.test(baiId) ? "dia12" : "dia11") + "-do-tien-bo";
   $("#bai").onchange = () => (location.search = "?bai=" + $("#bai").value);
   $("#ma").value = sessionStorage.getItem("ma_gv") || "";
 
