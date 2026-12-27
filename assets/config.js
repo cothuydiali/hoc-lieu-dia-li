@@ -21,11 +21,16 @@ const CAU_HINH = {
   // Thêm bài mới: thêm 1 dòng + 1 thư mục cùng tên với id.
   //   loai:   "Bài học" hoặc "Ôn tập" (nhãn trên thẻ)
   //   lamBai: trang làm bài tập (mã QR trỏ vào đây). Bỏ trống nếu bài chưa có bài tập.
+  //   tracNghiem: (không bắt buộc) trang trắc nghiệm của bài, hiện thêm nút "Trắc nghiệm" trên thẻ.
   //   anh:    (không bắt buộc) ảnh nền nhỏ trên thẻ bài ở trang chủ.
   BAI_HOC: [
     { id: "dia11-b15-tay-nam-a", lop: "Lớp 11", loai: "Bài học", ten: "Bài 15. Tây Nam Á",
       moTa: "Vị trí địa lí, tự nhiên, dân cư, xã hội · 4 video mở rộng · phiếu luyện tập cuối bài.",
       lamBai: "luyen-tap/?p=dia11-tay-nam-a", anh: "dia11-b15-tay-nam-a/img/h15-1-tu-nhien.jpg" },
+    { id: "dia11-b16-kinh-te-tay-nam-a", lop: "Lớp 11", loai: "Bài học", ten: "Bài 16. Kinh tế khu vực Tây Nam Á",
+      moTa: "Tình hình kinh tế, nông nghiệp, công nghiệp, dịch vụ · 4 video · 6 thử thách tương tác · phiếu luyện tập · 40 câu trắc nghiệm.",
+      lamBai: "luyen-tap/?p=dia11-b16", tracNghiem: "dia11-b16-kinh-te-tay-nam-a/trac-nghiem.html",
+      anh: "dia11-b16-kinh-te-tay-nam-a/img/h16-4-dao-cay-co.jpg" },
     { id: "dia11-on-tap-hk1", lop: "Lớp 11", loai: "Ôn tập", ten: "Ôn tập học kì 1",
       moTa: "Mỹ La-tinh · EU · Đông Nam Á · ASEAN · Kĩ năng số liệu – biểu đồ. 55 câu theo cấu trúc đề mới.",
       lamBai: "dia11-on-tap-hk1/" },

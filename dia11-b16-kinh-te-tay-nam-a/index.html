@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 16. Kinh tế khu vực Tây Nam Á – Địa lí 11</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/khung.css?v=4">
+<style>
+.muc-luc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.muc-luc a{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:4px 12px;font-size:14px;text-decoration:none}
+.the h2{color:var(--chinh-dam)}
+.the ul{padding-left:20px;margin:6px 0 12px}.the li{margin:4px 0}
+.ah{background:var(--chinh-nhat);border-left:4px solid var(--chinh);border-radius:8px;padding:8px 12px;margin:8px 0 14px;font-size:15px}
+.ah.kk{background:var(--cam-nhat);border-color:var(--cam)}
+figure{margin:12px 0}figure img{display:block;margin:0 auto;border-radius:8px;border:1px solid var(--vien)}
+figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
+.vd{border:1px solid var(--vien);border-radius:12px;overflow:hidden;margin:14px 0;background:#fff}
+.vd video{display:block;width:100%;background:#000;aspect-ratio:16/9}
+.vd p{margin:0;padding:10px 14px;font-size:15px}.vd b{color:var(--cam)}
+.ccau{border:1px dashed var(--vien);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.bang-ah{width:100%;border-collapse:collapse;font-size:15px}.bang-ah td,.bang-ah th{border:1px solid var(--vien);padding:8px;vertical-align:top;text-align:left}.bang-ah th{background:var(--chinh-nhat)}
+
+/* bố cục 2 cột + menu dọc */
+.bo-cuc{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.menu{position:sticky;top:12px;margin-top:18px;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:12px 8px;max-height:calc(100vh - 24px);overflow:auto}
+.menu b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--phu);padding:4px 10px 8px}
+.menu a{display:block;padding:7px 10px;border-radius:8px;color:var(--muc);text-decoration:none;font-size:15px;line-height:1.35}
+.menu a.con{padding-left:24px;font-size:14px;color:var(--phu)}
+.menu a:hover{background:var(--chinh-nhat)}
+.menu a.dang{background:var(--chinh);color:#fff}
+.menu .nut{width:100%;justify-content:center;margin-top:10px;font-size:14px;padding:10px}
+section[id],h3[id],.lt-hop[id]{scroll-margin-top:14px}
+@media(max-width:999px){
+  .bo-cuc{display:block}
+  .menu{position:sticky;top:0;z-index:20;margin:0 -16px;border-radius:0;border-width:0 0 1px;padding:6px 8px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;max-height:none}
+  .menu b,.menu a.con,.menu .nut{display:none}
+  .menu a{display:inline-block;padding:6px 12px;font-size:14px}
+  section[id],h3[id],.lt-hop[id]{scroll-margin-top:54px}
+}
+/* khung slide */
+.slide{position:relative;margin:4px 0 16px;border-radius:12px;overflow:hidden;background:#111;user-select:none}
+.slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111}
+.slide .dk{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1b2621;color:#fff;font-size:14px}
+.slide .dk button{font:inherit;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;padding:6px 14px;cursor:pointer}
+.slide .dk button:hover{background:rgba(255,255,255,.28)}
+.slide .dk .dem{flex:1;text-align:center;opacity:.85}
+.slide:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.slide:fullscreen img{flex:1;height:0;aspect-ratio:auto}
+.slide .vung-trai,.slide .vung-phai{position:absolute;top:0;bottom:44px;width:30%;cursor:pointer}
+.slide .vung-trai{left:0}.slide .vung-phai{right:0}
+/* luyện tập + QR */
+.lt-hop{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:start;background:linear-gradient(135deg,#f0f8f5,#fff);border:1px solid var(--vien);border-radius:14px;padding:16px}
+.lt-hop .qr{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:10px;text-align:center}
+.lt-hop .qr img{width:100%;max-width:200px;image-rendering:pixelated;display:block;margin:0 auto;cursor:zoom-in}
+.lt-hop .qr b{display:block;font-size:13.5px;color:var(--chinh-dam);margin-top:4px}
+.chon-lop{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chon-lop button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--vien);background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--muc)}
+.chon-lop button.dang{background:var(--chinh);border-color:var(--chinh);color:#fff}
+@media(max-width:640px){.lt-hop{grid-template-columns:1fr}}
+.menu a.nha{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--chinh-dam);border-bottom:1px solid var(--vien);border-radius:8px 8px 0 0;margin-bottom:6px;padding-bottom:9px}
+@media(max-width:999px){.menu a.nha{border:0;margin:0;padding-bottom:6px}}
+.ghi-nho{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);margin:6px 0 4px}
+</style>
+<link rel="stylesheet" href="tuong-tac.css">
+</head>
+<body>
+<script src="../assets/config.js?v=5"></script>
+<script src="../assets/khung.js?v=4"></script>
+<header class="dau">
+  <div class="khung" style="max-width:1180px">
+    <nav class="vet"><a href="../">Trang chủ</a><span>›</span><a href="../#lop-11">Lớp 11</a><span>›</span><span style="opacity:.9">Bài 16</span></nav>
+    <p class="nho">Địa lí 11 · Kết nối tri thức · Bài 16</p>
+    <h1>Kinh tế khu vực Tây Nam Á</h1>
+    <div class="chip-dau"><span>📑 Slide bài giảng</span><span>🗺️ Bản đồ, bảng số liệu SGK</span><span>🎬 4 video</span><span>👆 6 thử thách tương tác</span><span>📝 40 câu trắc nghiệm</span></div>
+  </div>
+</header>
+<div class="bo-cuc">
+<nav class="menu" id="menu">
+  <a class="nha" href="../">🏠 Trang chủ</a>
+  <b>Nội dung bài</b>
+  <a href="#mo-dau">Mở đầu</a>
+  <a href="#tinh-hinh">I. Tình hình phát triển</a>
+  <a class="con" href="#quy-mo">1. Quy mô</a>
+  <a class="con" href="#tang-truong">2. Tăng trưởng</a>
+  <a class="con" href="#co-cau">3. Cơ cấu</a>
+  <a class="con" href="#nguyen-nhan">4. Nguyên nhân</a>
+  <a href="#nong-nghiep">II.1. Nông nghiệp</a>
+  <a href="#cong-nghiep">II.2. Công nghiệp</a>
+  <a href="#dich-vu">II.3. Dịch vụ</a>
+  <a href="#luyen-tap">Luyện tập, vận dụng</a>
+  <a class="con" href="#phieu">Phiếu luyện tập</a>
+  <a class="con" href="#trac-nghiem">Trắc nghiệm 40 câu</a>
+  <button class="nut" id="chieu-ca-bai">▶ Trình chiếu cả bài</button>
+</nav>
+<main>
+
+<section class="the" id="mo-dau">
+  <h2>Mở đầu</h2>
+  <div class="vd"><video controls preload="none" playsinline poster="video/v1-quan-dao-cay-co.jpg" src="video/v1-quan-dao-cay-co.mp4"></video>
+    <p><b>Video mở đầu: Quần đảo Cây Cọ.</b> Hòn đảo mọc lên từ cát giữa biển Đu-bai (1 phút 12 giây).</p></div>
+  <figure><img src="img/h16-4-dao-cay-co.jpg" alt="Quần đảo Cây Cọ ở Đu-bai"><figcaption>Hình 16.4. Quần đảo Cây Cọ, điểm du lịch nổi tiếng ở Đu-bai, Các Tiểu vương quốc A-rập Thống nhất</figcaption></figure>
+  <div class="ccau"><b>Suy nghĩ trước khi học:</b> Giữa vùng đất khô hạn, ít đất canh tác, vì sao Đu-bai có thể xây cả một quần đảo nhân tạo? <i>Kinh tế Tây Nam Á có đặc điểm gì và phát triển ra sao?</i></div>
+  <p class="ghi-nho" style="margin-top:16px">Sau bài học, em cần</p>
+  <ul>
+    <li>Trình bày và giải thích được tình hình phát triển kinh tế chung và một số ngành kinh tế của Tây Nam Á.</li>
+    <li>Đọc được bản đồ phân bố nông nghiệp, công nghiệp; phân tích được bảng số liệu, biểu đồ.</li>
+    <li>Khai thác, chọn lọc được tư liệu về địa lí khu vực từ các nguồn khác nhau.</li>
+  </ul>
+  <div class="ba-buoc">
+    <a href="#tinh-hinh"><b>1. Học bài</b>Slide, video, bản đồ và bảng số liệu SGK.</a>
+    <a href="#tinh-hinh"><b>2. Thử sức</b>6 thử thách chạm ngay trong bài, làm lại thoải mái.</a>
+    <a href="#luyen-tap"><b>3. Làm bài</b>Phiếu luyện tập và trắc nghiệm, kết quả gửi về cho cô.</a>
+  </div>
+  <div class="tt-tien"></div>
+</section>
+
+<section class="the" id="tinh-hinh">
+  <h2>I. Tình hình phát triển kinh tế</h2>
+  <div class="slide" data-tu="6-10" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <h3 id="quy-mo">1. Quy mô</h3>
+  <ul>
+    <li>GDP <b>tăng liên tục</b> giai đoạn 2000 – 2019 (từ 1 083,1 lên 3 602,4 tỉ USD).</li>
+    <li>Năm 2020 GDP là <b>3 184,2 tỉ USD</b>, chiếm <b>3,8%</b> GDP toàn cầu.</li>
+    <li>Quy mô GDP giữa các nước <b>khác biệt rất lớn</b>: Thổ Nhĩ Kỳ 720,0 tỉ USD, Y-ê-men 18,8 tỉ USD (2020).</li>
+  </ul>
+  <figure><img src="img/bang16-1-gdp.jpg" alt="Bảng 16.1 quy mô GDP" loading="lazy"><figcaption>Bảng 16.1. Quy mô GDP theo giá hiện hành của Tây Nam Á và thế giới giai đoạn 2000 – 2020 (tỉ USD). (*) Số liệu năm 2020 không bao gồm Xi-ri</figcaption></figure>
+  <figure><img src="img/bang16-2-gdp-quoc-gia.jpg" alt="Bảng 16.2 quy mô GDP một số quốc gia" loading="lazy"><figcaption>Bảng 16.2. Quy mô GDP theo giá hiện hành của một số quốc gia năm 2000 và năm 2020 (tỉ USD)</figcaption></figure>
+  <h3 id="tang-truong">2. Tăng trưởng</h3>
+  <ul><li>Có nhiều <b>biến động, thiếu ổn định</b>; năm 2020 tăng trưởng âm (−6,3%).</li></ul>
+  <figure><img src="img/bang16-3-tang-truong.jpg" alt="Bảng 16.3 tốc độ tăng trưởng GDP" loading="lazy"><figcaption>Bảng 16.3. Tốc độ tăng trưởng GDP của Tây Nam Á và thế giới giai đoạn 2010 – 2020 (%)</figcaption></figure>
+  <div class="tt" data-tt="bieu-do"></div>
+  <h3 id="co-cau" style="margin-top:20px">3. Cơ cấu</h3>
+  <ul>
+    <li>Nông nghiệp chiếm khoảng <b>10%</b>, có xu hướng giảm.</li>
+    <li>Công nghiệp và dịch vụ chiếm <b>hơn 80%</b>, có xu hướng tăng.</li>
+  </ul>
+  <h3 id="nguyen-nhan">4. Nguyên nhân</h3>
+  <table class="bang-ah">
+    <tr><th>Biểu hiện</th><th>Nguyên nhân</th></tr>
+    <tr><td>Nông nghiệp kém phát triển, công nghiệp dầu khí mạnh</td><td>Khí hậu khô hạn, ít đất canh tác; tài nguyên dầu khí phong phú.</td></tr>
+    <tr><td>Tăng trưởng nhiều biến động</td><td>Bất ổn xã hội, giá dầu thế giới không ổn định, dịch bệnh...</td></tr>
+    <tr><td>Chênh lệch trình độ phát triển giữa các nước</td><td>Dầu mỏ phân bố không đều; chính sách phát triển, mức đầu tư khoa học – công nghệ khác nhau; tác động của các cường quốc.</td></tr>
+  </table>
+  <div class="ah" style="margin-top:12px"><b>Xu hướng:</b> một số nước như Ca-ta, Các Tiểu vương quốc A-rập Thống nhất đang giảm dần lệ thuộc vào dầu khí, đẩy mạnh kinh tế tri thức.</div>
+  <div class="tt" data-tt="nguyen-nhan"></div>
+</section>
+
+<section class="the" id="nong-nghiep">
+  <h2>II. Một số ngành kinh tế</h2>
+  <h3>1. Nông nghiệp</h3>
+  <div class="slide" data-tu="11-12" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <div class="ah kk"><b>Khó khăn:</b> khí hậu khô hạn, diện tích đất canh tác ít.</div>
+  <ul>
+    <li><b>Trồng trọt:</b> lúa gạo, lúa mì; bông, thuốc lá, cà phê, ô-liu; cây ăn quả. Phát triển nhất ở Thổ Nhĩ Kỳ, I-ran, I-rắc, A-rập Xê-út, I-xra-en.</li>
+    <li><b>Chăn nuôi:</b> nhìn chung kém phát triển, phổ biến là <b>chăn thả</b> (bò, dê, cừu).</li>
+    <li><b>Thuỷ sản:</b> phát triển ở ven Địa Trung Hải, Biển Đỏ, vịnh Péc-xích.</li>
+  </ul>
+  <div class="ah"><b>Hướng phát triển:</b> nông nghiệp công nghệ cao ở I-xra-en, Các Tiểu vương quốc A-rập Thống nhất, Thổ Nhĩ Kỳ.</div>
+  <figure><img src="img/h16-2-nong-nghiep.jpg" alt="Bản đồ phân bố nông nghiệp Tây Nam Á" loading="lazy"><figcaption>Hình 16.2. Bản đồ phân bố nông nghiệp, lâm nghiệp và thuỷ sản khu vực Tây Nam Á năm 2020</figcaption></figure>
+  <div class="ccau"><b>Đọc bản đồ:</b> Vùng trồng trọt tập trung ở đâu? Vì sao phần lớn bán đảo A-ráp ít hoặc không sản xuất nông nghiệp?</div>
+  <div class="vd"><video controls preload="none" playsinline poster="video/v3-nong-nghiep-i-xra-en.jpg" src="video/v3-nong-nghiep-i-xra-en.mp4"></video>
+    <p><b>Video: Nông nghiệp I-xra-en.</b> Biến sa mạc thành nơi trồng trọt nhờ công nghệ (1 phút 14 giây).</p></div>
+  <div class="tt" data-tt="nong-san"></div>
+</section>
+
+<section class="the" id="cong-nghiep">
+  <h3 style="margin-top:0">2. Công nghiệp</h3>
+  <div class="slide" data-tu="15" data-den="15"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li><b>Khai thác, chế biến dầu khí</b> là ngành then chốt, đóng góp lớn vào GDP của nhiều nước.</li>
+    <li><b>Dệt, may</b> phát triển khá mạnh nhờ nguồn bông từ Thổ Nhĩ Kỳ, Xi-ri, I-ran, I-rắc.</li>
+    <li><b>Thực phẩm, hàng tiêu dùng</b> chưa thực sự phát triển nên phải nhập khẩu nhiều.</li>
+    <li>Nhiều nước đang phát triển mạnh <b>năng lượng tái tạo</b>, nhất là điện mặt trời (Các Tiểu vương quốc A-rập Thống nhất, A-rập Xê-út).</li>
+  </ul>
+  <figure><img src="img/h16-3-cong-nghiep.jpg" alt="Bản đồ phân bố công nghiệp Tây Nam Á" loading="lazy"><figcaption>Hình 16.3. Bản đồ phân bố công nghiệp khu vực Tây Nam Á năm 2020</figcaption></figure>
+  <div class="ccau"><b>Đọc bản đồ:</b> Kể tên các trung tâm công nghiệp ven vịnh Péc-xích và các ngành ở mỗi trung tâm.</div>
+  <div class="vd"><video controls preload="none" playsinline poster="video/v2-dau-khi-tay-nam-a.jpg" src="video/v2-dau-khi-tay-nam-a.mp4"></video>
+    <p><b>Video: Dầu khí Tây Nam Á.</b> Từ giếng dầu đến cả thế giới (1 phút 19 giây).</p></div>
+  <p class="mo">Xem thêm ở Bài 15: <a href="../dia11-b15-tay-nam-a/">video Eo biển Hoóc-mút</a>, con đường xuất khẩu dầu của các nước vùng Vịnh.</p>
+  <div class="tt" data-tt="ban-do"></div>
+</section>
+
+<section class="the" id="dich-vu">
+  <h3 style="margin-top:0">3. Dịch vụ</h3>
+  <div class="slide" data-tu="17" data-den="17"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li><b>Giao thông:</b> vị trí rất thuận lợi cho giao thông quốc tế. Hàng hải là thế mạnh (cảng Ten A-víp, Cô-oét, I-xtan-bun, A-đen); hàng không là loại hình chính trong khu vực (sân bay Đu-bai, Đô-ha, An-ca-ra, Ba-cu).</li>
+    <li><b>Ngoại thương:</b> xuất khẩu nổi bật nhất là sản phẩm từ dầu mỏ, khí tự nhiên; nhập khẩu nguyên liệu thô, nông sản. Đối tác chủ yếu: các nước châu Á, EU, Hoa Kỳ.</li>
+    <li><b>Du lịch:</b> năm 2019 đón <b>146 triệu</b> lượt khách, đứng đầu là Thổ Nhĩ Kỳ (45 triệu), nhờ đầu tư hạ tầng và chính sách khuyến khích.</li>
+  </ul>
+  <div class="vd"><video controls preload="none" playsinline poster="video/v4-du-lich-uae.jpg" src="video/v4-du-lich-uae.mp4"></video>
+    <p><b>Video: Du lịch Các Tiểu vương quốc A-rập Thống nhất.</b> Du lịch trên vùng đất sa mạc (1 phút 20 giây).</p></div>
+  <p class="mo">Xem thêm ở Bài 15: <a href="../dia11-b15-tay-nam-a/">video Kênh Xuy-ê</a>, lợi thế vị trí của khu vực trong giao thông hàng hải.</p>
+  <div class="tt" data-tt="giao-thong"></div>
+</section>
+
+<section class="the" id="luyen-tap">
+  <h2>Luyện tập, vận dụng</h2>
+  <div class="slide" data-tu="26" data-den="26"></div>
+  <div class="tt" data-tt="dung-sai"></div>
+  <div class="tt-tien" style="margin-bottom:18px"></div>
+  <div class="lt-hop" id="phieu">
+    <div>
+      <h3 style="margin-top:0">📝 Phiếu luyện tập cuối bài</h3>
+      <p>Phiếu 10 ý, khoảng 6 phút: điền từ, nối cột, đúng/sai, sắp xếp. Làm xong em thấy ngay điểm và đáp án.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="../luyen-tap/?p=dia11-b16">Làm phiếu luyện tập →</a></div>
+      <p class="mo" style="margin:12px 0 0">Trên lớp: cô chọn lớp bên dưới rồi chiếu mã QR, cả lớp quét để làm. Ở nhà: em bấm nút trên hoặc quét mã “Ở nhà” để luyện thêm.</p>
+      <div class="chon-lop" id="chon-lop"></div>
+    </div>
+    <div class="qr"><img id="qr-lt" alt="Mã QR làm phiếu luyện tập" title="Bấm để phóng to"><b id="qr-nhan">Quét để làm bài</b></div>
+  </div>
+  <div class="lt-hop" id="trac-nghiem" style="margin-top:14px">
+    <div>
+      <h3 style="margin-top:0">✅ Trắc nghiệm Bài 16</h3>
+      <p>40 câu theo cấu trúc đề mới: 24 câu nhiều lựa chọn, 6 câu đúng/sai, 10 câu trả lời ngắn. Em chọn đề luyện ngẫu nhiên 18 câu hoặc làm từng phần. Nộp bài xong em thấy điểm, đáp án và giải thích.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="trac-nghiem.html">Làm trắc nghiệm →</a></div>
+    </div>
+    <div class="qr"><img id="qr-tn" alt="Mã QR làm trắc nghiệm" title="Bấm để phóng to"><b>Quét để làm trắc nghiệm</b></div>
+  </div>
+  <div class="ccau"><b>Vẽ biểu đồ:</b> Dựa vào bảng 16.3, em vẽ biểu đồ tốc độ tăng GDP của Tây Nam Á giai đoạn 2010 – 2020, nêu nhận xét và giải thích. Vẽ xong mới mở phần đối chiếu.
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--chinh-dam);font-weight:600">Mở biểu đồ đối chiếu</summary><img src="slide/25.jpg" alt="Biểu đồ tốc độ tăng GDP của Tây Nam Á" loading="lazy" style="width:100%;border-radius:8px;margin-top:8px"></details></div>
+  <div class="ccau"><b>Vận dụng (về nhà):</b> Tìm thông tin về một hoạt động kinh tế của Tây Nam Á (nông nghiệp công nghệ cao, du lịch, xuất khẩu...). Viết 5–7 câu hoặc làm 1 slide: nêu địa điểm, một dẫn chứng có nguồn, một giải thích địa lí. Nộp đầu tiết sau.</div>
+</section>
+
+<p class="mo" style="text-align:center;margin:24px 0 40px">Hình và bảng số liệu: SGK Địa lí 11 – Kết nối tri thức. Video do cô Thủy thực hiện bằng công cụ AI.</p>
+</main>
+</div>
+<script src="../luyen-tap/qrcode.js"></script>
+<script>
+(function () {
+  var PHIEU = "dia11-b16", ds = [{ ten: "Ở nhà", lop: "" }].concat((CAU_HINH.LOP || []).filter(function (l) { return l.indexOf("11/") === 0; }).map(function (l) { return { ten: "Lớp " + l, lop: l }; }));
+  var vung = document.getElementById("chon-lop"), img = document.getElementById("qr-lt"), nhan = document.getElementById("qr-nhan"), url = "", tieuDe = "";
+  function chon(k) {
+    var d = ds[k];
+    url = diaChiTrang("luyen-tap/?p=" + PHIEU + (d.lop ? "&lop=" + encodeURIComponent(d.lop) + "&o=lop" : ""));
+    tieuDe = "Phiếu luyện tập Bài 16 – " + (d.lop ? "lớp " + d.lop : "làm ở nhà");
+    img.src = anhQR(url, 6); nhan.textContent = d.lop ? "Làm trên lớp – " + d.lop : "Quét để làm ở nhà";
+    [].forEach.call(vung.children, function (b, i) { b.classList.toggle("dang", i === k); });
+  }
+  vung.innerHTML = ds.map(function (d, i) { return '<button type="button">' + d.ten + '</button>'; }).join("");
+  [].forEach.call(vung.children, function (b, i) { b.onclick = function () { chon(i); }; });
+  img.onclick = function () { moQR(url, tieuDe, "Quét mã để làm phiếu. Làm xong em thấy ngay điểm và đáp án."); };
+  chon(0);
+  var tn = document.getElementById("qr-tn"), urlTN = diaChiTrang("dia11-b16-kinh-te-tay-nam-a/trac-nghiem.html");
+  tn.src = anhQR(urlTN, 6);
+  tn.onclick = function () { moQR(urlTN, "Trắc nghiệm Bài 16", "Quét mã để làm trắc nghiệm. Nộp bài xong em thấy điểm và đáp án."); };
+})();
+</script>
+<script src="tuong-tac.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>
