@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Học liệu Địa lí – Trường THPT Nguyễn Duy Hiệu</title>
 <meta name="description" content="Học liệu Địa lí lớp 10, 11, 12 – Trường THPT Nguyễn Duy Hiệu, TP. Đà Nẵng: bài học, video, phiếu luyện tập.">
-<link rel="stylesheet" href="assets/style.css?v=3">
-<link rel="stylesheet" href="assets/khung.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/khung.css?v=4">
 <style>
 .khung{max-width:1180px}
 /* Hero */
@@ -85,10 +85,11 @@
 .gv-link{text-align:center;margin:30px 0 0;font-size:14px;color:var(--phu)}
 .gv-link a{margin:0 6px}
 </style>
+<style>.the-bai .hanh{flex-wrap:wrap}.the-bai .hanh a{white-space:nowrap;flex:1 1 auto}</style>
 </head>
 <body>
-<script src="assets/config.js?v=3"></script>
-<script src="assets/khung.js?v=3"></script>
+<script src="assets/config.js?v=5"></script>
+<script src="assets/khung.js?v=4"></script>
 
 <header class="dau hero">
   <div class="khung">
@@ -167,6 +168,7 @@
           '</div><div class="than"><h3><a href="' + esc(b.id) + '/">' + esc(b.ten) + '</a></h3><p>' + esc(b.moTa) + '</p><div class="hanh">' +
           (b.loai === "Ôn tập" ? "" : '<a class="vao" href="' + esc(b.id) + '/">Vào bài học</a>') +
           (b.lamBai ? '<a class="' + (b.loai === "Ôn tập" ? "vao" : "lam") + '" href="' + esc(b.lamBai) + '">Làm bài tập</a>' : "") +
+          (b.tracNghiem ? '<a class="lam" href="' + esc(b.tracNghiem) + '">Trắc nghiệm</a>' : "") +
           '</div></div></article>';
       }).join("") + '</div>' : '<div class="rong"><b>Bài học đang được cô cập nhật</b>Các em quay lại sau nhé.</div>') + '</section>';
   }).join("");

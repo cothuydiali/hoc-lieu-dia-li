@@ -36,6 +36,10 @@
         <div><label for="loc-ht">Hình thức</label><select id="loc-ht"><option value="">Tất cả</option><option>Trên lớp</option><option>Ở nhà</option></select></div>
       </div>
       <div class="hang">
+        <div><label for="loc-loai">Loại bài làm</label><select id="loc-loai"><option value="">Tất cả</option><option value="lt">Phiếu luyện tập</option><option value="tn">Trắc nghiệm</option></select></div>
+        <div></div>
+      </div>
+      <div class="hang">
         <div><label for="loc-tg">Thời gian</label><select id="loc-tg"><option value="">Tất cả</option><option value="1">Hôm nay</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select></div>
         <div><label>&nbsp;</label>
           <label style="font-weight:500;margin:0"><input type="checkbox" id="an-ten"> Ẩn tên khi chiếu lên màn hình</label>
@@ -55,7 +59,7 @@
   </div>
 </main>
 
-<script src="../assets/config.js?v=4"></script>
+<script src="../assets/config.js?v=5"></script>
 <script src="../luyen-tap/lt.js"></script>
 <script>
 (function () {
@@ -104,9 +108,9 @@
   }
 
   function loc() {
-    const l = $("#loc-lop").value, h = $("#loc-ht").value, d = +$("#loc-tg").value;
+    const l = $("#loc-lop").value, h = $("#loc-ht").value, d = +$("#loc-tg").value, k = $("#loc-loai").value;
     const moc = d ? (d === 1 ? new Date().setHours(0, 0, 0, 0) : Date.now() - d * 864e5) : 0;
-    return tatCa.filter((x) => (!l || x.lop === l) && (!h || x.ht === h) && x.tg >= moc);
+    return tatCa.filter((x) => (!l || x.lop === l) && (!h || x.ht === h) && (!k || (k === "lt") === x.ct.includes("=")) && x.tg >= moc);
   }
   const cot = (ten, gt, max, nhan, cls = "") => `<div class="cot"><div class="n" title="${ten}">${ten}</div><div class="t"><i class="${cls}" style="width:${max ? 100 * gt / max : 0}%"></i></div><div class="v">${nhan}</div></div>`;
 
@@ -184,7 +188,7 @@
   }
 
   $("#tai").onclick = tai; $("#lam-moi").onclick = tai; $("#csv").onclick = csv;
-  ["#loc-lop", "#loc-ht", "#loc-tg", "#an-ten"].forEach((s) => ($(s).onchange = ve));
+  ["#loc-lop", "#loc-ht", "#loc-tg", "#loc-loai", "#an-ten"].forEach((s) => ($(s).onchange = ve));
   $("#ma").onkeydown = (e) => { if (e.key === "Enter") tai(); };
   $("#tu-dong").onchange = () => { clearInterval(hen); if ($("#tu-dong").checked) hen = setInterval(tai, 20000); };
 })();
