@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nộp bài thực hành – Địa lí</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/khung.css?v=4">
+<link rel="stylesheet" href="nb.css?v=1">
+</head>
+<body>
+<script src="../assets/config.js?v=6"></script>
+<script src="../assets/khung.js?v=4"></script>
+<header class="dau">
+  <div class="khung">
+    <nav class="vet"><a href="../">Trang chủ</a><span>›</span><span style="opacity:.9">Nộp bài thực hành</span></nav>
+    <h1>Nộp bài thực hành</h1>
+    <p>Chụp ảnh bài làm hoặc chọn file trên máy, gửi thẳng cho cô.</p>
+  </div>
+</header>
+<main class="khung" style="max-width:760px">
+  <div class="the" id="cho"><p style="margin:0" id="cho-chu">Đang tải danh sách bài…</p><div class="nut-hang" id="cho-nut" hidden><button class="nut" onclick="taiBai()">Tải lại</button></div></div>
+
+  <form id="mau" hidden novalidate>
+    <section class="the">
+      <h2>1. Chọn bài</h2>
+      <label for="bai">Bài thực hành</label>
+      <select id="bai"></select>
+      <div id="han" style="margin-top:10px"></div>
+      <div class="yeu-cau" id="yeu-cau"></div>
+    </section>
+    <section class="the">
+      <h2>2. Thông tin của em</h2>
+      <div class="hang">
+        <div><label for="ho-ten">Họ và tên</label><input type="text" id="ho-ten" maxlength="60" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An"></div>
+        <div><label for="lop">Lớp</label><select id="lop"></select></div>
+      </div>
+    </section>
+    <section class="the">
+      <h2>3. Bài làm</h2>
+      <label class="o-tep" id="o-tep"><input type="file" id="tep" class="an-di" multiple>
+        <b>📷 Chụp ảnh hoặc chọn file</b><span id="gioi-han"></span></label>
+      <div class="ds-tep" id="ds-tep"></div>
+      <label for="link">Link bài làm, nếu có <span class="mo" style="font-weight:400">(Canva, Google Slides, video dài…)</span></label>
+      <input type="url" id="link" maxlength="500" placeholder="https://" inputmode="url">
+      <label for="ghi-chu">Lời nhắn cho cô, nếu có</label>
+      <textarea id="ghi-chu" maxlength="500"></textarea>
+      <div class="loi" id="loi" role="alert"></div>
+      <div class="nut-hang"><button class="nut" id="nop" type="submit">Nộp bài</button></div>
+      <p class="mo" style="margin:12px 0 0">Mở từ Zalo mà không chọn được file: bấm dấu ⋯ góc trên, chọn mở bằng Chrome hoặc Safari.</p>
+    </section>
+  </form>
+
+  <section class="the da-xong" id="xong" hidden>
+    <div class="dau-tich">✓</div>
+    <h2>Cô đã nhận được bài</h2>
+    <p id="xong-chu" style="margin:0"></p>
+    <div class="nut-hang"><button class="nut phu" id="nop-nua">Nộp bài khác</button></div>
+  </section>
+
+  <section class="the" id="o-da-nop" hidden>
+    <h2>Bài em đã nộp trên máy này</h2>
+    <div id="da-nop"></div>
+  </section>
+</main>
+<script src="nb.js?v=1"></script>
+<script>
+var KHO = "nopbai_luot", KHO_TEN = "nopbai_ten", THAM = new URLSearchParams(location.search);
+var DUOI_NHAN = "jpg jpeg png webp gif heic heif pdf doc docx ppt pptx xls xlsx mp4 mov".split(" ");
+var BAI = [], TEP = [], LUOT = null, MB = 20, SO_TEP = 10, dangGui = false;
+function kho(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function maMoi() { var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.from(a, function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }
+function duoi(t) { return (t.match(/\.([a-z0-9]+)$/i) || ["", ""])[1].toLowerCase(); }
+
+async function taiBai() {
+  $("cho").hidden = false; $("cho-nut").hidden = true; $("cho-chu").textContent = "Đang tải danh sách bài…";
+  if (!CAU_HINH.NOP_BAI_URL) { $("cho-chu").textContent = "Trang nộp bài đang được cô cài đặt, em quay lại sau nhé."; return; }
+  try {
+    var kq = await goi({ action: "dsBai" }, 3);
+    BAI = kq.bai; MB = kq.mbToiDa; SO_TEP = kq.tepToiDa;
+  } catch (e) { $("cho-chu").textContent = e.message; $("cho-nut").hidden = false; return; }
+  if (!BAI.length) { $("cho-chu").textContent = "Hiện chưa có bài thực hành nào cần nộp."; return; }
+  $("cho").hidden = true; $("mau").hidden = false;
+  $("gioi-han").textContent = "Ảnh, PDF, Word, PowerPoint, Excel, video ngắn. Tối đa " + SO_TEP + " file, mỗi file " + MB + " MB.";
+  $("tep").accept = "image/*," + DUOI_NHAN.map(function (d) { return "." + d; }).join(",");
+  $("bai").innerHTML = (BAI.length > 1 ? '<option value="">– Chọn bài –</option>' : "") + BAI.map(function (b) { return '<option value="' + esc(b.ma) + '">' + esc(b.ten) + "</option>"; }).join("");
+  if (BAI.some(function (b) { return b.ma === THAM.get("bai"); })) $("bai").value = THAM.get("bai");
+  var t = kho(KHO_TEN); if (t) $("ho-ten").value = t.hoTen || "";
+  doiBai();
+}
+function baiChon() { return BAI.find(function (b) { return b.ma === $("bai").value; }); }
+function doiBai() {
+  var b = baiChon(), h = b && hanNop(b.han), t = kho(KHO_TEN) || {}, truoc = $("lop").value || THAM.get("lop") || t.lop;
+  $("yeu-cau").textContent = b ? b.moTa : "";
+  $("han").innerHTML = !h ? "" : new Date() > h ? '<span class="nhan-nho do">Đã quá hạn ' + ngayGio(h) + '. Em vẫn nộp được, bài sẽ ghi là nộp trễ.</span>' : '<span class="nhan-nho cam">Hạn nộp: ' + ngayGio(h) + "</span>";
+  var ds = b && b.lop.length ? b.lop : CAU_HINH.LOP;
+  $("lop").innerHTML = '<option value="">– Chọn lớp –</option>' + ds.map(function (l) { return "<option>" + esc(l) + "</option>"; }).join("");
+  if (ds.indexOf(truoc) >= 0) $("lop").value = truoc;
+}
+$("bai").onchange = function () { LUOT = null; TEP.forEach(function (t) { t.xong = false; }); veTep(); doiBai(); };
+
+/* ---- Chọn file, thu nhỏ ảnh ---- */
+function anhThuNho(f) {
+  return new Promise(function (ok) {
+    if (!/^(jpe?g|png|webp|heic|heif)$/.test(duoi(f.name))) return ok(null);
+    var u = URL.createObjectURL(f), a = new Image();
+    a.onload = function () {
+      var k = Math.min(1, 2000 / Math.max(a.naturalWidth, a.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(a.naturalWidth * k)); c.height = Math.max(1, Math.round(a.naturalHeight * k));
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(a, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      c.toBlob(function (b) { ok(b && (b.size < f.size || /^hei/.test(duoi(f.name))) ? b : null); }, "image/jpeg", 0.85);
+    };
+    a.onerror = function () { URL.revokeObjectURL(u); ok(null); };
+    a.src = u;
+  });
+}
+async function themTep(ds) {
+  if (dangGui) return;
+  var loi = [];
+  $("nop").disabled = true;
+  for (var i = 0; i < ds.length; i++) {
+    var f = ds[i], d = duoi(f.name);
+    if (TEP.length >= SO_TEP) { loi.push("Mỗi lần nộp tối đa " + SO_TEP + " file."); break; }
+    if (DUOI_NHAN.indexOf(d) < 0) { loi.push("Không nhận file “" + f.name + "”."); continue; }
+    if (!f.size) { loi.push("File “" + f.name + "” rỗng."); continue; }
+    var nho = await anhThuNho(f), b = nho || f, ten = nho ? f.name.replace(/\.[^.]+$/, "") + ".jpg" : f.name;
+    if (b.size > MB * 1048576) { loi.push("File “" + f.name + "” nặng " + coTep(b.size) + ", vượt mức " + MB + " MB. Em tải lên Drive rồi dán link nhé."); continue; }
+    TEP.push({ ten: ten, blob: b, xem: nho || /^(jpe?g|png|webp|gif)$/.test(d) ? URL.createObjectURL(b) : "" });
+    LUOT = null; TEP.forEach(function (t) { t.xong = false; });
+    veTep();
+  }
+  $("nop").disabled = false; $("loi").textContent = loi.join(" "); $("tep").value = "";
+}
+function veTep() {
+  $("ds-tep").innerHTML = TEP.map(function (t, i) {
+    return '<div class="tep' + (t.xong ? " xong" : "") + '"><div class="hinh"' + (t.xem ? ' style="background-image:url(' + t.xem + ')"' : "") + ">" + (t.xem ? "" : esc(duoi(t.ten).toUpperCase())) +
+      '</div><div class="ten"><b>' + esc(t.ten) + "</b><span>" + (t.xong ? "Đã gửi" : t.gui ? "Đang gửi…" : coTep(t.blob.size)) + "</span></div>" +
+      (dangGui ? "" : '<button type="button" data-xoa="' + i + '" aria-label="Bỏ file ' + esc(t.ten) + '">×</button>') + "</div>";
+  }).join("");
+}
+$("tep").onchange = function () { themTep(Array.from(this.files)); };
+$("ds-tep").onclick = function (e) {
+  var x = e.target.dataset.xoa; if (x === undefined || dangGui) return;
+  var t = TEP.splice(+x, 1)[0]; if (t.xem) URL.revokeObjectURL(t.xem);
+  LUOT = null; TEP.forEach(function (t) { t.xong = false; }); veTep();
+};
+["dragover", "dragleave", "drop"].forEach(function (s) {
+  $("o-tep").addEventListener(s, function (e) { e.preventDefault(); this.classList.toggle("keo", s === "dragover"); if (s === "drop") themTep(Array.from(e.dataTransfer.files)); });
+});
+
+/* ---- Gửi bài ---- */
+function b64(blob) { return new Promise(function (ok, hong) { var r = new FileReader(); r.onload = function () { ok(r.result.split(",")[1]); }; r.onerror = function () { hong(new Error("Không đọc được file, em chọn lại nhé")); }; r.readAsDataURL(blob); }); }
+$("mau").onsubmit = async function (e) {
+  e.preventDefault(); if (dangGui) return;
+  var bai = $("bai").value, hoTen = $("ho-ten").value.trim().replace(/\s+/g, " "), lop = $("lop").value, link = $("link").value.trim();
+  var loi = !bai ? "Em chọn bài thực hành nhé." : hoTen.length < 2 ? "Em nhập họ và tên nhé." : !lop ? "Em chọn lớp nhé." : link && !/^https?:\/\/\S+$/i.test(link) ? "Link phải bắt đầu bằng https://" : !TEP.length && !link ? "Em chọn ít nhất 1 file hoặc dán link bài làm." : "";
+  $("loi").textContent = loi; if (loi) return;
+  // Đổi tên hoặc lớp sau khi gửi dở thì bắt đầu lượt mới, để file mang đúng tên
+  var dau = [bai, hoTen, lop].join("|");
+  if (!LUOT || LUOT.dau !== dau) { LUOT = { ma: maMoi(), dau: dau }; TEP.forEach(function (t) { t.xong = false; }); }
+  dangGui = true; $("nop").disabled = true;
+  Array.from($("mau").querySelectorAll("input,select,textarea")).forEach(function (o) { o.disabled = true; });
+  try {
+    for (var i = 0; i < TEP.length; i++) {
+      if (TEP[i].xong) continue;
+      $("nop").textContent = "Đang gửi file " + (i + 1) + "/" + TEP.length + "…"; TEP[i].gui = true; veTep();
+      await goi({ action: "nopTep", maLuot: LUOT.ma, maBai: bai, hoTen: hoTen, lop: lop, stt: i + 1, ten: TEP[i].ten, duLieu: await b64(TEP[i].blob) }, 4);
+      TEP[i].xong = true; veTep();
+    }
+    $("nop").textContent = "Đang hoàn tất…";
+    var kq = await goi({ action: "nopXong", maLuot: LUOT.ma, maBai: bai, hoTen: hoTen, lop: lop, soTep: TEP.length, link: link, ghiChu: $("ghi-chu").value }, 4);
+    var ds = kho(KHO) || []; ds.unshift(LUOT.ma); kho(KHO, ds.slice(0, 50)); kho(KHO_TEN, { hoTen: hoTen, lop: lop });
+    $("xong-chu").textContent = hoTen + " (" + lop + ") đã nộp " + (kq.soTep ? kq.soTep + " file" : "link bài làm") + " lúc " + ngayGio(kq.luc) + (kq.tre ? ", ghi nhận nộp trễ." : ".");
+    TEP.forEach(function (t) { if (t.xem) URL.revokeObjectURL(t.xem); }); TEP = []; LUOT = null; $("link").value = ""; $("ghi-chu").value = "";
+    $("mau").hidden = true; $("xong").hidden = false; window.scrollTo(0, 0); taiDaNop();
+  } catch (err) { $("loi").textContent = err.message + ". File đã gửi vẫn được giữ, em bấm Nộp bài để gửi tiếp."; }
+  dangGui = false; TEP.forEach(function (t) { t.gui = false; }); veTep();
+  Array.from($("mau").querySelectorAll("input,select,textarea")).forEach(function (o) { o.disabled = false; });
+  $("nop").disabled = false; $("nop").textContent = "Nộp bài";
+};
+window.addEventListener("beforeunload", function (e) { if (dangGui) e.preventDefault(); });
+$("nop-nua").onclick = function () { $("xong").hidden = true; $("mau").hidden = false; };
+
+/* ---- Bài đã nộp, điểm và nhận xét ---- */
+async function taiDaNop() {
+  var ma = kho(KHO) || []; if (!ma.length || !CAU_HINH.NOP_BAI_URL) return;
+  try {
+    var ds = (await goi({ action: "xem", maLuot: ma }, 2)).luot.reverse(); if (!ds.length) return;
+    $("o-da-nop").hidden = false;
+    $("da-nop").innerHTML = ds.map(function (r) {
+      return '<div class="da-nop"><div class="tren"><div><b>' + esc(r.tenBai) + '</b><br><span class="mo">' + esc(r.hoTen) + " · " + ngayGio(r.luc) + (r.tre ? " · nộp trễ" : "") + "</span></div>" +
+        (r.diem !== "" ? '<div class="diem">' + esc(soVN(r.diem)) + ' <small class="mo">điểm</small></div>' : '<span class="nhan-nho' + (r.cham ? " xanh" : "") + '">' + (r.cham ? "Đã nhận xét" : "Chờ chấm") + "</span>") +
+        "</div>" + (r.nhanXet ? '<div class="nx">' + esc(r.nhanXet) + "</div>" : "") + "</div>";
+    }).join("");
+  } catch (e) { /* không tải được thì thôi, không chặn việc nộp bài */ }
+}
+taiBai(); taiDaNop();
+</script>
+</body>
+</html>

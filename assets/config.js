@@ -4,6 +4,8 @@
    Để trống "" thì trang vẫn chạy, chỉ không gửi điểm về Sheet. */
 const CAU_HINH = {
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzWLcz0Iq5XttgtawhV6zKBV1kFKss5rDgLGXcfGo-hLe2VpdXHcSiJhztaU3O4SxCZ/exec",
+  // Link Ứng dụng web của Apps Script NỘP BÀI THỰC HÀNH (khác link ở trên). Để trống "" thì trang nộp bài báo đang cài đặt.
+  NOP_BAI_URL: "https://script.google.com/macros/s/AKfycby_DKPvjFKhzQFZmDgi4qjxXTI1N73epWR6cbZxFcJXWMubZpFGeulQ3OGsBXSnufx7og/exec",
   GIAO_VIEN: "Cô Lê Thị Thanh Thủy",
   TRUONG: "Trường THPT Nguyễn Duy Hiệu",
   DIA_PHUONG: "TP. Đà Nẵng",
