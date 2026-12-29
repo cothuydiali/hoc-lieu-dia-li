@@ -63,15 +63,22 @@
 /* Khu mã QR làm bài */
 .khu-qr{margin-top:44px;background:#fff;border-radius:22px;box-shadow:var(--bong);padding:24px;border:1px solid var(--vien)}
 .khu-qr .tieu{display:flex;gap:14px;align-items:center;margin-bottom:16px}
-.khu-qr .tieu .bieu{width:48px;height:48px;border-radius:14px;background:#fff4dc;display:grid;place-items:center;font-size:24px}
+.khu-qr .tieu .bieu{width:48px;flex:0 0 48px;height:48px;border-radius:14px;background:#fff4dc;display:grid;place-items:center;font-size:24px}
 .khu-qr h2{margin:0;font-size:22px;color:var(--chinh-dam)}
 .khu-qr .tieu p{margin:0;color:var(--phu);font-size:14.5px}
+/* Mỗi khối lớp một vùng riêng, màu theo lớp */
+.vung-qr{border:1px solid color-mix(in srgb,var(--m) 28%,#fff);border-left:6px solid var(--m);background:color-mix(in srgb,var(--m) 6%,#fff);border-radius:16px;padding:14px 16px 16px;scroll-margin-top:16px}
+.vung-qr+.vung-qr{margin-top:16px}
+.vung-dau{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.vung-dau h3{margin:0;font-size:17px;color:#fff;background:var(--m);border-radius:999px;padding:4px 16px}
+.vung-dau .mo{font-size:14.5px;color:var(--phu)}
+.vung-dau .dem{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--m)}
+.vung-qr.trong .vung-dau{margin-bottom:0}
 .luoi-qr{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-@media(max-width:520px){.luoi-qr{grid-template-columns:1fr 1fr;gap:10px}.khu-qr{padding:16px}}
-.o-qr{--m:var(--l11);border:1px solid var(--vien);border-radius:16px;padding:12px;text-align:center;background:linear-gradient(#fff,#fafcfb);cursor:zoom-in;transition:border-color .15s}
+@media(max-width:520px){.luoi-qr{grid-template-columns:1fr 1fr;gap:10px}.khu-qr{padding:16px}.vung-qr{padding:12px}.vung-dau .dem{display:none}}
+.o-qr{border:1px solid var(--vien);border-radius:16px;padding:12px;text-align:center;background:#fff;cursor:zoom-in;transition:border-color .15s}
 .o-qr:hover{border-color:var(--m)}
 .o-qr img{width:100%;max-width:170px;image-rendering:pixelated;display:block;margin:0 auto}
-.o-qr .lop{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--m);border-radius:999px;padding:1px 10px;margin-top:6px}
 .o-qr b{display:block;font-size:14.5px;line-height:1.35;margin-top:6px}
 .o-qr a{font-size:13px}
 
@@ -118,7 +125,7 @@
   <section class="khu-qr" id="lam-bai">
     <div class="tieu"><div class="bieu">📱</div><div><h2>Quét mã QR để làm bài tập</h2>
       <p>Mở Camera hoặc Zalo trên điện thoại, hướng vào mã. Bấm vào mã để phóng to khi chiếu lên bảng.</p></div></div>
-    <div class="luoi-qr" id="luoi-qr"></div>
+    <div id="vung-qr"></div>
   </section>
 
   <section class="cach-hoc">
@@ -174,12 +181,17 @@
       }).join("") + '</div>' : '<div class="rong"><b>Bài học đang được cô cập nhật</b>Các em quay lại sau nhé.</div>') + '</section>';
   }).join("");
 
-  var coBai = C.BAI_HOC.filter(function (b) { return b.lamBai; });
-  $("luoi-qr").innerHTML = coBai.length ? coBai.map(function (b) {
-    var url = diaChiTrang(b.lamBai), so = (String(b.lop).match(/1[012]/) || ["11"])[0];
-    return '<div class="o-qr k' + so + '" data-url="' + esc(url) + '" data-ten="' + esc(b.ten) + '" title="Bấm để phóng to"><img alt="Mã QR ' + esc(b.ten) + '" src="' + anhQR(url, 5) + '">' +
-      '<span class="lop">' + esc(b.lop) + '</span><b>' + esc(b.ten) + '</b><a href="' + esc(b.lamBai) + '">Mở trên máy này</a></div>';
-  }).join("") : '<p class="mo">Chưa có bài tập.</p>';
+  // Mã QR làm bài: chia vùng theo khối lớp, bài mới trong config.js tự vào đúng vùng
+  $("vung-qr").innerHTML = KHOI.map(function (k) {
+    var ds = theoKhoi(k).filter(function (b) { return b.lamBai; });
+    return '<div class="vung-qr k' + k.so + (ds.length ? '' : ' trong') + '" id="qr-lop-' + k.so + '"><div class="vung-dau"><h3>' + k.ten + '</h3><span class="mo">' +
+      (ds.length ? k.mo : "Bài tập đang được cô cập nhật.") + '</span>' + (ds.length ? '<span class="dem">' + ds.length + ' mã</span>' : '') + '</div>' +
+      (ds.length ? '<div class="luoi-qr">' + ds.map(function (b) {
+        var url = diaChiTrang(b.lamBai);
+        return '<div class="o-qr" data-url="' + esc(url) + '" data-ten="' + esc(b.ten + " – " + k.ten) + '" title="Bấm để phóng to"><img alt="Mã QR ' + esc(b.ten + " – " + k.ten) + '" src="' + anhQR(url, 5) + '">' +
+          '<b>' + esc(b.ten) + '</b><a href="' + esc(b.lamBai) + '">Mở trên máy này</a></div>';
+      }).join("") + '</div>' : '') + '</div>';
+  }).join("");
 
   document.addEventListener("click", function (e) {
     if (e.target.closest("a")) return;
