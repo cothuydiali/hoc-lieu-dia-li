@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 14. Tổ chức lãnh thổ nông nghiệp – Địa lí 12</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/khung.css?v=4">
+<style>
+.muc-luc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.muc-luc a{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:4px 12px;font-size:14px;text-decoration:none}
+.the h2{color:var(--chinh-dam)}
+.the ul{padding-left:20px;margin:6px 0 12px}.the li{margin:4px 0}
+.ah{background:var(--chinh-nhat);border-left:4px solid var(--chinh);border-radius:8px;padding:8px 12px;margin:8px 0 14px;font-size:15px}
+.ah.kk{background:var(--cam-nhat);border-color:var(--cam)}
+figure{margin:12px 0}figure img{display:block;margin:0 auto;border-radius:8px;border:1px solid var(--vien)}
+figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
+.vd{border:1px solid var(--vien);border-radius:12px;overflow:hidden;margin:14px 0;background:#fff}
+.vd video{display:block;width:100%;background:#000;aspect-ratio:16/9}
+.vd p{margin:0;padding:10px 14px;font-size:15px}.vd b{color:var(--cam)}
+.ccau{border:1px dashed var(--vien);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.bang-ah{width:100%;border-collapse:collapse;font-size:15px}.bang-ah td,.bang-ah th{border:1px solid var(--vien);padding:8px;vertical-align:top;text-align:left}.bang-ah th{background:var(--chinh-nhat)}
+
+/* bố cục 2 cột + menu dọc */
+.bo-cuc{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.menu{position:sticky;top:12px;margin-top:18px;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:12px 8px;max-height:calc(100vh - 24px);overflow:auto}
+.menu b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--phu);padding:4px 10px 8px}
+.menu a{display:block;padding:7px 10px;border-radius:8px;color:var(--muc);text-decoration:none;font-size:15px;line-height:1.35}
+.menu a.con{padding-left:24px;font-size:14px;color:var(--phu)}
+.menu a:hover{background:var(--chinh-nhat)}
+.menu a.dang{background:var(--chinh);color:#fff}
+.menu .nut{width:100%;justify-content:center;margin-top:10px;font-size:14px;padding:10px}
+section[id],h3[id],.lt-hop[id]{scroll-margin-top:14px}
+@media(max-width:999px){
+  .bo-cuc{display:block}
+  .menu{position:sticky;top:0;z-index:20;margin:0 -16px;border-radius:0;border-width:0 0 1px;padding:6px 8px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;max-height:none}
+  .menu b,.menu a.con,.menu .nut{display:none}
+  .menu a{display:inline-block;padding:6px 12px;font-size:14px}
+  section[id],h3[id],.lt-hop[id]{scroll-margin-top:54px}
+}
+/* khung slide */
+.slide{position:relative;margin:4px 0 16px;border-radius:12px;overflow:hidden;background:#111;user-select:none}
+.slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111}
+.slide .dk{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1b2621;color:#fff;font-size:14px}
+.slide .dk button{font:inherit;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;padding:6px 14px;cursor:pointer}
+.slide .dk button:hover{background:rgba(255,255,255,.28)}
+.slide .dk .dem{flex:1;text-align:center;opacity:.85}
+.slide:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.slide:fullscreen img{flex:1;height:0;aspect-ratio:auto}
+.slide .vung-trai,.slide .vung-phai{position:absolute;top:0;bottom:44px;width:30%;cursor:pointer}
+.slide .vung-trai{left:0}.slide .vung-phai{right:0}
+/* luyện tập + QR */
+.lt-hop{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:start;background:linear-gradient(135deg,#f0f8f5,#fff);border:1px solid var(--vien);border-radius:14px;padding:16px}
+.lt-hop .qr{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:10px;text-align:center}
+.lt-hop .qr img{width:100%;max-width:200px;image-rendering:pixelated;display:block;margin:0 auto;cursor:zoom-in}
+.lt-hop .qr b{display:block;font-size:13.5px;color:var(--chinh-dam);margin-top:4px}
+.chon-lop{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chon-lop button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--vien);background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--muc)}
+.chon-lop button.dang{background:var(--chinh);border-color:var(--chinh);color:#fff}
+@media(max-width:640px){.lt-hop{grid-template-columns:1fr}}
+.menu a.nha{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--chinh-dam);border-bottom:1px solid var(--vien);border-radius:8px 8px 0 0;margin-bottom:6px;padding-bottom:9px}
+@media(max-width:999px){.menu a.nha{border:0;margin:0;padding-bottom:6px}}
+.ghi-nho{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);margin:6px 0 4px}
+</style>
+<link rel="stylesheet" href="tuong-tac.css">
+</head>
+<body>
+<script src="../assets/config.js?v=7"></script>
+<script src="../assets/khung.js?v=4"></script>
+<header class="dau">
+  <div class="khung" style="max-width:1180px">
+    <nav class="vet"><a href="../">Trang chủ</a><span>›</span><a href="../#lop-12">Lớp 12</a><span>›</span><span style="opacity:.9">Bài 14</span></nav>
+    <p class="nho">Địa lí 12 · Kết nối tri thức · Bài 14</p>
+    <h1>Tổ chức lãnh thổ nông nghiệp</h1>
+    <div class="chip-dau"><span>📑 Slide bài giảng</span><span>🗺️ Lược đồ, bảng số liệu</span><span>🎬 4 video</span><span>👆 6 thử thách tương tác</span><span>📝 40 câu trắc nghiệm</span></div>
+  </div>
+</header>
+<div class="bo-cuc">
+<nav class="menu" id="menu">
+  <a class="nha" href="../">🏠 Trang chủ</a>
+  <b>Nội dung bài</b>
+  <a href="#mo-dau">Mở đầu</a>
+  <a href="#trang-trai">I. Trang trại</a>
+  <a class="con" href="#tt-khai-niem">1. Khái niệm, vai trò</a>
+  <a class="con" href="#tt-tinh-hinh">2. Tình hình phát triển</a>
+  <a class="con" href="#tt-phan-bo">3. Phân bố, xu hướng</a>
+  <a href="#khu-cnc">II. Khu NN công nghệ cao</a>
+  <a href="#vung-chuyen-canh">III. Vùng chuyên canh</a>
+  <a class="con" href="#vcc-phan-bo">Phân bố</a>
+  <a class="con" href="#vcc-xu-huong">Xu hướng</a>
+  <a href="#tong-ket">Phân biệt ba hình thức</a>
+  <a href="#luyen-tap">Luyện tập, vận dụng</a>
+  <a class="con" href="#phieu">Phiếu luyện tập</a>
+  <a class="con" href="#trac-nghiem">Trắc nghiệm 40 câu</a>
+  <button class="nut" id="chieu-ca-bai">▶ Trình chiếu cả bài</button>
+</nav>
+<main>
+
+<section class="the" id="mo-dau">
+  <h2>Mở đầu</h2>
+  <div class="ccau"><b>Suy nghĩ trước khi học:</b> Một chủ trại nuôi hàng nghìn con heo, một khu có phòng thí nghiệm nhân giống cây, và cả một vùng trồng cà phê rộng lớn. <i>Ba cách tổ chức sản xuất nông nghiệp này khác nhau thế nào?</i></div>
+  <p class="ghi-nho" style="margin-top:16px">Sau bài học, em cần</p>
+  <ul>
+    <li>Phân biệt được trang trại, khu nông nghiệp công nghệ cao và vùng chuyên canh.</li>
+    <li>Trình bày được vai trò, tình hình phát triển, phân bố và xu hướng của từng hình thức.</li>
+    <li>Nhận xét được bảng số liệu, biểu đồ về số lượng và cơ cấu trang trại; đọc được lược đồ phân bố.</li>
+  </ul>
+  <div class="ba-buoc">
+    <a href="#trang-trai"><b>1. Học bài</b>Slide, 4 video, lược đồ và bảng số liệu.</a>
+    <a href="#tt-tinh-hinh"><b>2. Thử sức</b>6 thử thách chạm ngay trong bài, làm lại thoải mái.</a>
+    <a href="#luyen-tap"><b>3. Làm bài</b>Phiếu luyện tập và trắc nghiệm, kết quả gửi về cho cô.</a>
+  </div>
+  <div class="tt-tien"></div>
+</section>
+
+<section class="the" id="trang-trai">
+  <h2>I. Trang trại</h2>
+  <h3 id="tt-khai-niem">1. Khái niệm, đặc điểm, vai trò</h3>
+  <div class="slide" data-tu="7-8" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <div class="ah"><b>Khái niệm:</b> hình thức tổ chức sản xuất trong nông nghiệp mà tư liệu sản xuất thuộc quyền sở hữu (trừ đất đai) hoặc quyền sử dụng của <b>một người chủ độc lập</b>.</div>
+  <ul>
+    <li>Quy mô ruộng đất và các yếu tố sản xuất tập trung đủ lớn; quản lí tiến bộ, trình độ kĩ thuật cao.</li>
+    <li>Hoạt động tự chủ để sản xuất <b>hàng hoá</b> theo yêu cầu của thị trường.</li>
+    <li><b>Vai trò:</b> khai thác hiệu quả lợi thế về vị trí, tự nhiên, dân cư – xã hội; thúc đẩy sản xuất hàng hoá; nâng cao năng suất, hiệu quả, sức cạnh tranh của nông sản.</li>
+  </ul>
+  <h3 id="tt-tinh-hinh">2. Tình hình phát triển</h3>
+  <div class="slide" data-tu="9-10" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Số lượng trang trại <b>tăng</b> từ 20 078 (2011) lên <b>26 111</b> (2024).</li>
+    <li><b>Trang trại chăn nuôi</b> tăng mạnh, chiếm tỉ trọng lớn nhất năm 2024 (<b>54,6%</b>). Trồng trọt và nuôi trồng thuỷ sản giảm cả số lượng lẫn tỉ trọng.</li>
+    <li>Gồm trang trại chuyên ngành và trang trại tổng hợp. Lao động chủ yếu là chủ trang trại và người trong gia đình, một số nơi thuê thêm lao động.</li>
+  </ul>
+  <div class="tt" data-tt="bieu-do"></div>
+  <div class="vd"><video controls preload="none" playsinline poster="video/v1-trang-trai-co-robot.jpg" src="video/v1-trang-trai-co-robot.mp4"></video>
+    <p><b>Video: Trang trại có robot.</b> Từ chuồng nuôi thông minh đến nhà cao tầng (1 phút 13 giây).</p></div>
+  <h3 id="tt-phan-bo" style="margin-top:20px">3. Phân bố và xu hướng</h3>
+  <div class="slide" data-tu="12-13" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Phát triển rộng khắp cả nước, tập trung nhiều nhất ở <b>Đồng bằng sông Hồng</b> và <b>Đồng bằng sông Cửu Long</b>: đất nông nghiệp lớn, dân cư đông, thị trường rộng, hạ tầng tương đối hoàn thiện.</li>
+    <li><b>Xu hướng:</b> tập trung vào cây, con đặc thù có giá trị cao; hữu cơ, công nghệ cao, chuyển đổi số; sản xuất theo nhu cầu thị trường; liên kết theo chuỗi giá trị.</li>
+  </ul>
+</section>
+
+<section class="the" id="khu-cnc">
+  <h2>II. Khu nông nghiệp công nghệ cao</h2>
+  <div class="slide" data-tu="15-17,19" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <div class="ah"><b>Khái niệm:</b> khu công nghệ cao tập trung thực hiện hoạt động ứng dụng thành tựu nghiên cứu và phát triển công nghệ cao vào lĩnh vực nông nghiệp.</div>
+  <ul>
+    <li><b>Có ranh giới xác định</b>, được quy hoạch và thành lập theo quy định của Nhà nước.</li>
+    <li>Kết hợp <b>nghiên cứu, thử nghiệm, trình diễn, đào tạo, ươm tạo doanh nghiệp</b> với sản xuất.</li>
+    <li><b>Vai trò:</b> hạt nhân đổi mới công nghệ trong nông nghiệp; tạo chuỗi cung ứng nông sản chất lượng cao; thúc đẩy nông nghiệp bền vững.</li>
+    <li><b>Phân bố:</b> nơi thuận lợi về cơ sở hạ tầng và khoa học – công nghệ, ví dụ TP. Hồ Chí Minh.</li>
+    <li><b>Xu hướng:</b> quy hoạch, mở rộng; nông nghiệp số; sản xuất tuần hoàn; liên kết sản xuất – chế biến – tiêu thụ.</li>
+  </ul>
+  <div class="vd"><video controls preload="none" playsinline poster="video/v2-khu-nong-nghiep-cong-nghe-cao.jpg" src="video/v2-khu-nong-nghiep-cong-nghe-cao.mp4"></video>
+    <p><b>Video: Nơi ươm mầm công nghệ.</b> Bên trong một khu nông nghiệp công nghệ cao (1 phút 21 giây).</p></div>
+  <div class="tt" data-tt="hai-hinh-thuc"></div>
+</section>
+
+<section class="the" id="vung-chuyen-canh">
+  <h2>III. Vùng chuyên canh</h2>
+  <div class="slide" data-tu="21-23" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <div class="ah"><b>Khái niệm:</b> vùng sản xuất nông nghiệp <b>tập trung về địa lí</b> để phát triển một hoặc một số loại cây trồng, vật nuôi, thuỷ sản cho năng suất cao, phù hợp với điều kiện sinh thái nông nghiệp của từng địa phương.</div>
+  <ul>
+    <li>Áp dụng đồng bộ cơ giới hoá, kĩ thuật tiên tiến, tiêu chuẩn chất lượng; gắn với tiêu thụ sản phẩm.</li>
+    <li><b>Vai trò:</b> thúc đẩy nông nghiệp hàng hoá; tăng cường máy móc, khoa học – công nghệ; nâng cao chất lượng lao động, tạo việc làm.</li>
+    <li>Đã hình thành các vùng quy mô lớn: cây công nghiệp, cây lương thực – thực phẩm, cây ăn quả, nuôi trồng thuỷ sản.</li>
+  </ul>
+  <h3 id="vcc-phan-bo">Phân bố</h3>
+  <div class="slide" data-tu="24" data-den="24"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <table class="bang-ah">
+    <tr><th>Vùng chuyên canh</th><th>Phân bố chủ yếu</th></tr>
+    <tr><td>Cây công nghiệp</td><td>Nam Trung Bộ (gồm Tây Nguyên), Đông Nam Bộ, Trung du và miền núi Bắc Bộ</td></tr>
+    <tr><td>Cây lương thực, thực phẩm</td><td>Đồng bằng sông Hồng, Đồng bằng sông Cửu Long</td></tr>
+    <tr><td>Cây ăn quả</td><td>Đồng bằng sông Cửu Long, Trung du và miền núi Bắc Bộ</td></tr>
+    <tr><td>Nuôi trồng thuỷ sản</td><td>Phát triển mạnh ở Đồng bằng sông Cửu Long</td></tr>
+  </table>
+  <div class="tt" data-tt="ban-do"></div>
+  <div class="vd"><video controls preload="none" playsinline poster="video/v3-hat-ca-phe.jpg" src="video/v3-hat-ca-phe.mp4"></video>
+    <p><b>Video: Hạt cà phê đi khắp thế giới.</b> Từ đất badan đến cảng biển (1 phút 15 giây).</p></div>
+  <h3 id="vcc-xu-huong" style="margin-top:20px">Xu hướng phát triển</h3>
+  <div class="slide" data-tu="26" data-den="26"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Gắn với <b>công nghiệp chế biến</b>, đẩy mạnh chuyển giao khoa học – công nghệ.</li>
+    <li>Phát triển vùng sản xuất hàng hoá, vùng chuyên canh hữu cơ, vùng chăn nuôi tập trung an toàn, dựa trên lợi thế từng vùng.</li>
+    <li>Đảm bảo an ninh lương thực, <b>thích ứng với biến đổi khí hậu</b>.</li>
+  </ul>
+  <div class="vd"><video controls preload="none" playsinline poster="video/v4-ruong-lua-hoa-ao-tom.jpg" src="video/v4-ruong-lua-hoa-ao-tom.mp4"></video>
+    <p><b>Video: Ruộng lúa hoá ao tôm.</b> Sống cùng nước mặn ở Cà Mau (1 phút 13 giây).</p></div>
+  <div class="tt" data-tt="vi-sao"></div>
+</section>
+
+<section class="the" id="tong-ket">
+  <h2>Phân biệt ba hình thức</h2>
+  <div class="slide" data-tu="28" data-den="28"></div>
+  <div class="tt" data-tt="tinh-huong"></div>
+  <p class="ghi-nho" style="margin-top:18px">Câu hỏi giải thích: tự trả lời trước rồi mới mở gợi ý</p>
+  <div class="ccau"><b>Vì sao Đông Nam Bộ là vùng chuyên canh cây công nghiệp lớn?</b>
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--chinh-dam);font-weight:600">Mở gợi ý trả lời</summary><img src="slide/33.jpg" alt="Gợi ý trả lời: Vì sao Đông Nam Bộ là vùng chuyên canh cây công nghiệp lớn?" loading="lazy" style="width:100%;border-radius:8px;margin-top:8px"></details></div>
+  <div class="ccau"><b>Vì sao phải hình thành và mở rộng các vùng chuyên canh cây công nghiệp lâu năm?</b>
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--chinh-dam);font-weight:600">Mở gợi ý trả lời</summary><img src="slide/34.jpg" alt="Gợi ý trả lời: Vì sao phải hình thành và mở rộng các vùng chuyên canh cây công nghiệp lâu năm?" loading="lazy" style="width:100%;border-radius:8px;margin-top:8px"></details></div>
+  <div class="ccau"><b>Vì sao vùng chuyên canh cần gắn với công nghiệp chế biến?</b>
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--chinh-dam);font-weight:600">Mở gợi ý trả lời</summary><img src="slide/35.jpg" alt="Gợi ý trả lời: Vì sao vùng chuyên canh cần gắn với công nghiệp chế biến?" loading="lazy" style="width:100%;border-radius:8px;margin-top:8px"></details></div>
+</section>
+
+<section class="the" id="luyen-tap">
+  <h2>Luyện tập, vận dụng</h2>
+  <div class="tt" data-tt="dung-sai"></div>
+  <div class="tt-tien" style="margin-bottom:18px"></div>
+  <div class="lt-hop" id="phieu">
+    <div>
+      <h3 style="margin-top:0">📝 Phiếu luyện tập cuối bài</h3>
+      <p>Phiếu 10 ý, khoảng 6 phút: điền từ, nối cột, đúng/sai, sắp xếp. Làm xong em thấy ngay điểm và đáp án.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="../luyen-tap/?p=dia12-b14">Làm phiếu luyện tập →</a></div>
+      <p class="mo" style="margin:12px 0 0">Trên lớp: cô chọn lớp bên dưới rồi chiếu mã QR, cả lớp quét để làm. Ở nhà: em bấm nút trên hoặc quét mã “Ở nhà” để luyện thêm.</p>
+      <div class="chon-lop" id="chon-lop"></div>
+    </div>
+    <div class="qr"><img id="qr-lt" alt="Mã QR làm phiếu luyện tập" title="Bấm để phóng to"><b id="qr-nhan">Quét để làm bài</b></div>
+  </div>
+  <div class="lt-hop" id="trac-nghiem" style="margin-top:14px">
+    <div>
+      <h3 style="margin-top:0">✅ Trắc nghiệm Bài 14</h3>
+      <p>40 câu theo cấu trúc đề mới: 24 câu nhiều lựa chọn, 6 câu đúng/sai, 10 câu trả lời ngắn. Em chọn đề luyện ngẫu nhiên 18 câu hoặc làm từng phần. Nộp bài xong em thấy điểm, đáp án và giải thích.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="trac-nghiem.html">Làm trắc nghiệm →</a></div>
+    </div>
+    <div class="qr"><img id="qr-tn" alt="Mã QR làm trắc nghiệm" title="Bấm để phóng to"><b>Quét để làm trắc nghiệm</b></div>
+  </div>
+  <div class="ccau"><b>Vẽ biểu đồ:</b> Dựa vào bảng 14, em vẽ biểu đồ thể hiện quy mô và cơ cấu trang trại nước ta năm 2011 và năm 2024, nêu nhận xét. Vẽ xong mới mở phần đối chiếu.
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--chinh-dam);font-weight:600">Mở biểu đồ đối chiếu</summary><img src="slide/10.jpg" alt="Biểu đồ tròn cơ cấu trang trại năm 2011 và năm 2024" loading="lazy" style="width:100%;border-radius:8px;margin-top:8px"><p class="mo" style="margin:6px 0 0">Khi vẽ vào vở, hình tròn năm 2024 cần có bán kính lớn hơn năm 2011 khoảng 1,14 lần để thể hiện quy mô.</p></details></div>
+  <div class="ccau"><b>Vận dụng (về nhà):</b> Chọn một trang trại hoặc một vùng chuyên canh ở Đà Nẵng (hoặc nơi em biết), giới thiệu bằng infographic hoặc bài viết 1 trang A4: ở đâu, hiệu quả ra sao (ghi nguồn số liệu), nên phát triển thế nào. Nộp vào tiết sau.</div>
+</section>
+
+<p class="mo" style="text-align:center;margin:24px 0 40px">Số liệu trang trại: Niên giám thống kê Việt Nam, Cục Thống kê. Lược đồ 6 vùng theo Nghị quyết 306/NQ-CP (2025), mang tính minh hoạ. Video do cô Thủy thực hiện bằng công cụ AI.</p>
+</main>
+</div>
+<script src="../luyen-tap/qrcode.js"></script>
+<script>
+(function () {
+  var PHIEU = "dia12-b14", ds = [{ ten: "Ở nhà", lop: "" }].concat((CAU_HINH.LOP || []).filter(function (l) { return l.indexOf("12/") === 0; }).map(function (l) { return { ten: "Lớp " + l, lop: l }; }));
+  var vung = document.getElementById("chon-lop"), img = document.getElementById("qr-lt"), nhan = document.getElementById("qr-nhan"), url = "", tieuDe = "";
+  function chon(k) {
+    var d = ds[k];
+    url = diaChiTrang("luyen-tap/?p=" + PHIEU + (d.lop ? "&lop=" + encodeURIComponent(d.lop) + "&o=lop" : ""));
+    tieuDe = "Phiếu luyện tập Bài 14 – " + (d.lop ? "lớp " + d.lop : "làm ở nhà");
+    img.src = anhQR(url, 6); nhan.textContent = d.lop ? "Làm trên lớp – " + d.lop : "Quét để làm ở nhà";
+    [].forEach.call(vung.children, function (b, i) { b.classList.toggle("dang", i === k); });
+  }
+  vung.innerHTML = ds.map(function (d, i) { return '<button type="button">' + d.ten + '</button>'; }).join("");
+  [].forEach.call(vung.children, function (b, i) { b.onclick = function () { chon(i); }; });
+  img.onclick = function () { moQR(url, tieuDe, "Quét mã để làm phiếu. Làm xong em thấy ngay điểm và đáp án."); };
+  chon(0);
+  var tn = document.getElementById("qr-tn"), urlTN = diaChiTrang("dia12-b14-to-chuc-lanh-tho-nong-nghiep/trac-nghiem.html");
+  tn.src = anhQR(urlTN, 6);
+  tn.onclick = function () { moQR(urlTN, "Trắc nghiệm Bài 14", "Quét mã để làm trắc nghiệm. Nộp bài xong em thấy điểm và đáp án."); };
+})();
+</script>
+<script src="ban-do.js"></script>
+<script src="tuong-tac.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>
