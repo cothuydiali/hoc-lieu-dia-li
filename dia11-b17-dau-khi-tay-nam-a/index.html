@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 17. Báo cáo về dầu khí Tây Nam Á – Địa lí 11</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/khung.css?v=4">
+<style>
+.muc-luc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.muc-luc a{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:4px 12px;font-size:14px;text-decoration:none}
+.the h2{color:var(--chinh-dam)}
+.the ul{padding-left:20px;margin:6px 0 12px}.the li{margin:4px 0}
+.ah{background:var(--chinh-nhat);border-left:4px solid var(--chinh);border-radius:8px;padding:8px 12px;margin:8px 0 14px;font-size:15px}
+.ah.kk{background:var(--cam-nhat);border-color:var(--cam)}
+figure{margin:12px 0}figure img{display:block;margin:0 auto;border-radius:8px;border:1px solid var(--vien)}
+figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
+.vd{border:1px solid var(--vien);border-radius:12px;overflow:hidden;margin:14px 0;background:#fff}
+.vd iframe{display:block;width:100%;background:#000;aspect-ratio:16/9;border:0}
+.vd p{margin:0;padding:10px 14px;font-size:15px}.vd b{color:var(--cam)}
+.ccau{border:1px dashed var(--vien);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.bang-ah{width:100%;border-collapse:collapse;font-size:15px}.bang-ah td,.bang-ah th{border:1px solid var(--vien);padding:8px;vertical-align:top;text-align:left}.bang-ah th{background:var(--chinh-nhat)}
+
+/* bố cục 2 cột + menu dọc */
+.bo-cuc{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.menu{position:sticky;top:12px;margin-top:18px;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:12px 8px;max-height:calc(100vh - 24px);overflow:auto}
+.menu b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--phu);padding:4px 10px 8px}
+.menu a{display:block;padding:7px 10px;border-radius:8px;color:var(--muc);text-decoration:none;font-size:15px;line-height:1.35}
+.menu a.con{padding-left:24px;font-size:14px;color:var(--phu)}
+.menu a:hover{background:var(--chinh-nhat)}
+.menu a.dang{background:var(--chinh);color:#fff}
+.menu .nut{width:100%;justify-content:center;margin-top:10px;font-size:14px;padding:10px}
+section[id],h3[id],.lt-hop[id]{scroll-margin-top:14px}
+@media(max-width:999px){
+  .bo-cuc{display:block}
+  .menu{position:sticky;top:0;z-index:20;margin:0 -16px;border-radius:0;border-width:0 0 1px;padding:6px 8px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;max-height:none}
+  .menu b,.menu a.con,.menu .nut{display:none}
+  .menu a{display:inline-block;padding:6px 12px;font-size:14px}
+  section[id],h3[id],.lt-hop[id]{scroll-margin-top:54px}
+}
+/* khung slide */
+.slide{position:relative;margin:4px 0 16px;border-radius:12px;overflow:hidden;background:#111;user-select:none}
+.slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111}
+.slide .dk{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1b2621;color:#fff;font-size:14px}
+.slide .dk button{font:inherit;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;padding:6px 14px;cursor:pointer}
+.slide .dk button:hover{background:rgba(255,255,255,.28)}
+.slide .dk .dem{flex:1;text-align:center;opacity:.85}
+.slide:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.slide:fullscreen img{flex:1;height:0;aspect-ratio:auto}
+.slide .vung-trai,.slide .vung-phai{position:absolute;top:0;bottom:44px;width:30%;cursor:pointer}
+.slide .vung-trai{left:0}.slide .vung-phai{right:0}
+/* luyện tập + QR */
+.lt-hop{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:start;background:linear-gradient(135deg,#f0f8f5,#fff);border:1px solid var(--vien);border-radius:14px;padding:16px}
+.lt-hop .qr{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:10px;text-align:center}
+.lt-hop .qr img{width:100%;max-width:200px;image-rendering:pixelated;display:block;margin:0 auto;cursor:zoom-in}
+.lt-hop .qr b{display:block;font-size:13.5px;color:var(--chinh-dam);margin-top:4px}
+.chon-lop{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chon-lop button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--vien);background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--muc)}
+.chon-lop button.dang{background:var(--chinh);border-color:var(--chinh);color:#fff}
+@media(max-width:640px){.lt-hop{grid-template-columns:1fr}}
+.menu a.nha{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--chinh-dam);border-bottom:1px solid var(--vien);border-radius:8px 8px 0 0;margin-bottom:6px;padding-bottom:9px}
+@media(max-width:999px){.menu a.nha{border:0;margin:0;padding-bottom:6px}}
+.ghi-nho{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);margin:6px 0 4px}
+</style>
+<link rel="stylesheet" href="tuong-tac.css">
+</head>
+<body>
+<script src="../assets/config.js?v=8"></script>
+<script src="../assets/khung.js?v=4"></script>
+<header class="dau">
+  <div class="khung" style="max-width:1180px">
+    <nav class="vet"><a href="../">Trang chủ</a><span>›</span><a href="../#lop-11">Lớp 11</a><span>›</span><span style="opacity:.9">Bài 17</span></nav>
+    <p class="nho">Địa lí 11 · Kết nối tri thức · Bài 17 · Thực hành</p>
+    <h1>Viết báo cáo về vấn đề dầu khí của khu vực Tây Nam Á</h1>
+    <div class="chip-dau"><span>📑 Slide bài giảng</span><span>🗺️ Lược đồ, bảng số liệu</span><span>🎬 2 video</span><span>👆 6 thử thách tương tác</span><span>✍️ Khung viết báo cáo</span><span>📝 40 câu trắc nghiệm</span></div>
+  </div>
+</header>
+<div class="bo-cuc">
+<nav class="menu" id="menu">
+  <a class="nha" href="../">🏠 Trang chủ</a>
+  <b>Nội dung bài</b>
+  <a href="#mo-dau">Mở đầu</a>
+  <a href="#tai-nguyen">1. Tài nguyên dầu khí</a>
+  <a class="con" href="#tru-luong">Trữ lượng</a>
+  <a class="con" href="#phan-bo">Phân bố</a>
+  <a href="#khai-thac">2. Khai thác dầu khí</a>
+  <a class="con" href="#san-luong">Sản lượng, phân bố</a>
+  <a class="con" href="#xuat-khau">Xuất khẩu</a>
+  <a href="#mo-rong">3. Mở rộng, tác động</a>
+  <a href="#viet">Viết báo cáo</a>
+  <a class="con" href="#nop">Nộp báo cáo</a>
+  <a href="#luyen-tap">Luyện tập, vận dụng</a>
+  <a class="con" href="#phieu">Phiếu luyện tập</a>
+  <a class="con" href="#trac-nghiem">Trắc nghiệm 40 câu</a>
+  <button class="nut" id="chieu-ca-bai">▶ Trình chiếu cả bài</button>
+</nav>
+<main>
+
+<section class="the" id="mo-dau">
+  <h2>Mở đầu</h2>
+  <div class="vd"><iframe src="https://www.youtube.com/embed/PKLyj98l3Rs?rel=0" title="Dầu khí Tây Nam Á, từ giếng dầu đến cả thế giới" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p><b>Xem lại trước khi viết: Dầu khí Tây Nam Á.</b> Từ giếng dầu đến cả thế giới (1 phút 19 giây). <a href="https://youtu.be/PKLyj98l3Rs" target="_blank" rel="noopener">Mở trên YouTube</a></p></div>
+  <div class="ccau"><b>Suy nghĩ trước khi học:</b> Vì sao tin tức về dầu mỏ ở Tây Nam Á lại ảnh hưởng đến giá xăng ở Việt Nam?</div>
+  <p class="ghi-nho" style="margin-top:16px">Sau bài học, em cần</p>
+  <ul>
+    <li>Khai thác, chọn lọc, thu thập được tư liệu về ngành dầu khí Tây Nam Á từ nhiều nguồn khác nhau.</li>
+    <li>Viết được báo cáo về tài nguyên và việc khai thác dầu mỏ, khí tự nhiên ở Tây Nam Á.</li>
+    <li>Phân tích được tác động của ngành dầu khí đến kinh tế – xã hội khu vực và thế giới.</li>
+  </ul>
+  <div class="ba-buoc">
+    <a href="#tai-nguyen"><b>1. Đọc tư liệu</b>Slide, lược đồ, bảng 17 và 6 thử thách ngắn.</a>
+    <a href="#viet"><b>2. Viết báo cáo</b>Đề cương, câu gợi ý, bảng tiêu chí, nơi nộp bài.</a>
+    <a href="#luyen-tap"><b>3. Làm bài</b>Phiếu luyện tập và trắc nghiệm, kết quả gửi về cho cô.</a>
+  </div>
+  <p class="ghi-nho" style="margin-top:18px">Cấu trúc báo cáo</p>
+  <div class="slide" data-tu="5" data-den="5"></div>
+  <figure><img src="img/bang17.jpg" alt="Bảng 17: dầu mỏ trữ lượng 113,2 tỉ tấn, khai thác 1 297,3 triệu tấn, xuất khẩu 874,9 triệu tấn; khí tự nhiên 75,8 nghìn tỉ m³, 686,6 tỉ m³, 134,6 tỉ m³"><figcaption>Bảng 17. Trữ lượng và tình hình sản xuất dầu mỏ, khí tự nhiên của khu vực Tây Nam Á năm 2020 (SGK tr. 79)</figcaption></figure>
+  <div class="tt" data-tt="dau-hay-khi"></div>
+  <div class="tt-tien"></div>
+</section>
+
+<section class="the" id="tai-nguyen">
+  <h2>1. Đặc điểm tài nguyên dầu mỏ và khí tự nhiên</h2>
+  <div class="slide" data-tu="6-10" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <h3 id="tru-luong">Trữ lượng</h3>
+  <ul>
+    <li>Trữ lượng dầu mỏ và khí tự nhiên <b>lớn nhất thế giới</b> (năm 2020).</li>
+    <li><b>Dầu mỏ: 113,2 tỉ tấn</b>, chiếm 46,3% thế giới (244,4 tỉ tấn).</li>
+    <li><b>Khí tự nhiên: 75,8 nghìn tỉ m³</b>, chiếm 40,3% thế giới (188,1 nghìn tỉ m³).</li>
+  </ul>
+  <div class="ah"><b>Khi tra cứu:</b> có nguồn ghi Tây Nam Á chiếm 48,3% trữ lượng dầu mỏ. Đó là cách tính theo thùng, còn 46,3% tính theo tấn. Em ghi rõ đơn vị khi dẫn số liệu.</div>
+  <h3 id="phan-bo">Phân bố</h3>
+  <ul>
+    <li>Dầu mỏ được phát hiện đầu tiên năm <b>1908 ở I-ran</b>, sau đó ở nhiều nơi khác trong khu vực.</li>
+    <li>Tập trung <b>quanh vịnh Péc-xích</b>. Dầu mỏ nhiều nhất ở A-rập Xê-út, I-ran, I-rắc, Cô-oét, Các Tiểu vương quốc A-rập Thống nhất.</li>
+    <li>Khí tự nhiên nhiều nhất ở I-ran và Ca-ta.</li>
+  </ul>
+  <div class="tt" data-tt="ban-do"></div>
+</section>
+
+<section class="the" id="khai-thac">
+  <h2>2. Việc khai thác dầu mỏ và khí tự nhiên</h2>
+  <div class="slide" data-tu="11-13" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <h3 id="san-luong">Sản lượng, phân bố</h3>
+  <ul>
+    <li><b>Dầu mỏ: 1 297,3 triệu tấn</b> (2020), chiếm 31,1% thế giới. Dẫn đầu là A-rập Xê-út với 519,6 triệu tấn.</li>
+    <li><b>Khí tự nhiên: 686,6 tỉ m³</b>, chiếm 17,8% thế giới.</li>
+    <li>Khai thác được nhiều nhờ trữ lượng lớn, nhiều mỏ lớn gần cảng, chi phí thấp, lợi nhuận cao.</li>
+  </ul>
+  <h3 id="xuat-khau">Xuất khẩu</h3>
+  <ul>
+    <li>Xuất khẩu <b>874,9 triệu tấn</b> dầu, chiếm <b>41,5%</b> lượng dầu thô xuất khẩu của thế giới và khoảng 67% sản lượng khai thác.</li>
+    <li>Khí tự nhiên xuất khẩu <b>134,6 tỉ m³</b>, khoảng 20% sản lượng khai thác.</li>
+    <li>Dầu được chuyển theo ống dẫn tới các cảng, xuất khẩu chủ yếu dưới dạng dầu thô.</li>
+  </ul>
+  <div class="ccau"><b>Suy luận:</b> Vì sao khí tự nhiên được xuất khẩu với tỉ lệ thấp hơn dầu mỏ?
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--chinh-dam);font-weight:600">Mở gợi ý trả lời</summary><p style="margin:8px 0 0">Khí khó vận chuyển hơn, cần đường ống hoặc phải hoá lỏng. Các nước trong khu vực cũng dùng nhiều khí để phát điện, lọc nước biển.</p></details></div>
+  <div class="tt" data-tt="bieu-do"></div>
+</section>
+
+<section class="the" id="mo-rong">
+  <h2>3. Mở rộng: vận chuyển, tổ chức, tác động</h2>
+  <div class="slide" data-tu="14-16" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li><b>Vận chuyển:</b> tàu chở dầu đi qua các tuyến hẹp và nông như vịnh Péc-xích, eo biển Hoóc-mút, Biển Đỏ, kênh Xuy-ê nên dễ va chạm, mắc cạn, gây tràn dầu.</li>
+    <li><b>OPEC</b> (1960): I-ran, I-rắc, A-rập Xê-út, Cô-oét... thành lập để kiểm soát giá dầu bằng cách điều chỉnh giá và hạn ngạch sản xuất.</li>
+    <li><b>GCC</b> (1981): sáu nước ở bán đảo A-ráp hợp tác để đối phó với biến động giá dầu.</li>
+    <li><b>Tác động:</b> dầu khí đem lại nguồn thu lớn, vốn phát triển hạ tầng; nhưng kinh tế phụ thuộc giá dầu, dễ xảy ra tranh chấp, ô nhiễm môi trường.</li>
+  </ul>
+  <div class="ah kk"><b>Cập nhật sau SGK:</b> Ca-ta rời OPEC từ tháng 1/2019, Các Tiểu vương quốc A-rập Thống nhất rời OPEC từ tháng 5/2026.</div>
+  <div class="vd"><iframe src="https://www.youtube.com/embed/T6ouplEEJ38?rel=0" title="Eo biển Hoóc-mút, van dầu của thế giới" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p><b>Video: Eo biển Hoóc-mút.</b> Con đường xuất khẩu dầu của các nước vùng Vịnh. <a href="https://youtu.be/T6ouplEEJ38" target="_blank" rel="noopener">Mở trên YouTube</a></p></div>
+  <div class="tt" data-tt="moc-thoi-gian"></div>
+</section>
+
+<section class="the" id="viet">
+  <h2>Viết báo cáo</h2>
+  <p>Mỗi ý trong báo cáo cần đủ ba phần: <b>nhận định, số liệu, giải thích</b>.</p>
+  <table class="bang-ah">
+    <tr><th>Phần</th><th>Câu mở đầu có thể dùng</th></tr>
+    <tr><td><b>Trữ lượng</b></td><td>Tây Nam Á có trữ lượng dầu mỏ và khí tự nhiên … thế giới. Năm 2020, dầu mỏ đạt …, chiếm …</td></tr>
+    <tr><td><b>Phân bố</b></td><td>Tài nguyên tập trung ở …, nhiều nhất tại các nước …</td></tr>
+    <tr><td><b>Khai thác</b></td><td>Năm 2020, khu vực khai thác … dầu mỏ và … khí tự nhiên. Đứng đầu là … vì …</td></tr>
+    <tr><td><b>Xuất khẩu</b></td><td>Lượng dầu xuất khẩu đạt …, chiếm … thế giới. Dầu được vận chuyển qua …</td></tr>
+    <tr><td><b>Tác động</b></td><td>Ngành dầu khí giúp …, nhưng cũng làm cho … Vì vậy các nước cần …</td></tr>
+  </table>
+  <div class="tt" data-tt="xep-y"></div>
+  <p class="ghi-nho" style="margin-top:18px">Tiêu chí đánh giá báo cáo</p>
+  <div class="slide" data-tu="20" data-den="20"></div>
+  <p class="ghi-nho" style="margin-top:18px">Tự kiểm tra trước khi nộp</p>
+  <ul>
+    <li>Mỗi số liệu có <b>đơn vị, năm và nguồn</b>.</li>
+    <li>Có cả dầu mỏ và khí tự nhiên, đủ hai phần: tài nguyên và khai thác.</li>
+    <li>Viết bằng lời của nhóm. Nếu dùng AI để tìm thông tin, em đối chiếu lại với SGK hoặc trang gốc.</li>
+  </ul>
+  <p class="mo">Nguồn tư liệu: <a href="https://www.opec.org" target="_blank" rel="noopener">OPEC</a> · <a href="https://www.worldbank.org" target="_blank" rel="noopener">Ngân hàng Thế giới</a> · SGK Địa lí 11, Bài 16 và Bài 17.</p>
+  <div class="lt-hop" id="nop">
+    <div>
+      <h3 style="margin-top:0">📤 Nộp báo cáo</h3>
+      <p>Nhóm gửi file Word, PowerPoint, PDF, ảnh chụp hoặc link Canva. Ghi đủ tên các bạn trong nhóm ở ô lời nhắn.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="../nop-bai/">Nộp báo cáo →</a></div>
+      <p class="mo" style="margin:12px 0 0">Nếu chưa thấy tên bài trong danh sách, em báo cô mở bài nộp.</p>
+    </div>
+    <div class="qr"><img id="qr-nb" alt="Mã QR nộp báo cáo" title="Bấm để phóng to"><b>Quét để nộp báo cáo</b></div>
+  </div>
+</section>
+
+<section class="the" id="luyen-tap">
+  <h2>Luyện tập, vận dụng</h2>
+  <div class="tt" data-tt="dung-sai"></div>
+  <div class="tt-tien" style="margin-bottom:18px"></div>
+  <div class="lt-hop" id="phieu">
+    <div>
+      <h3 style="margin-top:0">📝 Phiếu luyện tập cuối bài</h3>
+      <p>Phiếu 10 ý, khoảng 6 phút: điền từ, nối cột, đúng/sai, sắp xếp. Làm xong em thấy ngay điểm và đáp án.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="../luyen-tap/?p=dia11-b17">Làm phiếu luyện tập →</a></div>
+      <p class="mo" style="margin:12px 0 0">Trên lớp: cô chọn lớp bên dưới rồi chiếu mã QR, cả lớp quét để làm. Ở nhà: em bấm nút trên hoặc quét mã “Ở nhà” để luyện thêm.</p>
+      <div class="chon-lop" id="chon-lop"></div>
+    </div>
+    <div class="qr"><img id="qr-lt" alt="Mã QR làm phiếu luyện tập" title="Bấm để phóng to"><b id="qr-nhan">Quét để làm bài</b></div>
+  </div>
+  <div class="lt-hop" id="trac-nghiem" style="margin-top:14px">
+    <div>
+      <h3 style="margin-top:0">✅ Trắc nghiệm Bài 17</h3>
+      <p>40 câu theo cấu trúc đề mới: 24 câu nhiều lựa chọn, 6 câu đúng/sai, 10 câu trả lời ngắn. Em chọn đề luyện ngẫu nhiên 18 câu hoặc làm từng phần. Nộp bài xong em thấy điểm, đáp án và giải thích.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="trac-nghiem.html">Làm trắc nghiệm →</a></div>
+    </div>
+    <div class="qr"><img id="qr-tn" alt="Mã QR làm trắc nghiệm" title="Bấm để phóng to"><b>Quét để làm trắc nghiệm</b></div>
+  </div>
+  <div class="ccau"><b>Vận dụng (về nhà):</b> Khi giá dầu thế giới tăng, giá xăng và đời sống ở Việt Nam thay đổi thế nào? Em nêu một ví dụ có số liệu và ghi nguồn.</div>
+</section>
+
+<p class="mo" style="text-align:center;margin:24px 0 40px">Hình, bảng số liệu: SGK Địa lí 11 – Kết nối tri thức. Số liệu bổ sung: Tập đoàn dầu khí BP. Video do cô Thủy thực hiện bằng công cụ AI.</p>
+</main>
+</div>
+<script src="../luyen-tap/qrcode.js"></script>
+<script>
+(function () {
+  var PHIEU = "dia11-b17", ds = [{ ten: "Ở nhà", lop: "" }].concat((CAU_HINH.LOP || []).filter(function (l) { return l.indexOf("11/") === 0; }).map(function (l) { return { ten: "Lớp " + l, lop: l }; }));
+  var vung = document.getElementById("chon-lop"), img = document.getElementById("qr-lt"), nhan = document.getElementById("qr-nhan"), url = "", tieuDe = "";
+  function chon(k) {
+    var d = ds[k];
+    url = diaChiTrang("luyen-tap/?p=" + PHIEU + (d.lop ? "&lop=" + encodeURIComponent(d.lop) + "&o=lop" : ""));
+    tieuDe = "Phiếu luyện tập Bài 17 – " + (d.lop ? "lớp " + d.lop : "làm ở nhà");
+    img.src = anhQR(url, 6); nhan.textContent = d.lop ? "Làm trên lớp – " + d.lop : "Quét để làm ở nhà";
+    [].forEach.call(vung.children, function (b, i) { b.classList.toggle("dang", i === k); });
+  }
+  vung.innerHTML = ds.map(function (d, i) { return '<button type="button">' + d.ten + '</button>'; }).join("");
+  [].forEach.call(vung.children, function (b, i) { b.onclick = function () { chon(i); }; });
+  img.onclick = function () { moQR(url, tieuDe, "Quét mã để làm phiếu. Làm xong em thấy ngay điểm và đáp án."); };
+  chon(0);
+  var tn = document.getElementById("qr-tn"), urlTN = diaChiTrang("dia11-b17-dau-khi-tay-nam-a/trac-nghiem.html");
+  tn.src = anhQR(urlTN, 6);
+  tn.onclick = function () { moQR(urlTN, "Trắc nghiệm Bài 17", "Quét mã để làm trắc nghiệm. Nộp bài xong em thấy điểm và đáp án."); };
+  var nb = document.getElementById("qr-nb"), urlNB = diaChiTrang("nop-bai/");
+  nb.src = anhQR(urlNB, 6);
+  nb.onclick = function () { moQR(urlNB, "Nộp báo cáo Bài 17", "Quét mã, chọn đúng bài rồi gửi file, ảnh hoặc link Canva."); };
+})();
+</script>
+<script src="tuong-tac.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>
