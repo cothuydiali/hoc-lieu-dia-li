@@ -23,19 +23,19 @@ const BAI = {
   deLuyen: { p1: 12, p2: 2, p3: 4 },
 
   onNhanh: [
-    { cd: "Trang trại", video: "video/v1-trang-trai-co-robot.mp4", y: [
+    { cd: "Trang trại", video: "https://youtu.be/jPpuqwZZPbs", y: [
       "Thuộc quyền sở hữu (trừ đất đai) hoặc quyền sử dụng của một người chủ độc lập; quy mô đủ lớn; tự chủ sản xuất hàng hoá theo nhu cầu thị trường.",
       "Số lượng tăng từ 20 078 (2011) lên 26 111 (2024). Trang trại chăn nuôi tăng mạnh, chiếm tỉ trọng lớn nhất (54,6% năm 2024).",
       "Có ở khắp cả nước, nhiều nhất ở Đồng bằng sông Hồng và Đồng bằng sông Cửu Long.",
       "Xu hướng: cây, con đặc thù giá trị cao; hữu cơ, công nghệ cao, chuyển đổi số; liên kết theo chuỗi giá trị."
     ]},
-    { cd: "Khu nông nghiệp công nghệ cao", video: "video/v2-khu-nong-nghiep-cong-nghe-cao.mp4", y: [
+    { cd: "Khu nông nghiệp công nghệ cao", video: "https://youtu.be/vn2mDXTte6w", y: [
       "Có ranh giới xác định, được quy hoạch và thành lập theo quy định của Nhà nước.",
       "Kết hợp nghiên cứu, thử nghiệm, trình diễn, đào tạo, ươm tạo doanh nghiệp với sản xuất.",
       "Phân bố ở nơi thuận lợi về cơ sở hạ tầng và khoa học – công nghệ.",
       "Xu hướng: quy hoạch, mở rộng; nông nghiệp số; sản xuất tuần hoàn; liên kết sản xuất – chế biến – tiêu thụ."
     ]},
-    { cd: "Vùng chuyên canh", video: "video/v3-hat-ca-phe.mp4", y: [
+    { cd: "Vùng chuyên canh", video: "https://youtu.be/a5AbcBTZJ58", y: [
       "Vùng sản xuất tập trung về địa lí, phát triển một hoặc một số cây trồng, vật nuôi, thuỷ sản phù hợp với điều kiện sinh thái.",
       "Cây công nghiệp: Nam Trung Bộ (gồm Tây Nguyên), Đông Nam Bộ, Trung du và miền núi Bắc Bộ. Cây lương thực, thực phẩm: hai đồng bằng lớn.",
       "Cây ăn quả: Đồng bằng sông Cửu Long, Trung du và miền núi Bắc Bộ. Nuôi trồng thuỷ sản: mạnh ở Đồng bằng sông Cửu Long.",

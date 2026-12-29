@@ -21,17 +21,17 @@ const BAI = {
       "Tăng trưởng nhiều biến động, thiếu ổn định do bất ổn xã hội, giá dầu thế giới, dịch bệnh.",
       "Cơ cấu: nông nghiệp khoảng 10% (giảm); công nghiệp và dịch vụ hơn 80% (tăng)."
     ]},
-    { cd: "Nông nghiệp", video: "video/v3-nong-nghiep-i-xra-en.mp4", y: [
+    { cd: "Nông nghiệp", video: "https://youtu.be/lUUJ4nZRXLQ", y: [
       "Khó khăn: khí hậu khô hạn, diện tích đất canh tác ít.",
       "Trồng lúa gạo, lúa mì, bông, thuốc lá, cà phê, ô-liu, cây ăn quả; chăn thả là hình thức chăn nuôi phổ biến.",
       "Nông nghiệp công nghệ cao: I-xra-en, Các Tiểu vương quốc A-rập Thống nhất, Thổ Nhĩ Kỳ."
     ]},
-    { cd: "Công nghiệp", video: "video/v2-dau-khi-tay-nam-a.mp4", y: [
+    { cd: "Công nghiệp", video: "https://youtu.be/PKLyj98l3Rs", y: [
       "Khai thác, chế biến dầu khí là ngành then chốt.",
       "Dệt, may khá mạnh nhờ nguồn bông; công nghiệp thực phẩm, hàng tiêu dùng chưa thực sự phát triển.",
       "Đang đầu tư mạnh năng lượng tái tạo, nhất là năng lượng mặt trời."
     ]},
-    { cd: "Dịch vụ", video: "video/v4-du-lich-uae.mp4", y: [
+    { cd: "Dịch vụ", video: "https://youtu.be/JAQq3ZbiId4", y: [
       "Hàng hải là thế mạnh; đường hàng không là loại hình giao thông chính trong khu vực.",
       "Xuất khẩu nổi bật nhất: sản phẩm từ dầu mỏ và khí tự nhiên. Đối tác chủ yếu: các nước châu Á, EU, Hoa Kỳ.",
       "Du lịch năm 2019 đón 146 triệu lượt khách, đứng đầu là Thổ Nhĩ Kỳ (45 triệu)."
