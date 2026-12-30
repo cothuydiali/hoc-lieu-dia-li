@@ -44,6 +44,10 @@ const CAU_HINH = {
       moTa: "Trang trại, khu nông nghiệp công nghệ cao, vùng chuyên canh · 4 video · 6 thử thách tương tác · phiếu luyện tập · 40 câu trắc nghiệm.",
       lamBai: "luyen-tap/?p=dia12-b14", tracNghiem: "dia12-b14-to-chuc-lanh-tho-nong-nghiep/trac-nghiem.html",
       anh: "dia12-b14-to-chuc-lanh-tho-nong-nghiep/img/bia-bai-14.jpg" },
+    { id: "dia12-b16-chuyen-dich-co-cau-cong-nghiep", lop: "Lớp 12", loai: "Bài học", ten: "Bài 16. Chuyển dịch cơ cấu ngành công nghiệp",
+      moTa: "Chuyển dịch theo ngành, theo thành phần kinh tế, theo lãnh thổ · 6 thử thách tương tác · phiếu luyện tập · 40 câu trắc nghiệm.",
+      lamBai: "luyen-tap/?p=dia12-b16", tracNghiem: "dia12-b16-chuyen-dich-co-cau-cong-nghiep/trac-nghiem.html",
+      anh: "dia12-b16-chuyen-dich-co-cau-cong-nghiep/img/bia-bai-16.jpg" },
     { id: "dia12-on-tap-hk1", lop: "Lớp 12", loai: "Ôn tập", ten: "Ôn tập học kì 1",
       moTa: "Vị trí, thiên nhiên · Dân cư, lao động · Chuyển dịch cơ cấu kinh tế · Nông – lâm – thuỷ sản · Công nghiệp · Kĩ năng số liệu. 37 câu theo cấu trúc đề mới.",
       lamBai: "dia12-on-tap-hk1/" }

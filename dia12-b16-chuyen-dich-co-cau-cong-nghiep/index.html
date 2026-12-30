@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 16. Chuyển dịch cơ cấu ngành công nghiệp – Địa lí 12</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/khung.css?v=4">
+<style>
+.muc-luc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.muc-luc a{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:4px 12px;font-size:14px;text-decoration:none}
+.the h2{color:var(--chinh-dam)}
+.the ul{padding-left:20px;margin:6px 0 12px}.the li{margin:4px 0}
+.ah{background:var(--chinh-nhat);border-left:4px solid var(--chinh);border-radius:8px;padding:8px 12px;margin:8px 0 14px;font-size:15px}
+.ah.kk{background:var(--cam-nhat);border-color:var(--cam)}
+figure{margin:12px 0}figure img{display:block;margin:0 auto;border-radius:8px;border:1px solid var(--vien)}
+figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
+.vd{border:1px solid var(--vien);border-radius:12px;overflow:hidden;margin:14px 0;background:#fff}
+.vd iframe{display:block;width:100%;background:#000;aspect-ratio:16/9;border:0}
+.vd p{margin:0;padding:10px 14px;font-size:15px}.vd b{color:var(--cam)}
+.ccau{border:1px dashed var(--vien);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.bang-ah{width:100%;border-collapse:collapse;font-size:15px}.bang-ah td,.bang-ah th{border:1px solid var(--vien);padding:8px;vertical-align:top;text-align:left}.bang-ah th{background:var(--chinh-nhat)}
+
+/* bố cục 2 cột + menu dọc */
+.bo-cuc{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.menu{position:sticky;top:12px;margin-top:18px;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:12px 8px;max-height:calc(100vh - 24px);overflow:auto}
+.menu b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--phu);padding:4px 10px 8px}
+.menu a{display:block;padding:7px 10px;border-radius:8px;color:var(--muc);text-decoration:none;font-size:15px;line-height:1.35}
+.menu a.con{padding-left:24px;font-size:14px;color:var(--phu)}
+.menu a:hover{background:var(--chinh-nhat)}
+.menu a.dang{background:var(--chinh);color:#fff}
+.menu .nut{width:100%;justify-content:center;margin-top:10px;font-size:14px;padding:10px}
+section[id],h3[id],.lt-hop[id]{scroll-margin-top:14px}
+@media(max-width:999px){
+  .bo-cuc{display:block}
+  .menu{position:sticky;top:0;z-index:20;margin:0 -16px;border-radius:0;border-width:0 0 1px;padding:6px 8px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;max-height:none}
+  .menu b,.menu a.con,.menu .nut{display:none}
+  .menu a{display:inline-block;padding:6px 12px;font-size:14px}
+  section[id],h3[id],.lt-hop[id]{scroll-margin-top:54px}
+}
+/* khung slide */
+.slide{position:relative;margin:4px 0 16px;border-radius:12px;overflow:hidden;background:#111;user-select:none}
+.slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111}
+.slide .dk{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1b2621;color:#fff;font-size:14px}
+.slide .dk button{font:inherit;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;padding:6px 14px;cursor:pointer}
+.slide .dk button:hover{background:rgba(255,255,255,.28)}
+.slide .dk .dem{flex:1;text-align:center;opacity:.85}
+.slide:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.slide:fullscreen img{flex:1;height:0;aspect-ratio:auto}
+.slide .vung-trai,.slide .vung-phai{position:absolute;top:0;bottom:44px;width:30%;cursor:pointer}
+.slide .vung-trai{left:0}.slide .vung-phai{right:0}
+/* luyện tập + QR */
+.lt-hop{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:start;background:linear-gradient(135deg,#f0f8f5,#fff);border:1px solid var(--vien);border-radius:14px;padding:16px}
+.lt-hop .qr{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:10px;text-align:center}
+.lt-hop .qr img{width:100%;max-width:200px;image-rendering:pixelated;display:block;margin:0 auto;cursor:zoom-in}
+.lt-hop .qr b{display:block;font-size:13.5px;color:var(--chinh-dam);margin-top:4px}
+.chon-lop{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chon-lop button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--vien);background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--muc)}
+.chon-lop button.dang{background:var(--chinh);border-color:var(--chinh);color:#fff}
+@media(max-width:640px){.lt-hop{grid-template-columns:1fr}}
+.menu a.nha{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--chinh-dam);border-bottom:1px solid var(--vien);border-radius:8px 8px 0 0;margin-bottom:6px;padding-bottom:9px}
+@media(max-width:999px){.menu a.nha{border:0;margin:0;padding-bottom:6px}}
+.ghi-nho{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);margin:6px 0 4px}
+</style>
+<link rel="stylesheet" href="tuong-tac.css">
+</head>
+<body>
+<script src="../assets/config.js?v=9"></script>
+<script src="../assets/khung.js?v=4"></script>
+<header class="dau">
+  <div class="khung" style="max-width:1180px">
+    <nav class="vet"><a href="../">Trang chủ</a><span>›</span><a href="../#lop-12">Lớp 12</a><span>›</span><span style="opacity:.9">Bài 16</span></nav>
+    <p class="nho">Địa lí 12 · Kết nối tri thức · Bài 16</p>
+    <h1>Chuyển dịch cơ cấu ngành công nghiệp</h1>
+    <div class="chip-dau"><span>📑 Slide bài giảng</span><span>🗺️ Lược đồ, bảng số liệu</span><span>👆 6 thử thách tương tác</span><span>📝 40 câu trắc nghiệm</span></div>
+  </div>
+</header>
+<div class="bo-cuc">
+<nav class="menu" id="menu">
+  <a class="nha" href="../">🏠 Trang chủ</a>
+  <b>Nội dung bài</b>
+  <a href="#mo-dau">Mở đầu</a>
+  <a href="#theo-nganh">I. Theo ngành</a>
+  <a class="con" href="#bon-nhom">1. Bốn nhóm ngành</a>
+  <a class="con" href="#xu-huong">2. Hướng chuyển dịch</a>
+  <a class="con" href="#nn-nganh">3. Nguyên nhân, hướng phát triển</a>
+  <a href="#thanh-phan">II. Theo thành phần kinh tế</a>
+  <a href="#lanh-tho">III. Theo lãnh thổ</a>
+  <a class="con" href="#sau-vung">Tỉ trọng sáu vùng</a>
+  <a class="con" href="#trung-tam">Trung tâm công nghiệp mới</a>
+  <a href="#tong-ket">Tổng kết</a>
+  <a href="#luyen-tap">Luyện tập, vận dụng</a>
+  <a class="con" href="#phieu">Phiếu luyện tập</a>
+  <a class="con" href="#trac-nghiem">Trắc nghiệm 40 câu</a>
+  <button class="nut" id="chieu-ca-bai">▶ Trình chiếu cả bài</button>
+</nav>
+<main>
+
+<section class="the" id="mo-dau">
+  <h2>Mở đầu</h2>
+  <div class="ccau"><b>Dự đoán trước khi học:</b> em ghi nhanh 3 câu trả lời vào vở, học xong mới đối chiếu.
+    <ul style="margin-bottom:0">
+      <li>Nhóm ngành nào chiếm <b>hơn 90%</b> giá trị sản xuất công nghiệp nước ta?</li>
+      <li>Khu vực kinh tế nào tạo ra <b>hơn một nửa</b> giá trị sản xuất công nghiệp?</li>
+      <li>Vùng nào <b>đứng đầu cả nước</b> về giá trị sản xuất công nghiệp năm 2024?</li>
+    </ul></div>
+  <p class="ghi-nho" style="margin-top:16px">Sau bài học, em cần</p>
+  <ul>
+    <li>Trình bày được sự chuyển dịch cơ cấu công nghiệp theo ngành, theo thành phần kinh tế và theo lãnh thổ.</li>
+    <li>Giải thích được nguyên nhân của sự chuyển dịch đó.</li>
+    <li>Nhận xét được bảng số liệu, biểu đồ và đọc được bản đồ công nghiệp.</li>
+  </ul>
+  <div class="ba-buoc">
+    <a href="#theo-nganh"><b>1. Học bài</b>Slide, lược đồ và bảng số liệu.</a>
+    <a href="#bon-nhom"><b>2. Thử sức</b>6 thử thách chạm ngay trong bài, làm lại thoải mái.</a>
+    <a href="#luyen-tap"><b>3. Làm bài</b>Phiếu luyện tập và trắc nghiệm, kết quả gửi về cho cô.</a>
+  </div>
+  <div class="tt-tien"></div>
+</section>
+
+<section class="the" id="theo-nganh">
+  <h2>I. Chuyển dịch cơ cấu công nghiệp theo ngành</h2>
+  <h3 id="bon-nhom">1. Bốn nhóm ngành</h3>
+  <div class="slide" data-tu="7" data-den="7"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Cơ cấu theo ngành tương đối đa dạng: <b>4 nhóm, 34 ngành</b>.</li>
+    <li>Chế biến, chế tạo (24 ngành); khai khoáng (5 ngành); cung cấp nước, hoạt động quản lí và xử lí rác thải, nước thải (4 ngành); sản xuất và phân phối điện, khí đốt, nước nóng, hơi nước và điều hoà không khí (1 ngành).</li>
+  </ul>
+  <div class="tt" data-tt="nhom-nganh"></div>
+  <h3 id="xu-huong" style="margin-top:20px">2. Hướng chuyển dịch</h3>
+  <div class="slide" data-tu="8-11" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li><b>Giảm</b> tỉ trọng khai khoáng (10,2% năm 2010 còn 3,2% năm 2024), <b>tăng</b> tỉ trọng chế biến, chế tạo (từ 86,2% lên 91,7%).</li>
+    <li><b>Trong nội bộ nhóm ngành:</b> từ ngành sử dụng nhiều lao động sang công nghiệp công nghệ cao; từ công đoạn có giá trị gia tăng thấp sang công đoạn có giá trị gia tăng cao; tăng tỉ trọng sản phẩm cao cấp, có khả năng cạnh tranh.</li>
+    <li><b>Trong từng ngành:</b> công nghiệp chế biến, chế tạo vừa đa dạng hoá vừa phát triển ngành mũi nhọn; sản xuất điện tăng tỉ trọng <b>năng lượng tái tạo</b>; <b>công nghiệp hỗ trợ</b> hình thành và phát triển.</li>
+  </ul>
+  <div class="ah"><b>Lưu ý khi đọc số liệu:</b> tỉ trọng giảm chưa chắc giá trị sản xuất giảm. Khi cả ngành công nghiệp tăng nhanh hơn, một ngành vẫn tăng về giá trị mà tỉ trọng lại giảm.</div>
+  <h3 id="nn-nganh" style="margin-top:20px">3. Nguyên nhân và hướng phát triển</h3>
+  <div class="slide" data-tu="14" data-den="14"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li><b>Nguyên nhân:</b> tái cấu trúc, nội địa hoá sản phẩm, hội nhập quốc tế.</li>
+    <li><b>Hướng phát triển:</b> gắn với đổi mới mô hình tăng trưởng theo hướng công nghiệp hoá, hiện đại hoá; hướng tới phát triển bền vững.</li>
+  </ul>
+</section>
+
+<section class="the" id="thanh-phan">
+  <h2>II. Chuyển dịch theo thành phần kinh tế</h2>
+  <div class="slide" data-tu="16-17" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li><b>Giảm</b> tỉ trọng khu vực kinh tế Nhà nước (từ 20,9% xuống 7,4%).</li>
+    <li><b>Tăng</b> tỉ trọng khu vực kinh tế ngoài Nhà nước (từ 27,7% lên 34,1%) và khu vực có vốn đầu tư nước ngoài (từ 51,4% lên 58,5%, luôn lớn nhất).</li>
+    <li><b>Nguyên nhân:</b> phù hợp với chính sách phát triển kinh tế mở, kinh tế thị trường theo định hướng xã hội chủ nghĩa.</li>
+  </ul>
+  <div class="tt" data-tt="bieu-do"></div>
+</section>
+
+<section class="the" id="lanh-tho">
+  <h2>III. Chuyển dịch theo lãnh thổ</h2>
+  <div class="slide" data-tu="19" data-den="19"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Giá trị sản xuất công nghiệp theo vùng kinh tế <b>thay đổi rõ rệt</b>.</li>
+    <li>Hình thành và phát triển các hình thức tổ chức lãnh thổ mới, hiệu quả hơn: <b>khu công nghiệp, khu chế xuất, khu công nghệ cao</b>...</li>
+    <li>Một số địa phương phát triển mạnh công nghiệp những năm gần đây: Bắc Ninh, Thái Nguyên, Quảng Ngãi...</li>
+  </ul>
+  <h3 id="sau-vung">Tỉ trọng sáu vùng</h3>
+  <div class="slide" data-tu="20-21" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li><b>Tăng:</b> Đồng bằng sông Hồng (tăng mạnh nhất, 22,5% lên 36,5%), Trung du và miền núi phía Bắc, Bắc Trung Bộ.</li>
+    <li><b>Giảm:</b> Đông Nam Bộ (giảm mạnh nhất, 53,3% xuống 34,9%), Đồng bằng sông Cửu Long, Duyên hải Nam Trung Bộ và Tây Nguyên.</li>
+    <li>Năm 2024, <b>Đồng bằng sông Hồng</b> vượt Đông Nam Bộ, trở thành vùng có tỉ trọng lớn nhất.</li>
+  </ul>
+  <div class="tt" data-tt="ban-do"></div>
+  <h3 id="trung-tam" style="margin-top:20px">Trung tâm công nghiệp mới và nguyên nhân</h3>
+  <div class="slide" data-tu="23,25" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>So với năm 2007, bản đồ năm 2020 có thêm trung tâm công nghiệp ở miền núi phía Bắc (Sơn La, Lào Cai), Tây Nguyên (Pleiku, Buôn Ma Thuột, Đà Lạt), ven biển miền Trung (Vũng Áng, Tam Kỳ).</li>
+    <li><b>Nguyên nhân:</b> phù hợp với chuyển dịch theo ngành, theo thành phần kinh tế; chính sách phát triển công nghiệp; vốn đầu tư nước ngoài; khoa học – công nghệ; cơ sở hạ tầng được cải thiện.</li>
+  </ul>
+  <div class="tt" data-tt="vi-sao"></div>
+</section>
+
+<section class="the" id="tong-ket">
+  <h2>Tổng kết</h2>
+  <div class="slide" data-tu="27" data-den="27"></div>
+  <div class="tt" data-tt="tang-giam"></div>
+  <div class="ccau"><b>Kiểm chứng 3 dự đoán đầu bài:</b> em đoán đúng mấy câu?
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--chinh-dam);font-weight:600">Mở đáp án</summary><img src="slide/26.jpg" alt="Đáp án: chế biến, chế tạo 91,7%; khu vực có vốn đầu tư nước ngoài 58,5%; Đồng bằng sông Hồng 36,5%" loading="lazy" style="width:100%;border-radius:8px;margin-top:8px"></details></div>
+</section>
+
+<section class="the" id="luyen-tap">
+  <h2>Luyện tập, vận dụng</h2>
+  <div class="tt" data-tt="dung-sai"></div>
+  <div class="tt-tien" style="margin-bottom:18px"></div>
+  <div class="lt-hop" id="phieu">
+    <div>
+      <h3 style="margin-top:0">📝 Phiếu luyện tập cuối bài</h3>
+      <p>Phiếu 10 ý, khoảng 6 phút: điền từ, nối cột, đúng/sai, sắp xếp. Làm xong em thấy ngay điểm và đáp án.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="../luyen-tap/?p=dia12-b16">Làm phiếu luyện tập →</a></div>
+      <p class="mo" style="margin:12px 0 0">Trên lớp: cô chọn lớp bên dưới rồi chiếu mã QR, cả lớp quét để làm. Ở nhà: em bấm nút trên hoặc quét mã “Ở nhà” để luyện thêm.</p>
+      <div class="chon-lop" id="chon-lop"></div>
+    </div>
+    <div class="qr"><img id="qr-lt" alt="Mã QR làm phiếu luyện tập" title="Bấm để phóng to"><b id="qr-nhan">Quét để làm bài</b></div>
+  </div>
+  <div class="lt-hop" id="trac-nghiem" style="margin-top:14px">
+    <div>
+      <h3 style="margin-top:0">✅ Trắc nghiệm Bài 16</h3>
+      <p>40 câu theo cấu trúc đề mới: 24 câu nhiều lựa chọn, 6 câu đúng/sai, 10 câu trả lời ngắn. Em chọn đề luyện ngẫu nhiên 18 câu hoặc làm từng phần. Nộp bài xong em thấy điểm, đáp án và giải thích.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="trac-nghiem.html">Làm trắc nghiệm →</a></div>
+    </div>
+    <div class="qr"><img id="qr-tn" alt="Mã QR làm trắc nghiệm" title="Bấm để phóng to"><b>Quét để làm trắc nghiệm</b></div>
+  </div>
+  <div class="ccau"><b>Vẽ biểu đồ:</b> Dựa vào bảng dưới, em vẽ biểu đồ thể hiện cơ cấu giá trị sản xuất công nghiệp theo thành phần kinh tế ở nước ta năm 2010 và năm 2024, nêu nhận xét. Vẽ xong mới mở phần đối chiếu.
+    <table class="bang-ah" style="margin-top:8px"><tr><th>Khu vực (%)</th><th>2010</th><th>2024</th></tr><tr><td>Kinh tế Nhà nước</td><td>20,9</td><td>7,4</td></tr><tr><td>Kinh tế ngoài Nhà nước</td><td>27,7</td><td>34,1</td></tr><tr><td>Có vốn đầu tư nước ngoài</td><td>51,4</td><td>58,5</td></tr></table>
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--chinh-dam);font-weight:600">Mở biểu đồ và nhận xét đối chiếu</summary><img src="slide/16.jpg" alt="Biểu đồ tròn cơ cấu giá trị sản xuất công nghiệp theo thành phần kinh tế năm 2010 và năm 2024" loading="lazy" style="width:100%;border-radius:8px;margin-top:8px"></details></div>
+  <div class="ccau"><b>Vận dụng (về nhà):</b> Chọn một khu công nghiệp hoặc một nhà máy ở Đà Nẵng (hoặc nơi em biết), giới thiệu bằng infographic hoặc bài viết 1 trang A4: ở đâu, làm ra gì, thuộc nhóm ngành nào; của thành phần kinh tế nào, tạo bao nhiêu việc làm (ghi nguồn số liệu); có dấu hiệu đổi mới nào theo xu hướng đã học. Nộp vào tiết sau.</div>
+</section>
+
+<p class="mo" style="text-align:center;margin:24px 0 40px">Số liệu cơ cấu công nghiệp: Cục Thống kê, theo bảng 16.1, 16.2 và hình 16.1. Lược đồ 6 vùng theo Nghị quyết 306/NQ-CP (2025), mang tính minh hoạ.</p>
+</main>
+</div>
+<script src="../luyen-tap/qrcode.js"></script>
+<script>
+(function () {
+  var PHIEU = "dia12-b16", ds = [{ ten: "Ở nhà", lop: "" }].concat((CAU_HINH.LOP || []).filter(function (l) { return l.indexOf("12/") === 0; }).map(function (l) { return { ten: "Lớp " + l, lop: l }; }));
+  var vung = document.getElementById("chon-lop"), img = document.getElementById("qr-lt"), nhan = document.getElementById("qr-nhan"), url = "", tieuDe = "";
+  function chon(k) {
+    var d = ds[k];
+    url = diaChiTrang("luyen-tap/?p=" + PHIEU + (d.lop ? "&lop=" + encodeURIComponent(d.lop) + "&o=lop" : ""));
+    tieuDe = "Phiếu luyện tập Bài 16 – " + (d.lop ? "lớp " + d.lop : "làm ở nhà");
+    img.src = anhQR(url, 6); nhan.textContent = d.lop ? "Làm trên lớp – " + d.lop : "Quét để làm ở nhà";
+    [].forEach.call(vung.children, function (b, i) { b.classList.toggle("dang", i === k); });
+  }
+  vung.innerHTML = ds.map(function (d, i) { return '<button type="button">' + d.ten + '</button>'; }).join("");
+  [].forEach.call(vung.children, function (b, i) { b.onclick = function () { chon(i); }; });
+  img.onclick = function () { moQR(url, tieuDe, "Quét mã để làm phiếu. Làm xong em thấy ngay điểm và đáp án."); };
+  chon(0);
+  var tn = document.getElementById("qr-tn"), urlTN = diaChiTrang("dia12-b16-chuyen-dich-co-cau-cong-nghiep/trac-nghiem.html");
+  tn.src = anhQR(urlTN, 6);
+  tn.onclick = function () { moQR(urlTN, "Trắc nghiệm Bài 16", "Quét mã để làm trắc nghiệm. Nộp bài xong em thấy điểm và đáp án."); };
+})();
+</script>
+<script src="ban-do.js"></script>
+<script src="tuong-tac.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>
