@@ -48,6 +48,10 @@ const CAU_HINH = {
       moTa: "Chuyển dịch theo ngành, theo thành phần kinh tế, theo lãnh thổ · 4 video · 6 thử thách tương tác · phiếu luyện tập · 40 câu trắc nghiệm.",
       lamBai: "luyen-tap/?p=dia12-b16", tracNghiem: "dia12-b16-chuyen-dich-co-cau-cong-nghiep/trac-nghiem.html",
       anh: "dia12-b16-chuyen-dich-co-cau-cong-nghiep/img/bia-bai-16.jpg" },
+    { id: "dia12-b17-mot-so-nganh-cong-nghiep", lop: "Lớp 12", loai: "Bài học", ten: "Bài 17. Một số ngành công nghiệp",
+      moTa: "Than, dầu khí, điện, điện tử, thực phẩm, đồ uống, dệt may, giày dép · 6 video · 6 thử thách tương tác · phiếu luyện tập · 40 câu trắc nghiệm.",
+      lamBai: "luyen-tap/?p=dia12-b17", tracNghiem: "dia12-b17-mot-so-nganh-cong-nghiep/trac-nghiem.html",
+      anh: "dia12-b17-mot-so-nganh-cong-nghiep/img/bia-bai-17.jpg" },
     { id: "dia12-on-tap-hk1", lop: "Lớp 12", loai: "Ôn tập", ten: "Ôn tập học kì 1",
       moTa: "Vị trí, thiên nhiên · Dân cư, lao động · Chuyển dịch cơ cấu kinh tế · Nông – lâm – thuỷ sản · Công nghiệp · Kĩ năng số liệu. 37 câu theo cấu trúc đề mới.",
       lamBai: "dia12-on-tap-hk1/" }

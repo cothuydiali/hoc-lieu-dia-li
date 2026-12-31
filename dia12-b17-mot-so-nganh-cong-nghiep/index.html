@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 17. Một số ngành công nghiệp – Địa lí 12</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/khung.css?v=4">
+<style>
+.muc-luc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.muc-luc a{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:4px 12px;font-size:14px;text-decoration:none}
+.the h2{color:var(--chinh-dam)}
+.the ul{padding-left:20px;margin:6px 0 12px}.the li{margin:4px 0}
+.ah{background:var(--chinh-nhat);border-left:4px solid var(--chinh);border-radius:8px;padding:8px 12px;margin:8px 0 14px;font-size:15px}
+.ah.kk{background:var(--cam-nhat);border-color:var(--cam)}
+figure{margin:12px 0}figure img{display:block;margin:0 auto;border-radius:8px;border:1px solid var(--vien)}
+figcaption{text-align:center;font-size:13px;color:var(--phu);margin-top:4px}
+.vd{border:1px solid var(--vien);border-radius:12px;overflow:hidden;margin:14px 0;background:#fff}
+.vd iframe{display:block;width:100%;background:#000;aspect-ratio:16/9;border:0}
+.vd p{margin:0;padding:10px 14px;font-size:15px}.vd b{color:var(--cam)}
+.ccau{border:1px dashed var(--vien);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.bang-ah{width:100%;border-collapse:collapse;font-size:15px}.bang-ah td,.bang-ah th{border:1px solid var(--vien);padding:8px;vertical-align:top;text-align:left}.bang-ah th{background:var(--chinh-nhat)}
+
+/* bố cục 2 cột + menu dọc */
+.bo-cuc{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.menu{position:sticky;top:12px;margin-top:18px;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:12px 8px;max-height:calc(100vh - 24px);overflow:auto}
+.menu b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--phu);padding:4px 10px 8px}
+.menu a{display:block;padding:7px 10px;border-radius:8px;color:var(--muc);text-decoration:none;font-size:15px;line-height:1.35}
+.menu a.con{padding-left:24px;font-size:14px;color:var(--phu)}
+.menu a:hover{background:var(--chinh-nhat)}
+.menu a.dang{background:var(--chinh);color:#fff}
+.menu .nut{width:100%;justify-content:center;margin-top:10px;font-size:14px;padding:10px}
+section[id],h3[id],.lt-hop[id]{scroll-margin-top:14px}
+@media(max-width:999px){
+  .bo-cuc{display:block}
+  .menu{position:sticky;top:0;z-index:20;margin:0 -16px;border-radius:0;border-width:0 0 1px;padding:6px 8px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;max-height:none}
+  .menu b,.menu a.con,.menu .nut{display:none}
+  .menu a{display:inline-block;padding:6px 12px;font-size:14px}
+  section[id],h3[id],.lt-hop[id]{scroll-margin-top:54px}
+}
+/* khung slide */
+.slide{position:relative;margin:4px 0 16px;border-radius:12px;overflow:hidden;background:#111;user-select:none}
+.slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111}
+.slide .dk{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1b2621;color:#fff;font-size:14px}
+.slide .dk button{font:inherit;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;padding:6px 14px;cursor:pointer}
+.slide .dk button:hover{background:rgba(255,255,255,.28)}
+.slide .dk .dem{flex:1;text-align:center;opacity:.85}
+.slide:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.slide:fullscreen img{flex:1;height:0;aspect-ratio:auto}
+.slide .vung-trai,.slide .vung-phai{position:absolute;top:0;bottom:44px;width:30%;cursor:pointer}
+.slide .vung-trai{left:0}.slide .vung-phai{right:0}
+/* luyện tập + QR */
+.lt-hop{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:start;background:linear-gradient(135deg,#f0f8f5,#fff);border:1px solid var(--vien);border-radius:14px;padding:16px}
+.lt-hop .qr{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:10px;text-align:center}
+.lt-hop .qr img{width:100%;max-width:200px;image-rendering:pixelated;display:block;margin:0 auto;cursor:zoom-in}
+.lt-hop .qr b{display:block;font-size:13.5px;color:var(--chinh-dam);margin-top:4px}
+.chon-lop{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chon-lop button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--vien);background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--muc)}
+.chon-lop button.dang{background:var(--chinh);border-color:var(--chinh);color:#fff}
+@media(max-width:640px){.lt-hop{grid-template-columns:1fr}}
+.menu a.nha{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--chinh-dam);border-bottom:1px solid var(--vien);border-radius:8px 8px 0 0;margin-bottom:6px;padding-bottom:9px}
+@media(max-width:999px){.menu a.nha{border:0;margin:0;padding-bottom:6px}}
+.ghi-nho{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);margin:6px 0 4px}
+</style>
+<link rel="stylesheet" href="tuong-tac.css">
+</head>
+<body>
+<script src="../assets/config.js?v=12"></script>
+<script src="../assets/khung.js?v=4"></script>
+<header class="dau">
+  <div class="khung" style="max-width:1180px">
+    <nav class="vet"><a href="../">Trang chủ</a><span>›</span><a href="../#lop-12">Lớp 12</a><span>›</span><span style="opacity:.9">Bài 17</span></nav>
+    <p class="nho">Địa lí 12 · Kết nối tri thức · Bài 17</p>
+    <h1>Một số ngành công nghiệp</h1>
+    <div class="chip-dau"><span>📑 Slide bài giảng</span><span>🗺️ Lược đồ, bảng số liệu</span><span>🎬 6 video</span><span>👆 6 thử thách tương tác</span><span>📝 40 câu trắc nghiệm</span></div>
+  </div>
+</header>
+<div class="bo-cuc">
+<nav class="menu" id="menu">
+  <a class="nha" href="../">🏠 Trang chủ</a>
+  <b>Nội dung bài</b>
+  <a href="#mo-dau">Mở đầu</a>
+  <a href="#than-dau-khi">I. Than, dầu, khí</a>
+  <a class="con" href="#than">1. Khai thác than</a>
+  <a class="con" href="#dau-khi">2. Khai thác dầu, khí</a>
+  <a href="#dien">II. Sản xuất điện</a>
+  <a class="con" href="#dien-tinh-hinh">Tình hình, cơ cấu nguồn</a>
+  <a class="con" href="#dien-phan-bo">Phân bố nguồn điện</a>
+  <a href="#dien-tu">III. Điện tử, máy vi tính</a>
+  <a href="#thuc-pham">IV. Chế biến thực phẩm</a>
+  <a href="#do-uong">V. Đồ uống</a>
+  <a href="#det-may">VI. Dệt, trang phục</a>
+  <a href="#giay-dep">VII. Giày, dép</a>
+  <a href="#tong-ket">Tổng kết</a>
+  <a href="#luyen-tap">Luyện tập, vận dụng</a>
+  <a class="con" href="#phieu">Phiếu luyện tập</a>
+  <a class="con" href="#trac-nghiem">Trắc nghiệm 40 câu</a>
+  <button class="nut" id="chieu-ca-bai">▶ Trình chiếu cả bài</button>
+</nav>
+<main>
+
+<section class="the" id="mo-dau">
+  <h2>Mở đầu</h2>
+  <div class="ccau"><b>Dự đoán trước khi học:</b> em ghi nhanh 3 câu trả lời vào vở, học xong mới đối chiếu.
+    <ul style="margin-bottom:0">
+      <li>Nguồn điện nào chiếm <b>hơn một nửa</b> sản lượng điện nước ta?</li>
+      <li>Từ năm 2010 đến năm 2024, sản lượng <b>dầu thô</b> nước ta tăng hay giảm?</li>
+      <li>Nước ta làm ra khoảng <b>bao nhiêu đôi giày thể thao</b> trong năm 2024?</li>
+    </ul></div>
+  <p class="ghi-nho" style="margin-top:16px">Sau bài học, em cần</p>
+  <ul>
+    <li>Trình bày được đặc điểm phát triển và phân bố của một số ngành công nghiệp ở nước ta.</li>
+    <li>Giải thích được vì sao mỗi ngành phân bố ở những nơi đó, nêu được định hướng phát triển.</li>
+    <li>Khai thác được bản đồ, bảng số liệu và biểu đồ về các ngành công nghiệp.</li>
+  </ul>
+  <div class="ba-buoc">
+    <a href="#than-dau-khi"><b>1. Học bài</b>Slide, 6 video, lược đồ và bảng số liệu.</a>
+    <a href="#dien-tinh-hinh"><b>2. Thử sức</b>6 thử thách chạm ngay trong bài, làm lại thoải mái.</a>
+    <a href="#luyen-tap"><b>3. Làm bài</b>Phiếu luyện tập và trắc nghiệm, kết quả gửi về cho cô.</a>
+  </div>
+  <div class="tt-tien"></div>
+</section>
+
+<section class="the" id="than-dau-khi">
+  <h2>I. Công nghiệp khai thác than, dầu thô và khí tự nhiên</h2>
+  <h3 id="than">1. Khai thác than</h3>
+  <div class="slide" data-tu="7-9" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Nước ta có <b>6 bể than chính</b>: Đông Bắc (5,1 tỉ tấn), Sông Hồng (41,9 tỉ tấn), An Châu, Lạng Sơn, Nông Sơn, Sông Cửu Long.</li>
+    <li>Khai thác từ đầu thế kỉ XIX. Sản lượng khoảng <b>42 – 45 triệu tấn/năm</b>, chủ yếu phục vụ nhiệt điện và xuất khẩu.</li>
+    <li>Tập trung ở <b>Quảng Ninh</b>; ngoài ra có Lạng Sơn, Thái Nguyên, Bắc Ninh...</li>
+    <li>Áp dụng công nghệ mới, cơ giới hoá, tự động hoá để tăng năng suất, nâng chất lượng, hạn chế tác động đến môi trường.</li>
+  </ul>
+  <div class="vd"><iframe src="https://www.youtube.com/embed/zmDki46KHEY?rel=0" title="Dưới lòng đất Quảng Ninh" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p><b>Video: Dưới lòng đất Quảng Ninh.</b> Thợ lò và công nghệ khai thác than (1 phút 10 giây). <a href="https://youtu.be/zmDki46KHEY" target="_blank" rel="noopener">Mở trên YouTube</a></p></div>
+  <h3 id="dau-khi" style="margin-top:20px">2. Khai thác dầu thô và khí tự nhiên</h3>
+  <div class="slide" data-tu="10-13" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Phát triển muộn hơn ngành than. Sản lượng tăng đến năm 2015, sau đó <b>giảm</b>: năm 2024 còn 9,9 triệu tấn dầu thô (kể cả 1,8 triệu tấn ở nước ngoài) và 6,4 tỉ m³ khí.</li>
+    <li>Chủ yếu ở <b>thềm lục địa phía nam</b>. Mỏ dầu: Bạch Hổ, Rồng, Rạng Đông, Hồng Ngọc... Khí: các bể Cửu Long, Nam Côn Sơn, Malay – Thổ Chu...</li>
+    <li>Công nghệ mới: khai thác dầu trong <b>đá móng</b>, làm lạnh sâu, nén khí thiên nhiên. Hướng tới tăng cường <b>chế biến sâu</b>.</li>
+  </ul>
+  <div class="vd"><iframe src="https://www.youtube.com/embed/APqFfHCMP0g?rel=0" title="Giọt dầu trong đá cứng" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p><b>Video: Giọt dầu trong đá cứng.</b> Câu chuyện mỏ Bạch Hổ (1 phút 12 giây). <a href="https://youtu.be/APqFfHCMP0g" target="_blank" rel="noopener">Mở trên YouTube</a></p></div>
+</section>
+
+<section class="the" id="dien">
+  <h2>II. Công nghiệp sản xuất điện</h2>
+  <h3 id="dien-tinh-hinh">Tình hình và cơ cấu nguồn điện</h3>
+  <div class="slide" data-tu="15-17,20" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Sản lượng tăng từ <b>91,7 lên 293,1 tỉ kWh</b> (2010 – 2024), gấp khoảng 3,2 lần.</li>
+    <li>Nhiệt điện luôn chiếm hơn một nửa (56,0% và 56,6%); thuỷ điện giảm tỉ trọng (38,0% xuống 28,7%); năng lượng tái tạo tăng tỉ trọng (6,0% lên 12,8%).</li>
+    <li><b>Hướng phát triển:</b> cải tiến kĩ thuật, nâng cấp công nghệ; chuyển sang năng lượng sạch, năng lượng tái tạo để giảm phát thải CO₂.</li>
+  </ul>
+  <div class="ah"><b>Lưu ý khi đọc số liệu:</b> tỉ trọng thuỷ điện giảm nhưng sản lượng thuỷ điện vẫn tăng, từ khoảng 35 lên khoảng 84 tỉ kWh, vì tổng sản lượng điện tăng nhanh hơn.</div>
+  <div class="tt" data-tt="bieu-do"></div>
+  <div class="vd"><iframe src="https://www.youtube.com/embed/NDjGNkP8krI?rel=0" title="Điện từ gió và nắng" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p><b>Video: Điện từ gió và nắng.</b> Vùng đất khô hạn làm ra điện sạch (1 phút 12 giây, video của Bài 16). <a href="https://youtu.be/NDjGNkP8krI" target="_blank" rel="noopener">Mở trên YouTube</a></p></div>
+  <h3 id="dien-phan-bo" style="margin-top:20px">Phân bố nguồn điện</h3>
+  <div class="slide" data-tu="18-19" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li><b>Thuỷ điện:</b> Sơn La, Hoà Bình, Lai Châu (phía Bắc); Ialy, Sê San (Tây Nguyên); Trị An (Đông Nam Bộ).</li>
+    <li><b>Nhiệt điện than:</b> Phả Lại, Quảng Ninh, Mông Dương, Nghi Sơn, Vũng Áng, Vĩnh Tân, Duyên Hải... <b>Nhiệt điện khí:</b> chủ yếu ở phía Nam (Phú Mỹ, Nhơn Trạch, Cà Mau, Ô Môn).</li>
+    <li><b>Điện mặt trời, điện gió:</b> Duyên hải Nam Trung Bộ và Tây Nguyên, Đồng bằng sông Cửu Long. <b>Điện rác:</b> Hà Nội, TP. Hồ Chí Minh, Cần Thơ...</li>
+  </ul>
+  <div class="vd"><iframe src="https://www.youtube.com/embed/i2cWGU42_Vg?rel=0" title="Túi rác hôm qua, bóng đèn hôm nay" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p><b>Video: Túi rác hôm qua, bóng đèn hôm nay.</b> Điện rác ở Sóc Sơn, Hà Nội (1 phút 5 giây). <a href="https://youtu.be/i2cWGU42_Vg" target="_blank" rel="noopener">Mở trên YouTube</a></p></div>
+  <div class="tt" data-tt="nguon-dien"></div>
+</section>
+
+<section class="the" id="dien-tu">
+  <h2>III. Sản xuất sản phẩm điện tử, máy vi tính</h2>
+  <div class="slide" data-tu="22-25" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Ngành <b>trẻ, tăng trưởng nhanh</b>, sản phẩm đa dạng, áp dụng công nghệ hiện đại nên giá trị lớn.</li>
+    <li>Từ năm 2010 đến năm 2024, ti vi lắp ráp gấp 5,4 lần, tủ lạnh, tủ đông gấp 2,7 lần, máy in giảm nhẹ.</li>
+    <li><b>Phân bố:</b> Hà Nội, Bắc Ninh, Hải Phòng, Thái Nguyên, TP. Hồ Chí Minh, Đồng Nai, nơi có lợi thế về lao động, hạ tầng và thu hút đầu tư.</li>
+    <li><b>Định hướng:</b> thu hút đầu tư nước ngoài, tham gia sâu vào chuỗi cung ứng toàn cầu, tăng giá trị nội địa.</li>
+  </ul>
+  <div class="vd"><iframe src="https://www.youtube.com/embed/iqO9BHzH3ZI?rel=0" title="Điện thoại từ miền quan họ" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p><b>Video: Điện thoại từ miền quan họ.</b> Bắc Ninh, từ làng quê đến công nghiệp điện tử (1 phút 17 giây, video của Bài 16). <a href="https://youtu.be/iqO9BHzH3ZI" target="_blank" rel="noopener">Mở trên YouTube</a></p></div>
+</section>
+
+<section class="the" id="thuc-pham">
+  <h2>IV. Sản xuất, chế biến thực phẩm</h2>
+  <div class="slide" data-tu="27-28" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Phát triển từ lâu đời, đáp ứng nhu cầu trong nước và xuất khẩu; sản lượng nhìn chung tăng, nhanh nhất trong bảng 17.3 là <b>sữa tươi</b> (gấp 3,1 lần).</li>
+    <li><b>Phân bố rộng khắp cả nước</b>, dựa trên nguồn nguyên liệu tại chỗ.</li>
+    <li><b>Định hướng:</b> tự động hoá, quản lí chất lượng; phát triển chuỗi sản phẩm, nâng cao giá trị gia tăng; mở rộng xuất khẩu.</li>
+  </ul>
+</section>
+
+<section class="the" id="do-uong">
+  <h2>V. Sản xuất đồ uống</h2>
+  <div class="slide" data-tu="30-31" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Có truyền thống lâu đời; áp dụng công nghệ mới nên chất lượng được cải thiện, giữ được thị phần trong nước, bước đầu xuất khẩu.</li>
+    <li>Năm 2024 so với năm 2010: nước khoáng gấp 2,4 lần, nước tinh khiết gấp 2,2 lần.</li>
+    <li><b>Phân bố:</b> Hà Nội, TP. Hồ Chí Minh, Đà Nẵng, Quảng Ninh... <b>Định hướng:</b> sản xuất bền vững, nguyên liệu hữu cơ, tái chế chất thải.</li>
+  </ul>
+</section>
+
+<section class="the" id="det-may">
+  <h2>VI. Dệt và sản xuất trang phục</h2>
+  <div class="slide" data-tu="33-34" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Hình thành từ sớm, là một trong những ngành quan trọng; sản lượng sợi, vải, quần áo <b>tăng liên tục</b>, nhanh nhất là sợi (gấp 5,5 lần).</li>
+    <li><b>Phân bố:</b> Hà Nội, Hải Phòng, TP. Hồ Chí Minh, Đồng Nai, Cần Thơ, Huế, Đà Nẵng...</li>
+    <li><b>Định hướng:</b> chuyển từ gia công sang quản lí chuỗi cung ứng, thiết kế, xây dựng thương hiệu; quản lí theo chuẩn quốc tế.</li>
+  </ul>
+</section>
+
+<section class="the" id="giay-dep">
+  <h2>VII. Sản xuất giày, dép</h2>
+  <div class="slide" data-tu="36-37" data-den="0"></div>
+  <p class="ghi-nho">Ghi nhớ</p>
+  <ul>
+    <li>Một trong những mặt hàng <b>xuất khẩu chủ lực</b>, phát triển nhanh từ năm 2010. Giày thể thao tăng từ 347,0 lên <b>1 038,7 triệu đôi</b> (gấp 3 lần).</li>
+    <li><b>Phân bố:</b> Hà Nội và các địa phương phía Nam, đặc biệt là TP. Hồ Chí Minh, Đồng Nai.</li>
+    <li><b>Định hướng:</b> kinh tế tuần hoàn, hoàn thiện chuỗi giá trị trong nước, phát triển thương hiệu tầm khu vực và thế giới.</li>
+  </ul>
+  <div class="vd"><iframe src="https://www.youtube.com/embed/M6SVEGHlt0s?rel=0" title="Đôi giày đi khắp thế giới" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p><b>Video: Đôi giày đi khắp thế giới.</b> Ngành giày, dép Việt Nam (1 phút 9 giây). <a href="https://youtu.be/M6SVEGHlt0s" target="_blank" rel="noopener">Mở trên YouTube</a></p></div>
+  <div class="tt" data-tt="vi-sao"></div>
+</section>
+
+<section class="the" id="tong-ket">
+  <h2>Tổng kết</h2>
+  <div class="slide" data-tu="38" data-den="38"></div>
+  <div class="tt" data-tt="ban-do"></div>
+  <div class="tt" data-tt="tang-giam"></div>
+  <div class="ccau"><b>Kiểm chứng 3 dự đoán đầu bài:</b> em đoán đúng mấy câu?
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--chinh-dam);font-weight:600">Mở đáp án</summary><ul style="margin:8px 0 0"><li>Nhiệt điện chiếm 56,6% sản lượng điện năm 2024.</li><li>Dầu thô giảm từ 15,0 xuống 9,9 triệu tấn, dù có tăng ở năm 2015.</li><li>Khoảng 1 tỉ đôi (1 038,7 triệu đôi).</li></ul></details></div>
+</section>
+
+<section class="the" id="luyen-tap">
+  <h2>Luyện tập, vận dụng</h2>
+  <div class="tt" data-tt="dung-sai"></div>
+  <div class="tt-tien" style="margin-bottom:18px"></div>
+  <div class="lt-hop" id="phieu">
+    <div>
+      <h3 style="margin-top:0">📝 Phiếu luyện tập cuối bài</h3>
+      <p>Phiếu 10 ý, khoảng 6 phút: điền từ, nối cột, đúng/sai, sắp xếp. Làm xong em thấy ngay điểm và đáp án.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="../luyen-tap/?p=dia12-b17">Làm phiếu luyện tập →</a></div>
+      <p class="mo" style="margin:12px 0 0">Trên lớp: cô chọn lớp bên dưới rồi chiếu mã QR, cả lớp quét để làm. Ở nhà: em bấm nút trên hoặc quét mã “Ở nhà” để luyện thêm.</p>
+      <div class="chon-lop" id="chon-lop"></div>
+    </div>
+    <div class="qr"><img id="qr-lt" alt="Mã QR làm phiếu luyện tập" title="Bấm để phóng to"><b id="qr-nhan">Quét để làm bài</b></div>
+  </div>
+  <div class="lt-hop" id="trac-nghiem" style="margin-top:14px">
+    <div>
+      <h3 style="margin-top:0">✅ Trắc nghiệm Bài 17</h3>
+      <p>40 câu theo cấu trúc đề mới: 24 câu nhiều lựa chọn, 6 câu đúng/sai, 10 câu trả lời ngắn. Em chọn đề luyện ngẫu nhiên 18 câu hoặc làm từng phần. Nộp bài xong em thấy điểm, đáp án và giải thích.</p>
+      <div class="nut-hang" style="margin-top:8px"><a class="nut" href="trac-nghiem.html">Làm trắc nghiệm →</a></div>
+    </div>
+    <div class="qr"><img id="qr-tn" alt="Mã QR làm trắc nghiệm" title="Bấm để phóng to"><b>Quét để làm trắc nghiệm</b></div>
+  </div>
+  <div class="ccau"><b>Vẽ biểu đồ:</b> Dựa vào bảng dưới, em vẽ biểu đồ thể hiện sản lượng và cơ cấu nguồn điện sản xuất của nước ta năm 2010 và năm 2024, nêu nhận xét. Vẽ xong mới mở phần đối chiếu.
+    <table class="bang-ah" style="margin-top:8px"><tr><th></th><th>2010</th><th>2024</th></tr><tr><td>Tổng sản lượng (tỉ kWh)</td><td>91,7</td><td>293,1</td></tr><tr><td>Thuỷ điện (%)</td><td>38,0</td><td>28,7</td></tr><tr><td>Nhiệt điện (%)</td><td>56,0</td><td>56,6</td></tr><tr><td>Năng lượng tái tạo (%)</td><td>6,0</td><td>12,8</td></tr><tr><td>Nguồn khác (%)</td><td>–</td><td>1,9</td></tr></table>
+    <p class="mo" style="margin:8px 0 0">Gợi ý: hai hình tròn, hình năm 2024 lớn hơn. Tỉ số bán kính bằng căn bậc hai của 293,1 : 91,7, khoảng 1,8 lần.</p>
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--chinh-dam);font-weight:600">Mở biểu đồ và nhận xét đối chiếu</summary><img src="slide/16.jpg" alt="Biểu đồ tròn sản lượng và cơ cấu nguồn điện sản xuất của nước ta năm 2010 và năm 2024" loading="lazy" style="width:100%;border-radius:8px;margin-top:8px"></details></div>
+  <div class="ccau"><b>Vận dụng (về nhà):</b> Sưu tầm thông tin về một ngành công nghiệp quan trọng đối với địa phương em, giới thiệu bằng infographic hoặc bài viết 1 trang A4: sản xuất cái gì, vì sao phát triển ở đây, quan trọng thế nào với việc làm, xuất khẩu, môi trường. Em nhớ ghi rõ nguồn số liệu. Nộp vào tiết sau.</div>
+</section>
+
+<p class="mo" style="text-align:center;margin:24px 0 40px">Số liệu theo SGK Địa lí 12 (Kết nối tri thức), bảng 17.1 – 17.5, hình 17.2, 17.3, 17.5; công suất nhà máy điện là số liệu bổ sung. Lược đồ 6 vùng theo Nghị quyết 306/NQ-CP (2025), mang tính minh hoạ. Video do cô Thủy thực hiện bằng công cụ AI.</p>
+</main>
+</div>
+<script src="../luyen-tap/qrcode.js"></script>
+<script>
+(function () {
+  var PHIEU = "dia12-b17", ds = [{ ten: "Ở nhà", lop: "" }].concat((CAU_HINH.LOP || []).filter(function (l) { return l.indexOf("12/") === 0; }).map(function (l) { return { ten: "Lớp " + l, lop: l }; }));
+  var vung = document.getElementById("chon-lop"), img = document.getElementById("qr-lt"), nhan = document.getElementById("qr-nhan"), url = "", tieuDe = "";
+  function chon(k) {
+    var d = ds[k];
+    url = diaChiTrang("luyen-tap/?p=" + PHIEU + (d.lop ? "&lop=" + encodeURIComponent(d.lop) + "&o=lop" : ""));
+    tieuDe = "Phiếu luyện tập Bài 17 – " + (d.lop ? "lớp " + d.lop : "làm ở nhà");
+    img.src = anhQR(url, 6); nhan.textContent = d.lop ? "Làm trên lớp – " + d.lop : "Quét để làm ở nhà";
+    [].forEach.call(vung.children, function (b, i) { b.classList.toggle("dang", i === k); });
+  }
+  vung.innerHTML = ds.map(function (d, i) { return '<button type="button">' + d.ten + '</button>'; }).join("");
+  [].forEach.call(vung.children, function (b, i) { b.onclick = function () { chon(i); }; });
+  img.onclick = function () { moQR(url, tieuDe, "Quét mã để làm phiếu. Làm xong em thấy ngay điểm và đáp án."); };
+  chon(0);
+  var tn = document.getElementById("qr-tn"), urlTN = diaChiTrang("dia12-b17-mot-so-nganh-cong-nghiep/trac-nghiem.html");
+  tn.src = anhQR(urlTN, 6);
+  tn.onclick = function () { moQR(urlTN, "Trắc nghiệm Bài 17", "Quét mã để làm trắc nghiệm. Nộp bài xong em thấy điểm và đáp án."); };
+})();
+</script>
+<script src="ban-do.js"></script>
+<script src="tuong-tac.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>
